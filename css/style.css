@@ -398,3 +398,11 @@ body.sheet-open { overflow: hidden; }
   60%      { opacity: calc(var(--o) * .45); transform: scale(.86); }
 }
 @media (prefers-reduced-motion: reduce) { .cv--stars .tw { animation: none; } }
+
+/* Route, RSVP and closing share one last page: one background, the lanterns drifting through it */
+.finale { --prev: var(--plum); background: linear-gradient(180deg, var(--indigo) 0%, #0d1a30 100%);
+  min-height: 100vh; min-height: 100svh; height: auto; display: grid; align-content: center; justify-items: center;
+  gap: clamp(48px, 9vh, 88px); padding: 14vh 24px 12vh; }
+.finale .closing__inner { justify-items: center; gap: 14px; }
+.finale .closing__inner .divider { width: 160px; height: 12px; margin-bottom: 6px; fill: none; }
+.finale .closing__inner .body { opacity: .85; }
