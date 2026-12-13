@@ -151,34 +151,30 @@
     document.getElementById("rsvpAgain").addEventListener("click", () => { thanks.hidden = true; form.hidden = false; });
   }
 
-  /* ---------- Gate ---------- */
-  const gate = document.getElementById("gate");
-  const opener = document.getElementById("openInvite");
-  const band = document.querySelector(".cord__band");
-  let opened = false;
-  const openEnvelope = () => {
-    if (opened) return; opened = true;
-    play();
-    if (band) band.style.transform = "";
-    gate.classList.add("is-opening");                 // cord slides off, flaps open, card rises
-    setTimeout(() => {
-      gate.classList.add("is-open");                  // then the envelope fades into the cover
-      document.body.classList.add("cover-live");      // shooting stars start once the cover shows
-      document.body.classList.remove("locked");
-      window.scrollTo(0, 0);
-      document.querySelectorAll(".scene--sky .reveal").forEach((el) => el.classList.add("in"));
-    }, reduceMotion ? 0 : 5400);                     // the leaf is fully open at ~1.9s; the card then stays 3.5s
-  };
-  // Pull the thread: drag sideways or down; the cord follows the finger, a long enough pull opens it. A tap also works.
-  let start = null;
-  opener.addEventListener("pointerdown", (e) => { start = { x: e.clientX, y: e.clientY }; opener.setPointerCapture(e.pointerId); });
-  opener.addEventListener("pointermove", (e) => {
-    if (!start || opened) return;
-    const d = Math.max(Math.abs(e.clientX - start.x), e.clientY - start.y, 0);
-    if (band) band.style.transform = `translateX(${Math.min(d, 90) * 0.6}px)`;
-    if (d > 70) openEnvelope();
-  });
-  const end = () => { if (start && !opened) openEnvelope(); start = null; };
-  opener.addEventListener("pointerup", end);
-  opener.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openEnvelope(); } });
+  /* ---------- Opening: music starts on the guest's first tap (browsers block sound until then) ---------- */
+  const firstTap = () => { play(); ["pointerup", "keydown"].forEach((t) => removeEventListener(t, firstTap)); };
+  ["pointerup", "keydown"].forEach((t) => addEventListener(t, firstTap));
+
+  /* ---------- Opening: birds fly in from the left edge and disappear behind the fern ---------- */
+  const birds = document.getElementById("srBirds");
+  const stage = document.getElementById("srStage");
+  if (birds && stage) {
+    if (reduceMotion && birds.pauseAnimations) birds.pauseAnimations();
+    let flight = null;
+    const fly = () => {
+      if (reduceMotion) return;
+      if (flight) flight.cancel();
+      const r = stage.getBoundingClientRect(), bx = r.width * 0.1763, bw = r.width * 0.255;
+      const sx = -(r.left + bx + bw + 30), ex = r.width * 0.74 - bx, ey = -r.height * 0.215, k = [];
+      for (let i = 0; i <= 40; i++) {
+        const t = i / 40, e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        const x = sx + (ex - sx) * (0.35 * t + 0.65 * e), y = ey * Math.pow(t, 1.6) + Math.sin(t * Math.PI * 5) * r.height * 0.006;
+        const sc = 1 - 0.3 * t, fl = 1 - 0.08 * Math.abs(Math.sin(t * Math.PI * 14));
+        k.push({ transform: `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${sc.toFixed(3)},${(sc * fl).toFixed(3)})`, opacity: t < 0.04 ? t / 0.04 : 1 });
+      }
+      flight = birds.animate(k, { duration: 14000, endDelay: 6000, delay: 1500, iterations: Infinity, easing: "linear" });
+    };
+    fly();
+    let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(fly, 250); });
+  }
 })();

@@ -33,4 +33,9 @@ The `ev-*.webp` files are the same scenes with the page colour made transparent,
 `kolam.svg`, `kolam-maroon.svg`, `kolam-gold.svg` and `rangoli.svg` are drawn for this site: the faint pattern and rosettes on the coloured backgrounds.
 `teal-paper.jpg` and `rose-texture.jpg` are recoloured from the Canva watercolour wash.
 
+The opening is the sunrise from Canva page 3, split into layers so each can move: `sr-sky.jpg`, `sr-sun.webp`,
+`sr-cloudL.webp`, `sr-cloudR.webp`, `sr-fern.webp`, and the trees as `sr-tLeft.webp`, `sr-tRight.webp`, `sr-tBush.webp`
+and `sr-tLotus.webp`. `sr-trees.webp` is all four tree groups together, used only for the mirrored edges on wide screens.
+The flying birds are drawn in the page itself, not an image file.
+
 Still to add: `couple.jpg` (the photo section appears once it exists), `ganesh.png`, the music (it now plays the YouTube mix VFqzggB5Isg through a hidden player; see `js/main.js`).
