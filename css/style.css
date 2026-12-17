@@ -1646,3 +1646,7 @@ body.in-space .gather { display: none; }
 .el--edgeR img { animation-name: edgeR !important; }
 @keyframes edgeL { from { rotate: 0deg; } to { rotate: -2.2deg; } }
 @keyframes edgeR { from { rotate: 0deg; } to { rotate: 2.2deg; } }
+/* more banana leaves between the opening garden and the invitation card, so the two pages do not crowd each other */
+.inv--arch { padding-top: 22svh; }
+/* family page: clear space between the blessings and "Inviting you with love" */
+.close .family__list + .family__eyebrow { margin-top: 38px; }

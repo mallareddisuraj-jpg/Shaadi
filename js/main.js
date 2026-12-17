@@ -365,6 +365,10 @@
    before the screen comes into sight. */
 (() => {
   if (!("IntersectionObserver" in window)) return;
+  // Only iPhones and iPads need this (they close pages that hold too many pictures). Android phones have room to keep
+  // every picture ready, and re-loading pictures on the way back up is what made scrolling back hitch there.
+  const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (!ios) return;
   const BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
   const secs = document.querySelectorAll(".hero, .evx, .card-pg, .close");
   const io = new IntersectionObserver((es) => es.forEach((e) => {
@@ -392,3 +396,43 @@ document.querySelectorAll(".el--leaf").forEach((el) => {
   if (h < 40) return;
   if (l <= .5) el.classList.add("el--edgeL"); else if (l + w >= 99.5) el.classList.add("el--edgeR");
 });
+
+/* ---------- Android and desktop: once the page has settled, quietly load and decode every picture in the background,
+   one at a time, so no screen has to prepare its pictures while you are scrolling into it ---------- */
+(() => {
+  const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if (ios) return;
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 60));
+  const warm = () => {
+    const imgs = [...document.querySelectorAll('img[loading="lazy"]')];
+    const next = () => {
+      const im = imgs.shift(); if (!im) return;
+      im.loading = "eager";
+      const go = () => (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => idle(next));
+      im.complete ? go() : im.addEventListener("load", go, { once: true }) || im.addEventListener("error", () => idle(next), { once: true });
+    };
+    idle(next);
+  };
+  if (document.readyState === "complete") setTimeout(warm, 2500); else addEventListener("load", () => setTimeout(warm, 2500), { once: true });
+})();
+
+/* ---------- Diagnostics: add ?fps to the address to see the frame rate while scrolling (for testing on phones) ---------- */
+(() => {
+  if (!/[?&]fps\b/.test(location.search)) return;
+  const box = document.createElement("div");
+  box.style.cssText = "position:fixed;left:8px;bottom:8px;z-index:99999;font:600 13px/1.35 system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.72);padding:6px 9px;border-radius:8px;pointer-events:none;white-space:pre";
+  document.body.appendChild(box);
+  let frames = 0, last = performance.now(), worst = 0, prev = last, low = Infinity, hz = 0;
+  const secs = [...document.querySelectorAll("section[id], .hero")];
+  const where = () => { const y = innerHeight / 2; const s = secs.find((e) => { const r = e.getBoundingClientRect(); return r.top <= y && r.bottom >= y; }); return s ? (s.id || "hero") : "-"; };
+  const tick = (t) => {
+    frames++; worst = Math.max(worst, t - prev); prev = t;
+    if (t - last >= 500) {
+      const fps = Math.round(frames * 1000 / (t - last)); hz = Math.max(hz, fps); low = Math.min(low, fps);
+      box.textContent = `${fps} fps  (screen max seen ${hz})\nlowest ${low} · worst frame ${Math.round(worst)} ms\nscreen: ${where()}`;
+      frames = 0; last = t; worst = 0;
+    }
+    requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+})();
