@@ -72,7 +72,7 @@
      It streams, so it starts quickly. Phones only allow sound after a tap, so it starts on the guest's first tap
      anywhere on the page (a scroll alone doesn't count, by the browsers' rules), or on the music button. */
   const btn = document.getElementById("music");
-  const song = new Audio("assets/music/song.mp3?v=2");
+  const song = new Audio("assets/music/song.mp3?v=3");
   song.loop = true; song.preload = "auto"; song.setAttribute("playsinline", ""); song.volume = 1;
   let on = false, wantPlay = false;
   const setPlaying = (v) => {
@@ -80,19 +80,27 @@
     btn.setAttribute("aria-pressed", String(v)); btn.setAttribute("aria-label", v ? "Pause music" : "Play music");
   };
   song.addEventListener("playing", () => setPlaying(true));
-  song.addEventListener("pause", () => setPlaying(false));
-  const play = () => { wantPlay = true; const p = song.play(); if (p && p.catch) p.catch(() => setPlaying(false)); };
-  const pause = () => { wantPlay = false; song.pause(); };
-  btn.addEventListener("click", (e) => { e.stopPropagation(); on || wantPlay ? pause() : play(); });
-  // the first tap anywhere starts it (unless that tap was on the music button, which handles itself)
-  const first = (e) => {
-    if (e.target.closest && e.target.closest("#music")) return;
-    ["pointerup", "touchend", "click", "keydown"].forEach((t) => document.removeEventListener(t, first, true));
-    if (!wantPlay) play();
-  };
-  ["pointerup", "touchend", "click", "keydown"].forEach((t) => document.addEventListener(t, first, true));
-  // quiet when the guest switches away, back on when they return (if it was playing)
-  document.addEventListener("visibilitychange", () => { if (document.hidden) { if (on) { song.pause(); wantPlay = true; } } else if (wantPlay) play(); });
+  song.addEventListener("pause", () => { if (!wantPlay) setPlaying(false); });
+  // music is ON by default: the button shows the playing state from the start, and the song starts the moment the browser
+  // allows it. Phones only allow sound after the guest touches the page, so every early touch, tap or key press tries again
+  // until it works; a guest who turns it off with the button stays off.
+  wantPlay = true; setPlaying(true);
+  let userOff = false;
+  const tryPlay = () => { if (userOff) return; const p = song.play(); if (p && p.then) p.then(stopTrying, () => {}); };
+  const events = ["touchstart", "touchend", "pointerdown", "pointerup", "click", "keydown", "scroll", "wheel"];
+  const nudge = (e) => { if (e && e.target && e.target.closest && e.target.closest("#music")) return; tryPlay(); };
+  function stopTrying() { events.forEach((t) => document.removeEventListener(t, nudge, { capture: true })); window.removeEventListener("scroll", nudge); }
+  events.forEach((t) => document.addEventListener(t, nudge, { capture: true, passive: true }));
+  window.addEventListener("scroll", nudge, { passive: true });
+  tryPlay();   // desktop browsers often allow it straight away
+  btn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (on && !song.paused) { userOff = true; wantPlay = false; song.pause(); setPlaying(false); }
+    else if (on && song.paused) { userOff = false; tryPlay(); }      // shown as on but not yet allowed: this tap starts it
+    else { userOff = false; wantPlay = true; setPlaying(true); tryPlay(); }
+  });
+  // quiet when the guest switches away, back on when they return (unless they turned it off)
+  document.addEventListener("visibilitychange", () => { if (document.hidden) { if (!song.paused) song.pause(); } else if (!userOff && wantPlay) tryPlay(); });
 
   /* ---------- Main scene: layers part at different speeds as the page scrolls ---------- */
   const hero = document.getElementById("hero");
@@ -196,8 +204,11 @@
         const r = el.getBoundingClientRect();
         if (r.bottom < -vh * .2 || r.top > vh * 1.2) continue;
         const q = Math.max(-.5, Math.min(.5, (r.top + r.height / 2 - vh / 2) / -(vh + r.height) ));
-        el.style.setProperty("--q", q.toFixed(4));
-        el.style.setProperty("--v", Math.max(0, Math.min(1, 1 - (Math.abs(q) - .1) * 4.5)).toFixed(3));   // the words: full while centred, gone by the hand-over
+        // set straight on the two things that use it (the scene's zoom and the words' fade), not on the whole section,
+        // so the browser restyles two elements per frame instead of every piece of the scene
+        const art = el._art || (el._art = el.querySelector(".evx__art")), txt = el._txt || (el._txt = el.querySelector(".evx__text"));
+        if (art) art.style.setProperty("--q", q.toFixed(3));
+        if (txt) txt.style.setProperty("--v", Math.max(0, Math.min(1, 1 - (Math.abs(q) - .1) * 4.5)).toFixed(3));
       }
     };
     addEventListener("scroll", () => { if (!busy) { busy = true; requestAnimationFrame(draw); } }, { passive: true });
@@ -223,7 +234,7 @@
     const leaves = gather ? [...gather.querySelectorAll(".gl")].map(parse) : [];
     if (back) back.querySelectorAll(".gl").forEach((el) => { el.style.transform = `rotate(${el.style.getPropertyValue("--r")})`; });
     const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-    const COVER = .64;                                         // by here every leaf is in place
+    const COVER = .48;                                         // by here every leaf is in place
     let busy = false;
     const draw = () => {
       busy = false;
@@ -233,8 +244,8 @@
         const e = ss(0, 1, p);
         hero.style.setProperty("--fade-out", (1 - e).toFixed(3)); inv.style.setProperty("--fade-in", e.toFixed(3)); return;
       }
-      hero.style.setProperty("--fade-out", (1 - ss(.4, .62, p)).toFixed(3));
-      inv.style.setProperty("--fade-in", ss(.66, .96, p).toFixed(3));
+      hero.style.setProperty("--fade-out", (1 - ss(.26, .46, p)).toFixed(3));
+      inv.style.setProperty("--fade-in", ss(.46, .72, p).toFixed(3));
       // the frame doesn't ride up from below: it is held where it will settle, centred on the leaves, and grows out from there
       // held by pinning, not by moving it against the scroll each frame (that lagged a frame behind and made the card jitter):
       // until the section reaches the top the frame is fixed to the screen, then the sticky pin takes over at the same spot
@@ -247,7 +258,7 @@
       back.style.setProperty("--fe", Math.min(26, shift / innerHeight * 60).toFixed(1) + "vh");
       if (!closing) return;
       for (const l of leaves) {
-        const start = .04 + (4 - l.o) * .045, k = 1 - ss(start, Math.min(COVER, start + .42), p);   // k: 1 = off at the edge, 0 = in place
+        const start = .02 + (4 - l.o) * .03, k = 1 - ss(start, Math.min(COVER, start + .3), p);   // k: 1 = off at the edge, 0 = in place
         l.el.style.transform = `translate3d(${(l.sx * 105 * k).toFixed(2)}vmax, ${(l.sy * 60 * k).toFixed(2)}vmax, 0) rotate(${(l.r + l.sx * 26 * k).toFixed(2)}deg) scale(${(1 + .3 * k).toFixed(3)})`;
       }
     };
@@ -333,4 +344,12 @@
   }
   const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); setTimeout(walk, 600); } });
   io.observe(wrap);
+})();
+
+/* ---------- Performance: animations in screens that are off screen are paused, so the phone only works on what is visible ---------- */
+(() => {
+  const secs = document.querySelectorAll(".hero, .grove, .evx, .card-pg, .close");
+  if (!("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("is-off", !e.isIntersecting)), { rootMargin: "25% 0px" });
+  secs.forEach((s) => io.observe(s));
 })();

@@ -1585,3 +1585,19 @@ body.in-space .gather { display: none; }
    then the sticky pin holds it in exactly the same place */
 .inv--arch .ia.reveal, .inv--arch .ia.reveal.in { transform: scale(calc(.86 + var(--fade-in, 1) * .14)); will-change: transform, opacity; }
 .inv--arch.is-holding .ia-pin { position: fixed; top: 0; left: 0; right: 0; z-index: 3; }
+
+/* ---------- Performance pass for phones (same look, much less work per frame) ---------- */
+/* no per-piece scroll drift any more (it was 55px at most); the scene still zooms gently and the words still fade */
+.el { translate: none; }
+/* animations pause while their screen is off screen */
+.is-off, .is-off *, .is-off *::before, .is-off *::after { animation-play-state: paused !important; }
+/* glows behind the words: the radial gradients already fade softly, so the extra blur filter (costly to repaint) is dropped */
+.evx__text::before, .evx--vivah .evx__text::before, .evx--haldi .evx__text::before, .close .family__end::before { filter: none !important; }
+.evx__text::before { background: radial-gradient(closest-side, var(--panel) 0, var(--panel) 40%, transparent 100%); }
+/* the music button no longer blurs what scrolls behind it (that repainted every frame); a slightly firmer tint instead */
+.music, #music { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+/* screens far from view skip rendering entirely until they come close */
+.evx, .card-pg { content-visibility: auto; contain-intrinsic-size: auto 100svh; }
+.music { background: rgba(7,33,26,.62); } .shaft { will-change: opacity; }
+/* the invitation is a single screen now: it settles within one scroll from the garden, and one scroll more takes you on to the Welcome Reception */
+.inv--arch { height: 100svh; }
