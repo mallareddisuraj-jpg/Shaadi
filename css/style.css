@@ -1,3 +1,10 @@
+@font-face { font-family: "Fell Figures"; font-style: normal; font-weight: 400; font-display: swap; unicode-range: U+0030-003A; src: url("../assets/fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2"); }
+/* fonts served with the site itself, so they load wherever it is opened */
+@font-face { font-family: "IM Fell English"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fonts/im-fell-english-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IM Fell English"; font-style: italic; font-weight: 400; font-display: swap; src: url("../assets/fonts/im-fell-english-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "IM Fell English SC"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fonts/im-fell-english-sc-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500; font-display: swap; src: url("../assets/fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Pinyon Script"; font-style: normal; font-weight: 400; font-display: swap; src: url("../assets/fonts/pinyon-script-latin-400-normal.woff2") format("woff2"); }
 /* ---------- Tokens ---------- */
 :root {
   --teal: #3f8f80;
@@ -9,15 +16,14 @@
   --lantern-hi: #ffd68c;
   --lantern: #f79c3e;
   --lantern-lo: #d66026;
-  --serif-caps: "Cinzel", "Times New Roman", serif;
-  --serif: "Cormorant Garamond", Georgia, serif;
+  --serif-caps: "IM Fell English SC", "IM Fell English", Georgia, serif;
+  --serif: "IM Fell English", Georgia, serif;
   --deva: "Tiro Devanagari Sanskrit", serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html, body { margin: 0; background: var(--night); color: var(--ivory); }
 body { font-family: var(--serif); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-body.locked { overflow: hidden; height: 100vh; }
 h1, h2, h3, p, figure { margin: 0; }
 section { position: relative; overflow: hidden; }
 
@@ -66,7 +72,6 @@ section { position: relative; overflow: hidden; }
 .stars i { position: absolute; width: 130px; height: 1.6px; border-radius: 2px; opacity: 0; transform-origin: 100% 50%;
   background: linear-gradient(90deg, rgba(255,255,255,0), rgba(220,235,255,.55) 70%, #fff); filter: drop-shadow(0 0 4px rgba(200,225,255,.8)); }
 .stars i::after { content: ""; position: absolute; right: -2px; top: 50%; width: 4px; height: 4px; margin-top: -2px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px 2px rgba(210,230,255,.9); }
-body.cover-live .stars i { animation: shoot 20s linear var(--d) infinite; }
 @keyframes shoot {
   0%    { opacity: 0; transform: rotate(var(--a)) translateX(0) scaleX(.4); }
   1.5%  { opacity: 1; }
@@ -84,10 +89,10 @@ body.cover-live .stars i { animation: shoot 20s linear var(--d) infinite; }
 .art--paper { background-image: url("../assets/teal-paper.jpg"); background-size: 600px; background-repeat: repeat; }
 .art--rose { background-image: url("../assets/rose-texture.jpg"); background-size: 600px; background-repeat: repeat; }
 .art--ganesh {
-  position: relative; inset: auto; width: 200px; height: 200px; margin: 6px auto;
-  background-image: url("../assets/ganesh.png"),
-    radial-gradient(circle, rgba(244,233,212,.18) 0%, rgba(244,233,212,0) 70%);
-  background-size: contain, cover;
+  position: relative; inset: auto; width: 168px; height: 239px; margin: 6px auto;
+  background-image: url("../assets/ganesha.svg");
+  background-size: contain;
+  filter: drop-shadow(0 0 14px rgba(240,190,90,.22));
 }
 
 /* ---------- Lanterns (generated in main.js) ---------- */
@@ -109,46 +114,6 @@ body.cover-live .stars i { animation: shoot 20s linear var(--d) infinite; }
   0%, 100% { filter: blur(var(--b)) brightness(1); }
   50% { filter: blur(var(--b)) brightness(1.15); }
 }
-
-/* ---------- Gate: banana-leaf envelope tied with gold cord ---------- */
-.gate { position: fixed; inset: 0; z-index: 50; background: #07120a; display: grid; place-items: center; transition: opacity 1s ease, visibility 1s; touch-action: none; }
-.gate.is-open { opacity: 0; visibility: hidden; }
-.gate__leaves { position: absolute; inset: 0; background: url("../assets/leaves-bg.webp") center / cover; filter: brightness(.62) saturate(1.05); }
-.gate__leaves::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 55% at 50% 48%, rgba(0,0,0,.05), rgba(0,0,0,.55)); }
-.env { position: relative; width: min(84vw, 50vh, 460px); aspect-ratio: 300 / 420; perspective: 1400px; transform: translateY(-3vh);
-  filter: drop-shadow(0 26px 34px rgba(0,0,0,.6)); transition: transform 1.4s cubic-bezier(.3,.7,.2,1); }
-.env__part { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-/* The card inside is the Save the Date photo card */
-.env__card { position: absolute; left: 7%; right: 7%; top: 2%; aspect-ratio: 1122 / 1402; border-radius: 4px; overflow: hidden;
-  box-shadow: 0 2px 10px rgba(0,0,0,.35); transition: transform 1.3s cubic-bezier(.3,.7,.2,1); }
-.env__card img { display: block; width: 100%; height: 100%; }
-.env__flap { transition: transform 1.15s cubic-bezier(.55,.05,.35,1), opacity .4s ease .7s; backface-visibility: hidden; filter: drop-shadow(0 3px 5px rgba(0,0,0,.35)); }
-.env__flap--left { transform-origin: 0 50%; }
-.env__flap--right { transform-origin: 100% 50%; }
-.env__cord { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.cord { fill: none; stroke: url(#gold); stroke-width: 4.2; stroke-linecap: round; }
-.cord__band .cord, .cord__bow .cord { filter: drop-shadow(0 1px 1px rgba(40,25,0,.6)); }
-.cord__band { transition: transform .9s cubic-bezier(.6,0,.4,1), opacity .6s ease .3s; }
-.cord__bow { transform-box: view-box; transform-origin: 176px 290px; transition: transform .8s cubic-bezier(.5,0,.5,1), opacity .5s ease .25s; }
-.cord__tip { animation: tip 1.4s ease-in-out infinite alternate; }
-@keyframes tip { to { r: 6; fill: #fff3c0; } }
-.env__open { position: absolute; inset: 0; z-index: 5; background: none; border: 0; color: #fff6e6; cursor: grab; display: grid; align-items: end; justify-items: center; padding-bottom: calc(6vh + env(safe-area-inset-bottom)); font: inherit; }
-.env__open .eyebrow { padding: 10px 22px; border-radius: 999px; background: rgba(10,30,12,.6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); animation: breathe 1.6s ease-in-out infinite alternate; }
-@keyframes breathe { to { opacity: .55; } }
-/* pull: cord slides off, bow unties, flaps open, card rises and fills the screen */
-.gate.is-opening .env__open { pointer-events: none; opacity: 0; transition: opacity .3s; }
-.gate.is-opening .cord__band { transform: translateX(130%); opacity: 0; }
-.gate.is-opening .cord__bow { transform: translate(90px, 60px) scale(.3) rotate(40deg); opacity: 0; }
-.gate.is-opening .env__flap--left  { transform: rotateY(-165deg); transition-delay: .6s; }
-.gate.is-opening .env__flap--right { transform: rotateY(165deg);  transition-delay: .75s; }
-.gate.is-opening .env__card { transform: translateY(-4%); transition-delay: 1.2s; }
-.gate.is-opening .env { transform: translateY(11vh) scale(1.12); transition-delay: 1.9s; }
-.gate.is-opening .env__back { opacity: 0; transition: opacity .6s ease 1.6s; }
-.route__btn { margin-top: 18px; display: grid; gap: 14px; justify-items: center; background: none; border: 0; color: inherit; cursor: pointer; text-decoration: none; font: inherit; }
-.gate__ring { width: 96px; height: 96px; border-radius: 50%; border: 1.5px solid rgba(244,233,212,.9); display: grid; place-items: center; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
-.route__btn:hover .gate__ring { transform: scale(1.08); }
-.gate__dot { width: 44px; height: 44px; border-radius: 50%; border: 7px solid var(--ivory); animation: pulse 1.4s ease-in-out infinite alternate; }
-@keyframes pulse { to { transform: scale(1.12); } }
 
 /* ---------- 01 Sky ---------- */
 .scene { height: 100vh; min-height: 640px; }
@@ -206,23 +171,23 @@ body.cover-live .stars i { animation: shoot 20s linear var(--d) infinite; }
 .reveal { opacity: 0; transform: translateY(30px); transition: opacity 1.4s cubic-bezier(.22,1,.36,1), transform 1.4s cubic-bezier(.22,1,.36,1); transition-delay: var(--rd, 0s); }
 .reveal.in { opacity: 1; transform: none; }
 
-/* ---------- Music ---------- */
+/* ---------- Music: a small round speaker button in the top right corner ---------- */
 .music {
-  position: fixed; right: 20px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 40;
-  display: flex; align-items: center; gap: 10px; padding: 12px 18px;
-  border-radius: 999px; border: 1px solid var(--ivory); background: rgba(20,40,60,.5); color: var(--ivory);
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-  font-family: var(--serif-caps); font-size: 11px; letter-spacing: .22em; text-transform: uppercase; cursor: pointer;
-  opacity: 0; pointer-events: none; transition: opacity .8s ease;
+  position: fixed; right: calc(14px + env(safe-area-inset-right)); top: calc(14px + env(safe-area-inset-top)); z-index: 40;
+  display: grid; place-items: center; width: 40px; height: 40px; padding: 0;
+  border-radius: 50%; border: 1px solid rgba(255,245,221,.55); background: rgba(7,33,26,.45); color: #fff5dd;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: opacity .8s ease, transform .2s ease, background .3s ease;
 }
-body:not(.locked) .music { opacity: 1; pointer-events: auto; }
-.music__bars { display: flex; align-items: flex-end; gap: 2px; height: 14px; }
-.music__bars i { width: 2px; height: 14px; background: currentColor; border-radius: 1px; transform-origin: bottom; transform: scaleY(.25); }
-.music.is-playing .music__bars i { animation: eq .9s ease-in-out infinite alternate; }
-.music.is-playing .music__bars i:nth-child(2) { animation-duration: 1.1s; }
-.music.is-playing .music__bars i:nth-child(3) { animation-duration: .8s; }
-.music.is-playing .music__bars i:nth-child(4) { animation-duration: 1.25s; }
-@keyframes eq { from { transform: scaleY(.25); } to { transform: scaleY(1); } }
+.music:active { transform: scale(.92); }
+.music:focus-visible { outline: 2px solid #e9cf8f; outline-offset: 3px; }
+.music__icon { width: 20px; height: 20px; overflow: visible; }
+.music__on { display: none; }
+.music.is-playing .music__off { display: none; }
+.music.is-playing .music__on { display: inline; }
+.music.is-playing .music__on path { animation: wave 1.6s ease-in-out infinite; }
+.music.is-playing .music__on .w2 { animation-delay: .25s; }
+@keyframes wave { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
 .yt { position: fixed; width: 1px; height: 1px; left: -10px; top: -10px; opacity: 0; pointer-events: none; overflow: hidden; }
 
 /* ---------- Small screens ---------- */
@@ -233,8 +198,7 @@ body:not(.locked) .music { opacity: 1; pointer-events: auto; }
 
 @media (prefers-reduced-motion: reduce) {
   .cv, .cover__wind path, .stars i { animation: none !important; }
-  .lantern, .gate__dot, .scroll-cue, .env__open .eyebrow { animation: none; }
-  .env, .env__flap, .cord__band, .cord__bow, .env__card { transition: none !important; }
+  .lantern, .scroll-cue { animation: none; }
   .cord__tip { animation: none; }
   .reveal { transition: none; opacity: 1; transform: none; }
   [data-speed] { transform: none !important; }
@@ -283,9 +247,9 @@ body:not(.locked) .music { opacity: 1; pointer-events: auto; }
   background: var(--bg);
   overflow-x: clip; overflow-y: visible;
 }
-.card           { --prev: var(--night);  --bg: var(--indigo); }
-.photo          { --prev: var(--indigo); --bg: var(--indigo); }
-.events-intro   { --prev: var(--indigo); --bg: var(--plum); }
+.card           { --prev: var(--pool);   --bg: var(--pool); }
+.photo          { --prev: var(--pool);   --bg: var(--pool); }
+.events-intro   { --prev: var(--pool);   --bg: var(--plum); }
 .event--welcome { --prev: var(--plum);   --bg: var(--plum);  --ink: var(--ivory); }
 .event--dinner  { --prev: var(--plum);   --bg: var(--night); --ink: var(--ivory); }
 .event--haldi   { --prev: var(--night);  --bg: var(--olive); --ink: var(--ivory); }
@@ -398,3 +362,1226 @@ body.sheet-open { overflow: hidden; }
   60%      { opacity: calc(var(--o) * .45); transform: scale(.86); }
 }
 @media (prefers-reduced-motion: reduce) { .cv--stars .tw { animation: none; } }
+
+/* the invitation's paper texture fades in below the water instead of starting on a hard line */
+.card.textured::before, .card.textured::after { -webkit-mask-image: linear-gradient(180deg, transparent, #000 420px); mask-image: linear-gradient(180deg, transparent, #000 420px); }
+
+/* ==========================================================================
+   City-style layout: the painting at full width under a field of drifting lanterns,
+   then one teal page (the pool's water) for the invitation, the events, the couple, RSVP and the countdown
+   ========================================================================== */
+:root { --pool: #044c48; --pale: #f3ecba; --sage: #dcdda6; --orange: #f0a640;
+  --hw: max(100vw, 73vh);                 /* painting width: wider than a phone so it reaches past one screen */ }
+body { background: #07211a; }
+
+/* one long page: the main scene overlaps and dissolves into foliage, which runs unbroken to the end */
+.hero { --w: max(100vw, 118svh); --h: calc(var(--w) * .89); position: relative; z-index: 3; height: min(var(--h), 118svh); overflow: hidden; }
+.hero__canvas { position: absolute; left: 50%; bottom: 0; width: var(--w); height: var(--h); margin-left: calc(var(--w) / -2); }
+.hero__scene { position: absolute; inset: 0; -webkit-mask-image: linear-gradient(#000 84%, transparent); mask-image: linear-gradient(#000 84%, transparent); }
+.hero__date, .hero__names { position: absolute; left: 0; right: 0; z-index: 2; text-align: center; color: #fbf6e0;
+  font-family: var(--serif); font-style: italic; font-weight: 500; text-shadow: 0 1px 12px rgba(10,30,15,.8); }
+.hero__date { top: 38%; font-size: calc(var(--w) * .0155); }
+.hero__date b { display: block; font-weight: 500; font-size: 1.6em; line-height: 1.4; }
+.hero__names { top: 85%; font-size: calc(var(--w) * .038); line-height: 1; }
+
+.grove { position: relative; z-index: 2; margin-top: -30svh; padding-top: 34svh; color: var(--pale); text-align: center; overflow: clip;
+  background: url("../assets/crayon/foliage.webp") center top / max(100%, 560px) auto repeat-y; }
+/* a soft shade, never a hard band, keeps the words readable while the leaves stay visible at the edges */
+.grove::before { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(#07211a, rgba(7,33,26,.5) 50svh, rgba(7,33,26,.5)),
+              radial-gradient(60% 100% at 50% 50%, rgba(5,28,22,.62), rgba(5,28,22,.1)); }
+.grove > section { position: relative; z-index: 1; overflow: visible; background: none; text-shadow: 0 1px 10px rgba(3,20,15,.95), 0 0 3px rgba(3,20,15,.7); }
+
+.inv { max-width: 640px; margin: 0 auto; padding: 10px 24px 30px; display: grid; justify-items: center; gap: 10px; }
+.inv__om { font-family: var(--deva); font-size: 16px; }
+.inv__ganesha { width: 150px; height: 214px; margin: 6px 0 22px; background: url("../assets/ganesha.svg") center / contain no-repeat;
+  filter: drop-shadow(0 0 14px rgba(240,190,90,.25)); }
+.inv__line { font-family: var(--serif); font-size: 20px; line-height: 1.45; }
+.inv__line--gap { margin-top: 26px; }
+.inv__invite { font-family: var(--serif); font-weight: 400; text-transform: uppercase; letter-spacing: .04em;
+  font-size: clamp(70px, 22vw, 120px); line-height: 1; margin: 34px 0 10px; }
+.inv__couple { display: grid; font-family: var(--serif); font-size: clamp(60px, 19vw, 96px); line-height: 1.05; margin: 10px 0 16px; }
+.inv__couple .amp { font-size: .8em; }
+
+.big { font-family: var(--serif-caps); font-weight: 400; text-transform: uppercase; color: var(--sage);
+  font-size: clamp(42px, 13vw, 76px); line-height: 1.05; }
+.hint { font-family: var(--serif); font-size: 19px; color: var(--sage); margin-top: 14px; }
+.route2, .rsvp2 { padding: 90px 24px; display: grid; justify-items: center; gap: 22px; }
+.ring { position: relative; display: grid; place-items: center; width: 116px; height: 116px; border-radius: 50%; padding: 0; cursor: pointer;
+  background: none; border: 1px solid rgba(243,236,186,.45); animation: ringPulse 2.4s ease-in-out infinite; }
+.ring i { display: block; width: 66px; height: 66px; border-radius: 50%; border: 2px solid var(--pale); box-shadow: 0 0 18px rgba(243,236,186,.25); }
+@keyframes ringPulse { 50% { transform: scale(1.06); border-color: rgba(243,236,186,.8); } }
+
+.events { display: grid; justify-items: center; gap: 120px; padding: 30px 24px 110px; }
+.ev { width: 100%; max-width: 380px; display: grid; justify-items: center; gap: 12px; }
+.ev__frame { position: relative; width: min(88vw, 340px); aspect-ratio: 328 / 431; margin-bottom: 26px; }
+.ev__oval { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; border: 3px solid #e9cf8f;
+  box-shadow: 0 0 0 7px rgba(233,207,143,.16), 0 22px 44px rgba(0,0,0,.35); }
+.ev__oval img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ev__flower { position: absolute; z-index: 2; height: auto; pointer-events: none; filter: drop-shadow(0 10px 14px rgba(0,0,0,.35)); }
+.ev__flower--tr { right: -16%; top: -9%; width: 58%; rotate: 16deg; }
+.ev__flower--bl { left: -18%; bottom: -7%; width: 56%; rotate: -10deg; }
+.ev__name { font-family: var(--serif-caps); font-weight: 400; font-size: 30px; text-transform: uppercase; letter-spacing: .04em; }
+.ev__info { font-family: var(--serif); font-size: 18px; line-height: 1.5; }
+.ev__route { font-family: var(--serif); font-size: 14px; letter-spacing: .22em; text-transform: uppercase; color: var(--pale);
+  text-decoration: none; border-bottom: 1px solid rgba(243,236,186,.5); padding-bottom: 3px; margin-top: 6px; }
+
+.meet { max-width: 640px; margin: 0 auto; padding: 60px 24px 40px; display: grid; justify-items: center; gap: 10px; color: #fbede2; }
+.meet__pre { font-family: var(--serif-caps); font-size: 21px; text-transform: lowercase; }
+.meet__title { font-family: var(--serif-caps); font-weight: 400; font-size: clamp(36px, 11vw, 58px); line-height: 1.05; }
+.meet__photo { width: min(80vw, 330px); margin: 30px 0; border: 3px solid #e9cf8f; border-radius: 999px 999px 16px 16px; overflow: hidden;
+  box-shadow: 0 0 0 7px rgba(233,207,143,.16), 0 22px 44px rgba(0,0,0,.35); }
+.meet__photo img { display: block; width: 100%; height: auto; }
+.meet__text { font-family: var(--serif); font-size: 20px; line-height: 1.5; max-width: 520px; }
+
+.count { padding: 120px 24px 150px; display: grid; justify-items: center; gap: 12px; }
+.count .lanterns { z-index: 0; }
+.count > :not(.lanterns) { position: relative; z-index: 1; }
+.count__title { font-family: var(--serif); font-weight: 500; color: var(--orange); font-size: clamp(42px, 13vw, 66px); line-height: 1.05; }
+.count__clock { font-family: var(--serif); color: var(--orange); font-size: clamp(34px, 11vw, 52px); font-variant-numeric: tabular-nums; margin-top: 18px; }
+.count__units { display: flex; gap: clamp(22px, 7vw, 44px); font-family: var(--serif); font-size: 14px; letter-spacing: .2em; text-transform: uppercase; color: var(--orange); opacity: .85; }
+.count__note { font-family: var(--serif); font-size: 16px; line-height: 1.6; color: var(--orange); margin-top: 28px; }
+
+@media (prefers-reduced-motion: reduce) { .lf img, .ring { animation: none; } }
+/* the event paintings already carry their own oval frame: show them whole, with the flowers on their corners */
+.ev__frame { aspect-ratio: auto; }
+.ev__oval { position: relative; inset: auto; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
+.ev__oval img { height: auto; object-fit: contain; filter: drop-shadow(0 18px 30px rgba(0,0,0,.35)); }
+
+/* the lotus stands beside the painting, not over it */
+.ev__flower--tr { width: 34%; right: -8%; top: -7%; }
+.ev__flower--bl { width: 34%; left: -12%; bottom: -5%; }
+
+/* ---------- everything moves ---------- */
+.inv__line, .meet__text, .count__note, .ev__info { text-wrap: balance; }
+.ly { position: absolute; display: block; will-change: transform; }
+.ly img { display: block; width: 100%; height: 100%; will-change: transform; }
+.ly--ripples img  { animation: ripple2 7s ease-in-out infinite alternate; }
+.ly--boat img     { animation: boat 6s ease-in-out infinite alternate; transform-origin: 50% 70%; }
+.ly--tassels img  { animation: swing 3.4s ease-in-out infinite alternate; transform-origin: 50% 0; --s: 5deg; }
+.ly--bells img    { animation: swing 5s ease-in-out infinite alternate; transform-origin: 50% 0; --s: 3.5deg; }
+.ly--fronds-r img { animation: lean2 6.5s ease-in-out infinite alternate; transform-origin: 50% 0; --s: 1.6deg; }
+.ly--fronds-l img { animation: lean2 7.2s ease-in-out -2s infinite alternate; transform-origin: 55% 0; --s: 1.5deg; }
+.ly--canopy-l img { animation: lean2 6s ease-in-out -1s infinite alternate; transform-origin: 10% 0; --s: 1.8deg; }
+.ly--vine img     { animation: swing 8s ease-in-out -3s infinite alternate; transform-origin: 50% 0; --s: .7deg; }
+.ly--banana-r img { animation: lean2 5.5s ease-in-out infinite alternate; transform-origin: 60% 100%; --s: 1.5deg; }
+.ly--teal img     { animation: lean2 4.6s ease-in-out -2s infinite alternate; transform-origin: 70% 100%; --s: 2.2deg; }
+.ly--plumeria img { animation: lean2 4.2s ease-in-out -1s infinite alternate; transform-origin: 50% 100%; --s: 2deg; }
+.ly--ferns img    { animation: lean2 5.2s ease-in-out infinite alternate; transform-origin: 50% 100%; --s: .7deg; }
+.ly--side-l img   { animation: lean2 7s ease-in-out infinite alternate; transform-origin: 0 100%; --s: .8deg; }
+.ly--side-r img   { animation: lean2 7.6s ease-in-out -3s infinite alternate; transform-origin: 100% 100%; --s: .8deg; }
+@keyframes lean2 { from { transform: rotate(calc(var(--s) * -1)); } to { transform: rotate(var(--s)); } }
+@keyframes swing { from { transform: skewX(calc(var(--s) * -1)); } to { transform: skewX(var(--s)); } }
+@keyframes ripple2 { from { transform: translateX(-1.2%); opacity: .55; } to { transform: translateX(1.2%); opacity: 1; } }
+/* the two swans drift slowly across the far water, behind the couple, then come round again */
+.ly--swans { animation: swim 38s linear infinite; }   /* across the open water a phone shows, behind the couple */
+.ly--swans img { animation-duration: 4.5s; }
+/* they start just at the left edge of the water a phone shows, so they are gliding in the moment the garden opens */
+@keyframes swim { 0% { transform: translateX(185%); opacity: 0; } 4% { opacity: .92; } 90% { opacity: .92; } 100% { transform: translateX(590%); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ly--swans { animation: none; transform: translateX(80%); } }
+@keyframes boat { from { transform: translate(-3%, -1%) rotate(-1.6deg); } to { transform: translate(3%, 2%) rotate(1.6deg); } }
+.shaft { position: absolute; left: 41%; top: -5%; width: 6%; height: 78%; transform-origin: 50% 0; rotate: 9deg;
+  background: linear-gradient(rgba(240,238,170,.34), rgba(240,238,170,0)); filter: blur(14px); animation: shaft 6s ease-in-out infinite alternate; }
+.shaft--2 { left: 53%; width: 9%; rotate: -7deg; animation-delay: -3s; }
+@keyframes shaft { from { opacity: .15; } to { opacity: .9; } }
+/* fireflies and falling petals drift over the whole page */
+.flies { position: fixed; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; }
+.flies i { position: absolute; border-radius: 50%; width: 5px; height: 5px; background: #fff3a8; box-shadow: 0 0 10px 3px rgba(255,232,130,.65);
+  animation: fly var(--t) ease-in-out var(--d) infinite alternate, blink 2.6s ease-in-out var(--d) infinite; }
+.flies b { position: absolute; top: -20px; width: 11px; height: 8px; border-radius: 80% 10% 80% 20%; background: #f4b39c; animation: petalfall var(--t) linear var(--d) infinite; }
+@keyframes fly { to { transform: translate(var(--x), var(--y)); } }
+@keyframes blink { 0%, 100% { opacity: .1; } 50% { opacity: .9; } }
+@keyframes petalfall { to { transform: translate(var(--x), 108vh) rotate(720deg); } }
+.ev__flower { animation: lean2 5s ease-in-out infinite alternate; --s: 3deg; transform-origin: 50% 100%; }
+.ev__flower--tr { transform-origin: 50% 50%; --s: 5deg; }
+.inv__ganesha { animation: glowG 4s ease-in-out infinite alternate; }
+@keyframes glowG { to { filter: drop-shadow(0 0 22px rgba(255,205,105,.7)); } }
+.hero.is-away * { animation-play-state: paused !important; }
+@media (max-aspect-ratio: 3/4) { .ly--side-l, .ly--side-r { display: none; } }
+@media (prefers-reduced-motion: reduce) { .ly img, .shaft, .ev__flower, .inv__ganesha { animation: none; } .flies { display: none; } }
+
+/* ==========================================================================
+   The events: each scene pours into the next
+   ========================================================================== */
+:root { --tea: #b0652c; }
+.evt { position: relative; z-index: 5; text-align: center; display: grid; justify-items: center; gap: 12px; padding: 0 24px; color: #fff5dd; }
+.evt__day { font-family: var(--serif); font-size: clamp(19px, 5vw, 24px); }
+.evt__name { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: clamp(50px, 14vw, 104px); line-height: 1.04; margin: 0; }
+.evt__time { font-family: var(--serif-caps); font-size: clamp(19px, 5.2vw, 26px); letter-spacing: .05em; }
+.evt__note { font-family: var(--serif); font-size: clamp(18px, 4.8vw, 22px); }
+
+
+.sc { position: relative; overflow: clip; z-index: 3; }
+.sc__canvas { --w: max(100vw, 110svh); position: absolute; left: 50%; bottom: 0; width: var(--w); height: calc(var(--w) * var(--r)); margin-left: calc(var(--w) / -2); pointer-events: none; }
+.sc--night { --r: .75; height: calc(120svh + max(75vw, 82svh)); margin-top: -1px;
+  background: linear-gradient(var(--tea), #c8703a 12%, #b9523f 22%, #7a3458 36%, #35265c 50%, #14204a 64%, #0f1c40); }
+.sc--night .evt { padding-top: 62svh; }
+.sc--night .evt, .sc--end .count { text-shadow: 0 2px 16px rgba(5,8,30,.7); }
+.ev-moon { transform: translate3d(0, calc((1 - var(--p)) * 45%), 0); }
+.ev-hills { transform: translate3d(0, calc((1 - var(--p)) * 14%), 0); }
+.ev-palace { transform: translate3d(0, calc((1 - var(--p)) * 12%), 0); }
+.ev-lights1 img { animation: swing 5s ease-in-out infinite alternate, glimmer 2.8s ease-in-out infinite alternate; --s: .8deg; transform-origin: 50% 0; }
+.ev-lights2 img { animation: swing 6s ease-in-out -2s infinite alternate, glimmer 3.4s ease-in-out -1s infinite alternate; --s: -.8deg; transform-origin: 50% 0; }
+@keyframes glimmer { from { filter: brightness(.8); } to { filter: brightness(1.2); } }
+.sc--night .ev-front img { animation: lean2 6s ease-in-out infinite alternate; transform-origin: 50% 100%; --s: .5deg; }
+.stars2 { position: absolute; left: 0; right: 0; top: 34%; bottom: 25%; -webkit-mask-image: linear-gradient(transparent, #000 40%); mask-image: linear-gradient(transparent, #000 40%); }
+.stars2 i { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #fff6da; animation: blink var(--t) ease-in-out var(--d) infinite; }
+
+.sc--haldi { --r: .75; height: 250svh; margin-top: -1px;
+  background: linear-gradient(#08202a, #15222f 4%, #4b2b3d 13%, #a5483a 23%, #e37d2c 34%, #f5a92c 48%, #f8bd35 62%, #f6b52f); }
+.sc--haldi .evt { position: absolute; left: 0; right: 0; top: 54%; translate: 0 -50%; color: #7a1c22; }
+.splat { position: absolute; left: 50%; top: 54%; width: max(125vw, 100svh); height: max(125vw, 100svh); translate: -50% -50%; overflow: visible; z-index: 2; }
+.splat g { transform: scale(var(--s, 0)) rotate(calc((1 - var(--s, 0)) * -40deg)); }
+/* the marigold strands hang from the dawn sky, the turmeric bowl waits at the bottom */
+.sc--haldi .sc__canvas { height: auto; top: 0; bottom: 0; }
+.sc--haldi .ly { top: auto !important; }
+.ev-strands, .ev-strands2 { top: 0 !important; height: auto !important; }
+.ev-strands2 { translate: 0 calc(var(--p) * -4svh); }
+.ev-strands img { animation: swing 5s ease-in-out infinite alternate; transform-origin: 50% 0; --s: 1.6deg; }
+.ev-strands2 img { animation: swing 6.4s ease-in-out -2s infinite alternate; transform-origin: 50% 0; --s: -1.8deg; }
+.ev-urli { bottom: 4svh; height: auto !important; z-index: 3; }
+.ev-urli img { height: auto; }
+
+.sc--wed { --r: .8; height: calc(95svh + max(80vw, 88svh) + 45svh); margin-top: -1px;
+  background: linear-gradient(#f6b52f, #f09a34 10%, #dd6b3a 22%, #b23a42 36%, #7c1c38 52%, #541129 70%, #43101f 84%, #24141c); }
+.sc--wed .evt { padding-top: 40svh; text-shadow: 0 2px 16px rgba(80,10,20,.5); }
+.sc--wed .sc__canvas { bottom: 42svh; }
+.sc--wed .sc__canvas { --w: max(100vw, 110svh); }
+.ev-glow img { animation: glowPulse 3s ease-in-out infinite alternate; }
+@keyframes glowPulse { from { opacity: .55; } to { opacity: 1; } }
+.ev-drape-l { transform: translate3d(calc((1 - var(--k, 0)) * 34%), 0, 0) scaleX(calc(1 + (1 - var(--k, 0)) * .5)); }
+.ev-drape-r { transform: translate3d(calc((1 - var(--k, 0)) * -34%), 0, 0) scaleX(calc(1 + (1 - var(--k, 0)) * .5)); }
+.ev-garland img { animation: swing 4.6s ease-in-out infinite alternate; transform-origin: 50% 0; --s: .7deg; }
+.ev-garland { transform-origin: 50% 0; transform: scaleY(calc(.15 + .85 * var(--k, 0))); }
+.ev-flame img { animation: flame 1s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+@keyframes flame { 0% { transform: scale(1, .92) skewX(-3deg); } 50% { transform: scale(.94, 1.08) skewX(3deg); } 100% { transform: scale(1.04, .98) skewX(-1deg); } }
+
+/* back into the garden: the leaves fade in over the wedding's dusk */
+.grove--2 { margin-top: -42svh; padding-top: 46svh; z-index: 4; -webkit-mask-image: linear-gradient(transparent, #000 42svh, #000 calc(100% - 40svh), transparent); mask-image: linear-gradient(transparent, #000 42svh, #000 calc(100% - 40svh), transparent); padding-bottom: 40svh; }
+.grove--2::before { background: radial-gradient(60% 100% at 50% 50%, rgba(5,28,22,.72), rgba(5,28,22,.35)), linear-gradient(rgba(7,33,26,.45), rgba(7,33,26,.45)); }
+.hang { position: relative; width: min(74vw, 310px); margin: 70px 0 34px; transform-origin: 50% -60px; animation: lean2 4.5s ease-in-out infinite alternate; --s: 2.4deg; }
+.hang::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 2px; height: 60px; background: #e9cf8f; }
+.hang img { display: block; width: 100%; filter: drop-shadow(0 18px 26px rgba(0,0,0,.5)); }
+.rings { display: flex; gap: clamp(26px, 9vw, 80px); justify-content: center; margin: 10px 0; }
+.rings > div { display: grid; justify-items: center; width: 136px; }
+.sc--end { --r: .45; margin-top: -40svh; padding-top: 40svh; height: auto; min-height: 150svh; background: linear-gradient(#07211a, #07211a 25%, #0b2c33 55%, #08202c); }
+.sc--end .sc__canvas { --w: max(100vw, 120svh); }
+.sc--end .count { position: relative; z-index: 2; }
+.sc--end [class*="ev-d"] img { animation: bobD 4s ease-in-out infinite alternate; }
+.sc--end .ly:nth-child(3n) img { animation-duration: 5.2s; animation-delay: -2s; }
+.sc--end .ly:nth-child(3n+1) img { animation-duration: 4.6s; animation-delay: -1s; }
+@keyframes bobD { from { transform: translate(-5%, -3%) rotate(-2deg); } to { transform: translate(5%, 4%) rotate(2deg); } }
+.ev-water img { animation: ripple2 6s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .hang { animation: none; } }
+
+.stm { opacity: 0; animation: stm 3.4s ease-in-out infinite; }
+@keyframes stm { 0% { opacity: 0; transform: translateY(14px); } 45% { opacity: .55; } 100% { opacity: 0; transform: translateY(-34px); } }
+.count { text-align: center; }
+.sc--end .count { padding-top: 14svh; }
+
+/* a row of marigolds along the hedge: the strands hang from it, and it covers the join between night and dawn */
+.sc--haldi { overflow-x: clip; overflow-y: visible; z-index: 4; }
+.sc--haldi .ev-toran { top: calc(var(--w) * -.03) !important; height: auto !important; z-index: 2; }
+.sc--wed { z-index: 4; }
+.ev-floor { -webkit-mask-image: linear-gradient(#000 45%, transparent); mask-image: linear-gradient(#000 45%, transparent); }
+
+/* ==========================================================================
+   One section, one phone screen: words and picture together, no empty stretches.
+   Sizes follow the screen's height (svh) so short phones fit too.
+   ========================================================================== */
+.hero { --w: max(100vw, 112.5svh); height: min(var(--h), 100svh); }
+.grove { margin-top: -14svh; padding-top: 14svh; }
+.inv { min-height: 100svh; padding: 2svh 20px; gap: 0; align-content: space-evenly; }
+.inv__om { font-size: max(14px, 1.9svh); }
+.inv__ganesha { width: 13.5svh; height: 19.2svh; margin: 0; }
+.inv__line { font-size: clamp(16px, 2.45svh, 22px); line-height: 1.35; }
+.inv__line--gap { margin: 0; }
+.inv__invite { font-size: min(21vw, 10.5svh); margin: 0; }
+.inv__couple { font-size: min(17vw, 8.2svh); line-height: 1; margin: 0; }
+.inv__couple .amp { font-size: .62em; line-height: 1; }
+
+.evt { gap: 1.2svh; }
+.evt__name { font-size: min(14vw, 9.4svh); }
+.evt__day, .evt__time { font-size: clamp(17px, 2.7svh, 26px); }
+.evt__note { font-size: clamp(16px, 2.4svh, 22px); }
+
+.sc--night { height: max(100svh, calc(36svh + 62vw)); }
+.sc--night .evt { padding-top: 13svh; }
+.sc--night .sc__canvas { --w: max(100vw, 72svh); }
+.sc--night { background: linear-gradient(var(--tea), #b9523f 9%, #7a3458 22%, #35265c 38%, #14204a 56%, #0f1c40); }
+.stars2 { top: 22%; }
+
+.sc--haldi { height: 100svh; background: linear-gradient(#08202a, #3a2638 8%, #a5483a 18%, #e37d2c 30%, #f5a92c 45%, #f8bd35 70%, #f6b52f); }
+.sc--haldi .sc__canvas { --w: max(100vw, 78svh); }
+.sc--haldi .evt, .splat { top: 48%; }
+.splat { width: min(122vw, 60svh); height: min(122vw, 60svh); }
+.ev-urli { bottom: 0; }
+@media (min-aspect-ratio: 1/1) { .ev-urli { transform: scale(.55); transform-origin: 50% 100%; } }
+
+.sc--wed { height: 108svh; background: linear-gradient(#f6b52f, #ee9434 8%, #d8633b 20%, #a8323f 36%, #741a37 55%, #4c1027 80%, #2c1420); }
+.sc--wed .evt { padding-top: 9svh; }
+.sc--wed .sc__canvas { --w: 70svh; bottom: 8svh; }
+.ev-floor { -webkit-mask: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); mask: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); }
+
+.grove--2 { margin-top: -10svh; padding: 0; -webkit-mask-image: linear-gradient(transparent, #000 10svh, #000 calc(100% - 8svh), transparent); mask-image: linear-gradient(transparent, #000 10svh, #000 calc(100% - 8svh), transparent); }
+.meet { min-height: 100svh; padding: 9svh 24px 3svh; gap: 0; align-content: space-evenly; }
+.meet__pre { font-size: 2.4svh; }
+.meet__title { font-size: min(8.6vw, 5.6svh); white-space: nowrap; }
+.hang { width: min(72vw, 39svh); margin: 4svh 0 0; }
+.hang::before { height: 4svh; }
+.meet__text { font-size: clamp(16px, 2.35svh, 21px); line-height: 1.4; }
+.rsvp2 { min-height: 92svh; padding: 4svh 24px; align-content: center; gap: 3.5svh; }
+.big { font-size: min(12vw, 8svh); }
+.sc--end { margin-top: -8svh; padding: 0; min-height: 0; height: 108svh; }
+.sc--end .count { padding: 18svh 24px 0; gap: 1.4svh; }
+.sc--end .sc__canvas { --w: max(100vw, 96svh); }
+.count__title { font-size: min(11.5vw, 7svh); }
+.count__note { margin-top: 1svh; }
+.ev-floor { -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent), linear-gradient(#000 50%, transparent); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent), linear-gradient(#000 50%, transparent); mask-composite: intersect; }
+@media (min-aspect-ratio: 1/1) {
+  .sc--night { height: 100svh; }
+  .sc--night .evt { padding-top: 5svh; }
+  .sc .evt__name br { display: none; }
+  .sc--night .ev-moon { margin-left: 33%; margin-top: 4%; }
+  .sc--wed .sc__canvas { --w: 88svh; }
+}
+
+/* ---------- Opening globe ---------- */
+body.in-space { overflow: hidden; height: 100svh; }
+body.in-space .music { opacity: 0; pointer-events: none; }
+.globe { position: fixed; inset: 0; z-index: 52; overflow: hidden; touch-action: none; background: #04060c; }
+.globe canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.globe__tap { position: absolute; inset: 0; border: 0; padding: 0 0 calc(9svh + env(safe-area-inset-bottom)); background: none; cursor: pointer; display: grid; align-items: end; justify-items: center;
+  color: #fbf3d6; font-family: var(--serif-caps); font-size: 17px; letter-spacing: .14em; }
+.globe__tap span { animation: tapHint 1.6s ease-in-out infinite alternate; transition: opacity .4s; }
+@keyframes tapHint { from { opacity: .45; } to { opacity: 1; } }
+.globe.is-going .globe__tap { opacity: 0; pointer-events: none; transition: opacity .5s; }
+.globe.is-done { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 1.8s ease-in-out, visibility 1.8s; }
+/* the garden settles into place as the treetops open */
+
+/* the camera eases onto the couple */
+.hero.is-waiting .hero__canvas { transform: translate3d(0, -4%, 0) scale(1.16); transform-origin: 50% 70%; }
+.hero.is-landing .hero__canvas { transform: none; transform-origin: 50% 70%; transition: transform 3.2s cubic-bezier(.25,.6,.2,1) .15s; }
+/* the words wipe in, line by line */
+.hero__date { display: grid; justify-items: center; }
+.hero.is-waiting .hero__date, .hero.is-waiting .hero__date b, .hero.is-waiting .hero__names { clip-path: inset(-20% 100% -30% 0); }
+.hero.is-landing .hero__date { clip-path: inset(-20% -5% -30% -5%); transition: clip-path 1.1s ease 1.7s; }
+.hero.is-landing .hero__date b { clip-path: inset(-20% -5% -30% -5%); transition: clip-path 1.2s ease 2.2s; }
+.hero.is-landing .hero__names { clip-path: inset(-20% -5% -30% -5%); transition: clip-path 1.4s ease 2.9s; }
+.birds { position: absolute; top: 21%; left: 72%; width: 13%; height: auto; overflow: visible; opacity: 0; }   /* drawn inline so each bird flaps (SMIL in index.html) */
+.hero.is-landing .birds, .hero.is-home .birds { animation: flock 17s linear 1.2s infinite; }
+/* the flock rises and dips on the air as it crosses, banking a little, instead of sliding in a straight line */
+@keyframes flock {
+  0% { transform: translate(60%, 40%) scale(.8) rotate(4deg); opacity: 0; }
+  4% { opacity: .85; }
+  12% { transform: translate(-10%, 18%) scale(.86) rotate(-3deg); }
+  22% { transform: translate(-95%, 30%) scale(.93) rotate(5deg); }
+  32% { transform: translate(-185%, 2%) scale(1) rotate(-4deg); }
+  42% { transform: translate(-290%, -22%) scale(1.07) rotate(3deg); }
+  46% { opacity: .85; }
+  52%, 100% { transform: translate(-420%, -70%) scale(1.15) rotate(-2deg); opacity: 0; }
+}
+
+/* ---------- photo-real Earth ---------- */
+.globe canvas { opacity: 0; transition: opacity 1.2s ease; }
+.globe.is-lit canvas { opacity: 1; }
+.globe__tap span { opacity: 0; }
+.globe:not(.is-lit) .globe__tap span { animation: none; }
+.globe__pin { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; pointer-events: none; }
+.globe__pin i { position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: #ffb347; box-shadow: 0 0 0 2px #fff6dd, 0 0 16px 5px rgba(255,170,60,.8); }
+.globe__pin i::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid #ffd98a; animation: pinPulse 1.7s ease-out infinite; }
+@keyframes pinPulse { from { transform: scale(1); opacity: 1; } to { transform: scale(3.6); opacity: 0; } }
+.globe__pin b { position: absolute; top: 16px; left: 0; transform: translateX(-50%); white-space: nowrap; opacity: 0; transition: opacity .5s; color: #fff8e6;
+  font: italic 500 25px var(--serif); text-shadow: 0 1px 10px #000, 0 0 3px #000; }
+.globe__pin.is-named b { opacity: 1; }
+.hero.is-waiting * { animation-play-state: paused !important; }
+
+.hero.is-waiting .hero__canvas { transform: none; transform-origin: 50% 78%; }
+.hero.is-landing .hero__canvas, .hero.is-home .hero__canvas { transform: scale(1.05); transform-origin: 50% 78%; }
+.hero.is-landing .hero__canvas { transition: transform 5.4s cubic-bezier(.16,.6,.3,1); }
+
+/* ---------- The banana leaves: the white fades into them, then they part, nearest first ---------- */
+.leaves { position: fixed; inset: 0; z-index: 51; pointer-events: none; overflow: hidden; }
+.lf { position: absolute; display: block; will-change: transform; transform: rotate(var(--r)); }
+.lf img { display: block; width: 100%; height: 100%; animation: leafBreath 2.2s ease-in-out infinite alternate; }
+@keyframes leafBreath { from { transform: rotate(calc(var(--w) * -1)); } to { transform: rotate(var(--w)); } }
+body.in-space .lf img { animation-play-state: paused; }
+.leaves.is-out .lf { transform: translate3d(calc(var(--sx) * 105vmax), calc(var(--sy) * 60vmax), 0) rotate(calc(var(--r) + var(--sx) * 26deg)) scale(1.3);
+  transition: transform calc(2.1s + (4 - var(--o)) * .14s) cubic-bezier(.45,.05,.25,1) calc((4 - var(--o)) * .12s); }
+
+/* ---------- High tea: a garden at golden hour. The sky is this gradient; the scene (tools/draw_tea.py) sits along the bottom ---------- */
+.sc--tea { height: 100svh; margin-top: -1px;
+  background: linear-gradient(#0e2b20, #0e2b20 6svh, #e9cf86 13svh, #f3d488 22svh, #f6cf7c 50%, #f4bd62 72%, #eaa957); }
+.sc--tea .sc__canvas { --r: .75; --w: max(100vw, 90svh); }
+.tea-canopy { position: absolute; left: 50%; top: 0; width: max(100vw, 74svh); height: auto; transform: translateX(-50%); pointer-events: none; z-index: 2;
+  animation: canopySway 7s ease-in-out infinite alternate; transform-origin: 50% 0; }
+@keyframes canopySway { from { transform: translateX(-50%) rotate(-.4deg); } to { transform: translateX(-50%) rotate(.4deg); } }
+.sc--tea .evt { position: absolute; inset: 27svh 0 auto; color: #24402a; text-shadow: 0 0 18px rgba(255,243,200,.85), 0 0 4px rgba(255,243,200,.6); }
+.sc--tea .evt__name { color: #1c3622; }
+.ev-sun { transform: translate3d(0, calc((1 - var(--p)) * 30%), 0); }
+.ev-hills { transform: translate3d(0, calc((1 - var(--p)) * 10%), 0); }
+.ev-sun img { animation: glowPulse 4s ease-in-out infinite alternate; }
+.sc--tea .ev-front img { animation: lean2 6s ease-in-out infinite alternate; transform-origin: 50% 100%; --s: .5deg; }
+/* night falls straight after the hedge */
+.sc--night { background: linear-gradient(#153c26, #1d2c3a 8%, #2c2650 22%, #1d2350 40%, #14204a 58%, #0f1c40); }
+/* the grove's leaves darken into the canopy's solid top, so there is no seam */
+.grove::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 22svh; pointer-events: none;
+  background: linear-gradient(rgba(14,43,32,0), #0e2b20); }
+/* the hanging photo is the save-the-date button: it opens Google Calendar with the wedding filled in */
+.hang__btn { display: block; border-radius: 6px; -webkit-tap-highlight-color: transparent; transition: transform .25s ease; }
+.hang__btn:active { transform: scale(.97); }
+.hang__btn:focus-visible { outline: 2px solid #e9cf8f; outline-offset: 6px; }
+@media (hover: hover) { .hang__btn:hover { transform: scale(1.02); } }
+.hang__hint { margin: 1.4svh 0 0; }
+.hang__hint::before { content: ""; display: inline-block; width: 1.05em; height: 1.05em; margin-right: .45em; vertical-align: -.15em;
+  background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='2.5'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='2.5'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* ==========================================================================
+   Invitation: the cream arch, brought over from the earlier design and set in this site's garden.
+   Same foliage behind it, the site's greens for the words, and the reveal that every screen uses.
+   ========================================================================== */
+.inv--arch { position: relative; z-index: 3; min-height: 100svh; display: grid; place-items: center; padding: 3svh 14px; gap: 0; }
+.ia { position: relative; aspect-ratio: 284 / 590; width: min(90vw, 460px, 88svh * 284 / 590); container-type: inline-size;
+  text-shadow: none; filter: drop-shadow(0 0 22px rgba(3,20,15,.6)) drop-shadow(0 18px 40px rgba(3,20,15,.55)) drop-shadow(0 2px 5px rgba(3,20,15,.5)); }
+.ia.reveal { transform: translateY(30px) scale(.94); }
+.ia.reveal.in { transform: none; }
+.ia__arch { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ia__face { fill: #fbf3cf; }
+.ia__grain { fill: #fff; opacity: .5; }
+.ia__bevel { fill: #000; }
+.ia__copy { position: absolute; inset: 7.5% 8% 5.5% 8%; display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  text-align: center; color: #1a4c2e; font-family: var(--serif); text-wrap: balance; }
+.ia__copy p { margin: 0; }
+.ia__copy > .ia__mark { width: 14cqw; height: auto; flex: none; margin-top: -3cqw; animation: iaGlow 4s ease-in-out infinite alternate; }
+@keyframes iaGlow { from { filter: drop-shadow(0 0 0 rgba(217,88,63,0)); } to { filter: drop-shadow(0 0 2.5cqw rgba(217,88,63,.35)); } }
+.ia__copy > .ia__shloka { margin-top: 3.5cqw; font: 400 3.75cqw/1.7 var(--deva); color: #8a2f1e; }
+.ia__copy > .ia__lead { margin-top: auto; padding-top: 5cqw; font-size: 4.6cqw; line-height: 1.4; max-width: 72cqw; }
+.ia__person { display: grid; justify-items: center; gap: 2cqw; }
+.ia__copy > .ia__lead + .ia__person { margin-top: 7.5cqw; }
+.ia__name { font: italic 400 13.5cqw/1 var(--serif); color: #0f3d29; }
+.ia__rel { font-size: 4.1cqw; line-height: 1.4; color: #4b5b2a; white-space: nowrap; }
+.ia__copy > .ia__and { margin-top: 3.5cqw; font: italic 400 10cqw/1 var(--serif); color: #8a2f1e; }
+.ia__copy > .ia__and + .ia__person { margin-top: 3.5cqw; }
+.ia__copy > .ia__when { margin-top: 8.5cqw; font-size: 4.6cqw; line-height: 1.4; color: #0f3d29; }
+.ia__when sup { font-size: .6em; }
+.ia__when span { display: block; }
+.ia__copy > .ia__close { margin-top: 8cqw; font-style: italic; font-size: 5cqw; line-height: 1.4; max-width: 72cqw; margin-bottom: auto; color: #8a2f1e; }
+@media (prefers-reduced-motion: reduce) { .ia__mark { animation: none; } }
+
+/* ---------- From the garden scene to the invitation: a plain, smooth crossfade driven by scroll (js/main.js) ---------- */
+.hero__canvas { opacity: var(--fade-out, 1); }
+.inv--arch .ia { opacity: var(--fade-in, 1); }
+/* appears from the centre: held in the middle of the screen while it arrives, growing from 86% to full size */
+.inv--arch .ia.reveal, .inv--arch .ia.reveal.in { transform: translateY(calc(var(--hold, 0px) * -1)) scale(calc(.86 + var(--fade-in, 1) * .14)); transform-origin: 50% 50%; transition: none; }
+
+/* the Pichwai border inside the arch: the band's lines follow the arch exactly; the vine is laid along it by js/main.js */
+.ia__band use { fill: none; stroke-linejoin: round; }
+.ia__vine use { opacity: 0; transition: opacity .5s ease calc(var(--i) * 14ms); }
+.ia.in .ia__vine use { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .ia__vine use { opacity: 1; transition: none; } }
+
+/* ==========================================================================
+   Event pages: a picture in the middle, the details under it (from the earlier design),
+   drawn in this site's vector style and set on the same foliage as the invitation.
+   ========================================================================== */
+.evp { position: relative; z-index: 3; min-height: 100svh; height: auto; margin-top: -1px; overflow: clip;
+  display: grid; place-content: center; justify-items: center; gap: 2.6svh; padding: 4svh 20px 10svh; text-align: center;
+  background: url("../assets/crayon/foliage.webp") center top / max(100%, 560px) auto repeat-y; }
+.evp::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(#0e2b20, rgba(7,33,26,.55) 18svh, rgba(7,33,26,.55) calc(100% - 18svh), #08202a),
+              radial-gradient(70% 60% at 50% 72%, rgba(5,28,22,.75), rgba(5,28,22,.2)); }
+/* fade in over the screen above so the foliage takes over from it without a line */
+/* inside the invitation's grove, so the same foliage runs on from the arch without a seam
+   (the grove's dark bottom edge was only there to meet High Tea's canopy, which is gone) */
+.grove:not(.grove--2)::after { display: none; }
+.grove > .evp { background: none; margin-top: 0; padding-top: 2svh; }
+.grove > .evp::before { display: none; }
+.grove:not(.grove--2) { padding-bottom: 0; }
+.evp > * { position: relative; }
+.evp__card { margin: 0; width: min(84vw, 430px, 50svh * 600 / 740); filter: drop-shadow(0 16px 30px rgba(3,20,15,.6)) drop-shadow(0 2px 5px rgba(3,20,15,.5)); }
+.evp__card img { display: block; width: 100%; height: auto; }
+.evp__card.reveal { transform: translateY(30px) scale(.95); }
+.evp__card.reveal.in { transform: none; }
+.evp__text { display: grid; justify-items: center; gap: 1.1svh; width: min(88vw, 420px); color: #fff5dd; text-shadow: 0 1px 10px rgba(3,20,15,.9); transition-delay: .15s; }
+.evp__text p { margin: 0; }
+.evp__name { margin: 0; font: italic 400 min(9.6vw, 5.6svh, 58px)/1.05 var(--serif); white-space: nowrap; }
+.evp__when { font-family: var(--serif-caps); font-size: clamp(15px, 2.25svh, 21px); letter-spacing: .04em; line-height: 1.45; color: #e9cf8f; }
+.evp__desc { font-family: var(--serif); font-size: clamp(16px, 2.3svh, 21px); line-height: 1.4; text-wrap: balance; }
+.evp__attire { display: grid; gap: .4svh; margin-top: .8svh; padding-top: 1.4svh; font-family: var(--serif); font-style: italic; font-size: clamp(15px, 2.2svh, 20px);
+  background: linear-gradient(90deg, transparent, rgba(233,207,143,.7), transparent) center top / 120px 1px no-repeat; }
+.evp__attire span { font-family: var(--serif-caps); font-style: normal; font-size: .78em; letter-spacing: .16em; text-transform: uppercase; color: #e9cf8f; }
+
+/* the hero is daytime now: the date line sits on a pale sky, so it is set in the site's deep green with a soft light halo.
+   The names stay cream, over the dark foreground ferns. */
+.hero__date { color: #1c3a26; text-shadow: 0 0 14px rgba(255,248,214,.95), 0 0 4px rgba(255,248,214,.9); }
+
+/* ---------- From the garden to the invitation: the opening's banana leaves close back in (js/main.js moves them) ---------- */
+.gather { position: fixed; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; visibility: hidden; }
+.gl { position: absolute; display: block; will-change: transform; transform: translate3d(200vmax, 0, 0); }
+.gl img { display: block; width: 100%; height: 100%; animation: leafBreath 2.6s ease-in-out infinite alternate; }
+body.in-space .gather { display: none; }
+/* the copy inside the grove: under the arch, above the grove's own foliage; its lower edge softens as it scrolls away */
+.gather--back { z-index: 1; -webkit-mask-image: linear-gradient(#000 calc(100% - var(--fe, 0vh)), transparent); mask-image: linear-gradient(#000 calc(100% - var(--fe, 0vh)), transparent); }
+
+/* The invitation is its own full screen: the section is taller than the screen, and the frame stays pinned dead centre
+   over the banana leaves for that extra stretch of scrolling, so it never sits low or shows the page below. */
+.inv--arch { display: block; align-content: normal; height: 170svh; min-height: 0; padding: 0; }
+.ia-pin { position: sticky; top: 0; height: 100svh; display: grid; place-items: center; padding: 0 14px; }
+
+/* ==========================================================================
+   Event pages (crayon): full-screen scenery round the edges, the details in the open middle.
+   The art is drawn in the phone's frame (390 x 844) and covers the screen; on a wide screen it stays phone-shaped
+   in the middle with its own sky, softened, filling the sides. The sky is set by the hour of each event.
+   ========================================================================== */
+.evx { position: relative; z-index: 3; height: 100svh; min-height: 560px; overflow: clip; display: grid; place-items: center; }
+.evx__bg { position: absolute; inset: 0; }
+.evx__bg img { width: 100%; height: 100%; object-fit: cover; filter: blur(22px) saturate(1.05); transform: scale(1.15); }
+.evx__art { position: absolute; left: 50%; top: 50%; width: max(100vw, 100svh * 390 / 844); aspect-ratio: 390 / 844; transform: translate(-50%, -50%); }
+@media (min-aspect-ratio: 3/4) { .evx__art { width: calc(100svh * 390 / 844); } }
+.evx__art img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* gentle life: the far scenery and the ground drift a little against each other as the page scrolls,
+   the hanging things sway from where they hang, and lights and fire breathe */
+.evx__left { transform-origin: var(--ol, 0 0); animation: swayL 7s ease-in-out infinite alternate; }
+.evx__right { transform-origin: var(--or, 100% 0); animation: swayR 8s ease-in-out infinite alternate; }
+@keyframes swayL { from { rotate: -.9deg; } to { rotate: .9deg; } }
+@keyframes swayR { from { rotate: .9deg; } to { rotate: -.9deg; } }
+.evx__glow { animation: breathe 2.2s ease-in-out infinite alternate; }
+@keyframes breathe { from { opacity: .7; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .evx__left, .evx__right, .evx__glow { animation: none; } }
+
+.evx__text { position: relative; z-index: 2; display: grid; justify-items: center; gap: 1.2svh; width: min(64vw, 300px, 32svh); text-align: center;
+  color: var(--ink); text-shadow: 0 0 14px var(--halo), 0 0 4px var(--halo); margin-top: var(--lift, -4svh); }
+.evx__text p { margin: 0; }
+.evx__name { margin: 0; font: italic 400 min(12vw, 6.6svh, 64px)/1.02 var(--serif); color: var(--title); text-wrap: balance; }
+.evx__also { white-space: nowrap; font-family: var(--serif-caps); font-size: clamp(13px, 1.9svh, 17px); letter-spacing: .04em; color: var(--title); margin-top: -.4svh !important; }
+.evx__when { font-family: var(--serif-caps); font-size: clamp(15px, 2.3svh, 21px); line-height: 1.45; letter-spacing: .03em; }
+.evx__desc { font: italic 400 clamp(16px, 2.4svh, 22px)/1.4 var(--serif); text-wrap: balance; }
+.evx__attire { font: 400 clamp(14px, 2.05svh, 19px)/1.4 var(--serif); color: var(--title); text-wrap: balance; }
+.evx--reception { --ink: #f6ecd2; --title: #ffe7a8; --halo: rgba(6,12,34,.9); --lift: -6svh; }
+.evx--puja { --ink: #2c2a1a; --title: #7a2e18; --halo: rgba(255,240,220,.95); --lift: -14svh; }
+.evx--haldi { --ink: #263a24; --title: #7a3418; --halo: rgba(255,248,222,.95); --lift: -11svh; }
+.evx--vivah { --ink: #3a1e12; --title: #8e1424; --halo: rgba(255,236,200,.95); --lift: -20svh; }
+
+/* ==========================================================================
+   RSVP and getting there: cream cards on the crayon grove
+   ========================================================================== */
+.grove--cards { padding: 8svh 0 6svh; }
+.grove--cards::after { display: none; }
+.card-pg { min-height: 100svh; display: grid; place-items: center; padding: 6svh 16px; }
+.pcard { width: min(92vw, 440px); padding: 30px 24px 28px; border-radius: 6px; color: #23361f; text-shadow: none;
+  background: #f7eed6 url("../assets/crayon/paper.webp") center / 600px; box-shadow: 0 18px 40px rgba(3,20,15,.55), 0 2px 6px rgba(3,20,15,.4);
+  outline: 1.5px solid #6c7a3a; outline-offset: -10px; }
+.pcard__eyebrow { margin: 0; text-align: center; font: 400 15px/1.2 var(--serif-caps); letter-spacing: .14em; color: #8a2f1e; }
+.pcard__title { margin: 4px 0 18px; text-align: center; font: italic 400 44px/1.05 var(--serif); color: #0f3d29; }
+.field { display: grid; gap: 6px; margin: 0 0 16px; border: 0; padding: 0; min-width: 0; }
+.field__label { font: 400 15px/1.2 var(--serif-caps); letter-spacing: .06em; color: #4b5b2a; padding: 0; }
+.field__label small { font-family: var(--serif); letter-spacing: 0; text-transform: none; color: #6a6a4a; }
+.field input[type=text], .field input[type=tel], .field input[type=time], .field input[type=date] {
+  font: 400 17px/1.3 var(--serif); color: #1a2e1a; background: rgba(255,255,255,.65); border: 1px solid #b9a77a; border-radius: 4px; padding: 11px 12px; min-height: 46px; width: 100%; }
+.field input:focus-visible { outline: 2px solid #6c7a3a; outline-offset: 1px; }
+.field--row { grid-template-columns: 1fr auto; align-items: center; }
+.field--pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.choice { display: flex; gap: 8px; flex-wrap: wrap; }
+.choice label { flex: 1 1 auto; }
+.choice input { position: absolute; opacity: 0; pointer-events: none; }
+.choice span { display: block; text-align: center; padding: 11px 12px; min-height: 44px; border: 1px solid #b9a77a; border-radius: 22px; font: 400 16px/1.3 var(--serif); background: rgba(255,255,255,.45); cursor: pointer; }
+.choice input:checked + span { background: #0f3d29; color: #f7eed6; border-color: #0f3d29; }
+.choice input:focus-visible + span { outline: 2px solid #8a2f1e; outline-offset: 2px; }
+.stepper { display: flex; align-items: center; gap: 10px; }
+.stepper button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #b9a77a; background: rgba(255,255,255,.55); font: 400 22px/1 var(--serif); color: #0f3d29; cursor: pointer; }
+.stepper output { min-width: 2ch; text-align: center; font: 400 20px/1 var(--serif); }
+.rsvp__total { margin: -6px 0 16px; text-align: right; font: italic 400 15px/1.3 var(--serif); color: #4b5b2a; }
+.btn { display: block; width: 100%; padding: 13px 18px; min-height: 48px; border: 0; border-radius: 26px; background: #0f3d29; color: #f7eed6; text-align: center; text-decoration: none;
+  font: 400 17px/1.3 var(--serif); letter-spacing: .02em; cursor: pointer; }
+.btn:disabled { opacity: .7; }
+.btn--ghost { background: transparent; color: #0f3d29; border: 1.5px solid #0f3d29; }
+.btn:focus-visible { outline: 2px solid #8a2f1e; outline-offset: 3px; }
+.rsvp__done { margin: 14px 0 0; text-align: center; font: italic 400 18px/1.4 var(--serif); color: #0f3d29; }
+.rsvp__err { margin: 12px 0 0; text-align: center; font: 400 15px/1.4 var(--serif); color: #8a2f1e; }
+.travel__addr { margin: -8px 0 20px; text-align: center; font: italic 400 16px/1.45 var(--serif); color: #4b5b2a; }
+.travel__way { margin: 0 0 18px; }
+.travel__way h3 { margin: 0 0 4px; font: 400 16px/1.2 var(--serif-caps); letter-spacing: .08em; color: #8a2f1e; }
+.travel__way p { margin: 0; font: 400 16.5px/1.5 var(--serif); }
+.travel__btns { display: grid; gap: 10px; margin-top: 22px; }
+
+/* ==========================================================================
+   The close: the family, over the river of diyas
+   ========================================================================== */
+.sc--end { margin-top: 0; padding: 12svh 16px 10svh; min-height: 100svh; height: auto; display: grid; place-items: center; }
+.family { position: relative; z-index: 2; width: min(92vw, 460px); text-align: center; color: #f6ecd2; text-shadow: 0 2px 14px rgba(3,14,24,.95), 0 0 4px rgba(3,14,24,.8);
+  padding: 26px 18px; border-radius: 8px; background: radial-gradient(closest-side, rgba(4,22,30,.8), rgba(4,22,30,.45)); }
+.family__eyebrow { margin: 0 0 10px; font: 400 15px/1.2 var(--serif-caps); letter-spacing: .14em; color: #ffd98a; }
+.family__list { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 7px; font: 400 clamp(15px, 2svh, 18px)/1.4 var(--serif); }
+.family__cousins { margin: 0 0 24px; font: italic 400 clamp(17px, 2.3svh, 21px)/1.4 var(--serif); }
+.family__close { margin: 0 0 6px; font: italic 400 18px/1.4 var(--serif); }
+.family__names { margin: 0; font: italic 400 clamp(34px, 5svh, 48px)/1.1 var(--serif); color: #fff2cf; }
+.family__names i { color: #ffd98a; }
+
+/* each event screen melts into the one before it instead of cutting on a hard line */
+.evx { margin-top: -10svh; -webkit-mask-image: linear-gradient(transparent, #000 10svh); mask-image: linear-gradient(transparent, #000 10svh); }
+.evx .evx__text { margin-top: calc(var(--lift, -4svh) + 10svh); }
+.evx { height: 110svh; }
+.evx__art { width: max(100vw, 110svh * 390 / 844); }
+@media (min-aspect-ratio: 3/4) { .evx__art { width: calc(110svh * 390 / 844); } }
+.evx .evx__text { margin-top: calc(var(--lift, -4svh) + 4svh); }
+
+/* ==========================================================================
+   Event scenes, element by element (like the opening): every leaf, garland, drape and light is its own piece.
+   --q runs from -.5 (the page entering at the bottom) through 0 (centred) to .5 (leaving at the top).
+   Each piece rides at its own depth (--z), so far things drift slowly and near things quickly as you scroll,
+   and the whole scene settles in from a slight zoom as it arrives. Hanging things swing from where they hang,
+   leaves sway from their base, drapes billow, clouds drift, lights and flames breathe, stars twinkle.
+   ========================================================================== */
+.evx__art { transform: translate(-50%, -50%) scale(calc(1 + max(0, -1 * var(--q, 0)) * .16)); transform-origin: 50% 60%; }
+.el { position: absolute; display: block; translate: 0 calc(var(--q, 0) * var(--z, 1) * -150px); }
+.el img { display: block; width: 100%; height: 100%; transform-origin: var(--ox, 50%) var(--oy, 0%); }
+.el--hang img { animation: elHang var(--t, 6s) ease-in-out var(--d, 0s) infinite alternate; }
+.el--leaf img { animation: elLeaf var(--t, 7s) ease-in-out var(--d, 0s) infinite alternate; }
+.el--billow img { animation: elBillow var(--t, 7s) ease-in-out var(--d, 0s) infinite alternate; }
+.el--clouds img { animation: elDrift var(--t, 50s) ease-in-out var(--d, 0s) infinite alternate; }
+.el--glow img { animation: elFlicker var(--t, 1.8s) ease-in-out var(--d, 0s) infinite alternate; }
+.el--lights img { animation: elTwinkle var(--t, 2.6s) ease-in-out var(--d, 0s) infinite alternate; }
+.el--stars img { animation: elTwinkle var(--t, 3.2s) ease-in-out var(--d, 0s) infinite alternate; }
+@keyframes elHang { from { rotate: -2.4deg; } to { rotate: 2.4deg; } }
+@keyframes elLeaf { 0% { rotate: -2deg; scale: 1; } 50% { scale: 1.015; } 100% { rotate: 2.2deg; scale: 1; } }
+@keyframes elBillow { from { scale: 1 1; translate: 0 0; } to { scale: 1.015 1.07; translate: 0 2px; } }
+@keyframes elDrift { from { translate: -22px 0; } to { translate: 22px 0; } }
+@keyframes elFlicker { 0% { opacity: .65; scale: .96; } 40% { opacity: 1; scale: 1.04; } 70% { opacity: .8; scale: .99; } 100% { opacity: 1; scale: 1.02; } }
+@keyframes elTwinkle { from { opacity: .55; } to { opacity: 1; } }
+/* birds crossing the day skies, flapping (the same birds as the opening) */
+.evx__birds { position: absolute; left: 0; top: 13%; width: 100%; height: 20%; pointer-events: none; overflow: visible; }
+.evx__birds .birds { position: absolute; top: 0; left: 70%; width: 26%; opacity: 0; animation: flock 19s linear infinite; }
+.evx--haldi .evx__birds .birds { animation-delay: 3s; }
+.evx--vivah .evx__birds { top: 18%; }
+.evx--vivah .evx__birds .birds { animation-delay: 6s; }
+@media (prefers-reduced-motion: reduce) { .el img, .evx__birds .birds { animation: none !important; } .el { translate: none; } .evx__art { transform: translate(-50%, -50%); } }
+
+/* the formal invitation as a postage stamp: perforated edges, crayon on cream, a faint postmark, no drawn border */
+.ia { aspect-ratio: 300 / 560; width: min(88vw, 440px, 86svh * 300 / 560); }
+.ia__stamp { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ia__copy { inset: 8.5% 10.5% 4.5% 10.5%; }
+
+/* three ceremonies of equal weight: one name per line, all the same size */
+.evx__name--three { display: grid; gap: .5svh; font-size: min(9.4vw, 5svh, 50px); line-height: 1.08; }
+.evx__name--three span { display: block; white-space: nowrap; }
+
+/* Smoother hand-overs: each screen now overlaps the one before by a quarter of a screen and dissolves in along a soft
+   curve, rather than a short straight fade. The words of each screen fade in as it settles and out as it leaves
+   (--v, set in js/main.js), so two screens' text never sit on top of each other mid-scroll. */
+.evx, .grove--cards, .sc--end {
+  margin-top: -26svh;
+  -webkit-mask-image: linear-gradient(transparent, rgba(0,0,0,.06) 5svh, rgba(0,0,0,.25) 10svh, rgba(0,0,0,.55) 15svh, rgba(0,0,0,.85) 21svh, #000 26svh);
+          mask-image: linear-gradient(transparent, rgba(0,0,0,.06) 5svh, rgba(0,0,0,.25) 10svh, rgba(0,0,0,.55) 15svh, rgba(0,0,0,.85) 21svh, #000 26svh); }
+.evx { height: 126svh; }
+.evx__art { width: max(100vw, 126svh * 390 / 844); }
+@media (min-aspect-ratio: 3/4) { .evx__art { width: calc(126svh * 390 / 844); } }
+.evx .evx__text { margin-top: calc(var(--lift, -4svh) + 13svh); opacity: var(--v, 1); translate: 0 calc((1 - var(--v, 1)) * 14px); }
+.grove--cards { padding-top: 30svh; }
+.sc--end { padding-top: 34svh; }
+
+/* the river page picks up the grove's foliage at its top, so the hand-over from the travel card has no seam */
+.sc--end { margin-top: -40svh; padding-top: 46svh;
+  -webkit-mask-image: linear-gradient(transparent, rgba(0,0,0,.2) 10svh, rgba(0,0,0,.6) 24svh, #000 40svh); mask-image: linear-gradient(transparent, rgba(0,0,0,.2) 10svh, rgba(0,0,0,.6) 24svh, #000 40svh);
+  background: linear-gradient(rgba(5,26,22,.35), rgba(5,26,22,.55) 30svh, rgba(7,33,26,.85) 55svh, #07211a 72svh, #0b2c33 85%, #08202c),
+  url("../assets/crayon/foliage.webp") center top / max(100%, 560px) auto no-repeat; }
+
+.el--sun img { transform-origin: 50% 50%; animation: elSun var(--t, 6s) ease-in-out var(--d, 0s) infinite alternate; }
+@keyframes elSun { from { scale: .97; opacity: .9; } to { scale: 1.04; opacity: 1; } }
+
+/* the RSVP and travel cards take the same postage-stamp look as the invitation: white perforated margin, cream card,
+   crayon texture, no drawn border. The stamp edge is a 9-slice image, so the card can grow with the form. */
+.pcard { border: 24px solid transparent; border-image: url("../assets/crayon/stamp-plain.webp") 58 fill / 24px round;
+  background: none; outline: none; box-shadow: none; border-radius: 0; padding: 10px 8px 6px;
+  filter: drop-shadow(0 16px 26px rgba(3,20,15,.5)) drop-shadow(0 2px 4px rgba(3,20,15,.4)); }
+
+/* RSVP as a postcard: a title and postmark across the top, then answers written on ruled lines, as you'd write on a card */
+.rsvp { padding: 14px 14px 10px; }
+.pc__head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+.pc__head .pcard__eyebrow, .pc__head .pcard__title { text-align: left; }
+.pc__head .pcard__title { margin: 2px 0 0; font-size: 46px; }
+.pc__mark { width: 104px; height: auto; color: #3e3a34; opacity: .5; margin: -2px -6px 0 0; font-family: var(--serif-caps); }
+.pc__line { display: grid; grid-template-columns: auto 1fr; align-items: end; gap: 10px; margin: 0 0 14px; }
+.pc__line > span, .pc__count > span, .pc__group legend { font: 400 14px/1.2 var(--serif-caps); letter-spacing: .08em; color: #4b5b2a; padding: 0; }
+.pc__line input { border: 0; border-bottom: 1.5px dashed #9a8d6a; background: transparent; border-radius: 0; padding: 6px 2px; min-height: 40px; width: 100%;
+  font: 400 18px/1.2 var(--serif); color: #1a2e1a; }
+.pc__line input:focus-visible { outline: none; border-bottom: 1.5px solid #0f3d29; }
+.pc__pair { display: grid; grid-template-columns: 1fr; gap: 0; }
+.pc__counts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 6px 0 4px; padding: 12px 0; border-top: 1px solid rgba(154,141,106,.5); border-bottom: 1px solid rgba(154,141,106,.5); }
+.pc__count { display: grid; justify-items: center; gap: 8px; }
+.pc__count + .pc__count { border-left: 1px solid rgba(154,141,106,.5); }
+.pc__count small { font-family: var(--serif); letter-spacing: 0; text-transform: none; color: #6a6a4a; }
+.pc__counts .stepper button { width: 38px; height: 38px; font-size: 20px; }
+.rsvp .rsvp__total { text-align: center; margin: 8px 0 14px; }
+.pc__group { border: 0; padding: 0; margin: 0 0 14px; min-width: 0; }
+.pc__group legend { margin-bottom: 8px; }
+.rsvp .choice span { padding: 8px 12px; min-height: 40px; font-size: 15.5px; }
+.rsvp .btn { margin-top: 6px; }
+
+/* ==========================================================================
+   The close, redrawn in the crayon style: a night river with reeds, lotus and floating diyas held still behind,
+   the family's names scrolling over the open sky and water, with no box, only a soft glow behind the words.
+   ========================================================================== */
+.close { position: relative; z-index: 5; margin-top: -45svh; overflow: clip;
+  -webkit-mask-image: linear-gradient(transparent, rgba(0,0,0,.08) 8svh, rgba(0,0,0,.22) 16svh, rgba(0,0,0,.45) 24svh, rgba(0,0,0,.72) 33svh, rgba(0,0,0,.92) 40svh, #000 45svh);
+          mask-image: linear-gradient(transparent, rgba(0,0,0,.08) 8svh, rgba(0,0,0,.22) 16svh, rgba(0,0,0,.45) 24svh, rgba(0,0,0,.72) 33svh, rgba(0,0,0,.92) 40svh, #000 45svh);
+  background: #0b1c2c; }
+.close__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.close .evx__art { width: max(100vw, 100svh * 390 / 844); transform: translate(-50%, -50%); }
+@media (min-aspect-ratio: 3/4) { .close .evx__art { width: calc(100svh * 390 / 844); } }
+.close .el { translate: none; }
+.el--bob img { transform-origin: 50% 70%; animation: elBob var(--t, 4s) ease-in-out var(--d, 0s) infinite alternate; }
+@keyframes elBob { 0% { translate: 0 0; rotate: -2deg; } 50% { translate: 0 -3px; } 100% { translate: 0 1px; rotate: 2deg; } }
+.close .family { position: relative; z-index: 2; margin: -100svh auto 0; width: min(88vw, 420px); padding: 46svh 0 58svh; background: none; border-radius: 0;
+  text-align: center; color: #f6ecd2; text-shadow: 0 0 18px rgba(4,14,26,.95), 0 0 6px rgba(4,14,26,.9), 0 1px 2px rgba(4,14,26,.9); }
+.close .family__eyebrow { margin: 0 0 14px; font: 400 15px/1.2 var(--serif-caps); letter-spacing: .16em; color: #ffd98a; }
+.close .family__list { gap: 12px; margin-bottom: 40px; font: 400 clamp(16px, 2.1svh, 19px)/1.4 var(--serif); }
+.close .family__list li { text-wrap: balance; }
+.close .family__cousins { margin-bottom: 40px; font: italic 400 clamp(19px, 2.6svh, 24px)/1.5 var(--serif); }
+.close .family__close { margin: 0 0 8px; font: italic 400 19px/1.4 var(--serif); }
+.close .family__names { margin: 0; font: italic 400 clamp(40px, 6svh, 58px)/1.1 var(--serif); color: #fff2cf; }
+
+/* keep each scene's ground (the table, the chowki, the urli, the mandap) clear of the next screen's fade:
+   the art now starts at the top of its screen and is a little shorter, so its foot ends where the next screen begins */
+.evx__art { top: 0; width: max(100vw, 112svh * 390 / 844); transform: translateX(-50%) scale(calc(1 + max(0, -1 * var(--q, 0)) * .16)); transform-origin: 50% 70%; }
+@media (min-aspect-ratio: 3/4) { .evx__art { width: calc(112svh * 390 / 844); } }
+@media (prefers-reduced-motion: reduce) { .evx__art { transform: translateX(-50%); } }
+.close .evx__art { top: 50%; transform: translate(-50%, -50%); }
+
+/* the words sit higher now the scenes are lifted, so they stay clear of the ground pieces */
+.evx .evx__text { margin-top: calc(var(--lift, -4svh) + 3svh); }
+
+/* below each lifted scene, its own ground carries on to the hand-over instead of the blurred sky showing through */
+.evx::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30svh; z-index: 0; pointer-events: none;
+  background: linear-gradient(transparent, var(--ground) 30%); }
+.evx__art { z-index: 1; }
+.evx--reception { --ground: #1e3a22; }
+.evx--puja { --ground: #e4cfa2; }
+.evx--haldi { --ground: #dbe2ea; }
+.evx--vivah { --ground: #ecd6ae; }
+
+.evx__art { -webkit-mask-image: linear-gradient(#000 90%, transparent); mask-image: linear-gradient(#000 90%, transparent); }
+.close .evx__art { -webkit-mask-image: none; mask-image: none; }
+
+/* the morning puja's birds: a flock crossing the sunrise sky above the toran */
+.evx--puja .evx__birds { top: 20%; height: 14%; z-index: 3; }
+.evx--puja .evx__birds .birds { width: 42%; opacity: .85; animation: flock 17s linear infinite; animation-delay: 1.5s; }
+
+/* the closing line is gone: the date and venue now close the card, and the copy sits centred in the stamp's cream panel */
+.ia__copy > .ia__when { margin-bottom: auto; padding-bottom: 4cqw; }
+
+/* Every card in the invite is now one sheet of old paper with an exact perforated stamp edge. The paper is a seamless
+   aged-cream texture (soft foxing, fibres, specks) with a warm darkening toward the edges; the perforations are an SVG
+   mask built in js/main.js from each card's real size, so the holes are evenly spaced and never stretch. */
+.ia__paper, .pcard::before { background: #f0e4c8 url("../assets/paper-old.webp") 0 0 / 384px;
+  box-shadow: inset 0 0 34px rgba(140,96,40,.24), inset 0 0 4px rgba(120,80,30,.28);
+  -webkit-mask: var(--perf) 0 0 / 100% 100% no-repeat; mask: var(--perf) 0 0 / 100% 100% no-repeat; }
+.ia__paper { position: absolute; inset: 0; }
+.ia__paper::after { content: ""; position: absolute; inset: 4.6%; border: 1px solid rgba(122,74,30,.34);
+  outline: 1px solid rgba(122,74,30,.16); outline-offset: 3px; pointer-events: none; }
+.pcard { border: 0; border-image: none; position: relative; isolation: isolate; padding: 34px 30px 30px; }
+.pcard::before { content: ""; position: absolute; inset: 0; z-index: -1; }
+.rsvp { padding: 36px 34px 30px; }
+
+/* no printed rule inside the invitation's perforations */
+.ia__paper::after { content: none; }
+/* the j in "Suraj" drops into the space below the name, so his parents' line gets the descender room back */
+.ia__copy > .ia__and + .ia__person { gap: 3.6cqw; }
+
+/* The RSVP and travel screens get scenes of their own, built like the event screens: separate crayon layers with depth,
+   drifting, swaying and twinkling. RSVP is dusk in the garden after the wedding (a red post box, fairy lights, lanterns,
+   bougainvillea, envelopes floating up); travel is blue hour over the city (a plane overhead, a train on the viaduct, palms). */
+.card-pg { position: relative; isolation: isolate; overflow: clip; min-height: 116svh; }
+.card-pg .cpg__art { position: absolute; left: 50%; top: 50%; z-index: 0; width: max(100vw, 120svh * 390 / 844);
+  transform: translate(-50%, -50%) scale(calc(1 + max(0, -1 * var(--q, 0)) * .08)); transform-origin: 50% 50%;
+  -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent); }
+@media (min-aspect-ratio: 3/4) { .card-pg .cpg__art { width: calc(120svh * 390 / 844); } }
+@media (prefers-reduced-motion: reduce) { .card-pg .cpg__art { transform: translate(-50%, -50%); } }
+.card-pg > .pcard { position: relative; z-index: 2; }
+.grove--cards::before { background: #1a1f3a; }
+
+/* the travel scene overlaps the end of the RSVP scene and dissolves in over it, so there is no seam between them;
+   the overlapping section lets taps through to the RSVP card underneath */
+.card-pg { pointer-events: none; }
+.card-pg > .pcard { pointer-events: auto; }
+.card-pg + .card-pg { margin-top: -24svh; }
+.card-pg + .card-pg .cpg__art { -webkit-mask-image: linear-gradient(transparent, rgba(0,0,0,.3) 7%, rgba(0,0,0,.8) 14%, #000 19%, #000 91%, transparent);
+  mask-image: linear-gradient(transparent, rgba(0,0,0,.3) 7%, rgba(0,0,0,.8) 14%, #000 19%, #000 91%, transparent); }
+
+/* the details card: venue, getting there, gifts. It sits in the upper part of its scene, clear of the hand-over from
+   the RSVP screen, so the city and the train show beneath it */
+#travel { place-items: start center; padding-top: 26svh; padding-bottom: 30svh; }
+.travel .travel__addr { display: block; margin-top: 2px; font-style: italic; font-size: .92em; color: #4b5b2a; }
+.travel__way--gifts p { font-style: italic; }
+
+/* the opening's one line now reads "Harini weds Suraj", up in the light where the date line used to sit */
+.hero__names { top: 36%; color: #1c3a26; text-shadow: 0 0 16px rgba(255,248,214,.95), 0 0 5px rgba(255,248,214,.9); }
+.hero__names i { font-size: .62em; margin: 0 .12em; }
+
+/* The family page, re-set for reading over the night river: each couple on two lines (her name, then & his),
+   larger type, clear section labels with a short gold rule, more air between groups, and a soft dark glow behind
+   the words instead of a box. The moon has moved to the top corner, out of the text's way. */
+.close .family { background: none; padding: 46svh 14px 58svh; text-shadow: 0 0 18px rgba(2,10,20,1), 0 0 6px rgba(2,10,20,.95), 0 1px 2px rgba(2,10,20,.9); }
+.close .family::before { content: ""; position: absolute; inset: calc(46svh - 60px) -18% calc(58svh - 60px); z-index: -1; pointer-events: none;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(3,14,24,.72), rgba(3,14,24,.45) 60%, transparent); }
+.close .family__eyebrow { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0 0 18px;
+  font: 400 13px/1.2 var(--serif-caps); letter-spacing: .24em; text-transform: uppercase; color: #ffd98a; }
+.close .family__eyebrow::before, .close .family__eyebrow::after { content: ""; width: 28px; height: 1px; background: rgba(255,217,138,.6); }
+.close .family__list { gap: 18px; margin-bottom: 52px; font: 400 clamp(17px, 2.3svh, 20px)/1.4 var(--serif); color: #fbf1d8; }
+.close .family__list li { display: grid; gap: 1px; }
+.close .family__list li span { white-space: nowrap; }
+.close .family__list li i { font-style: italic; color: #ffd98a; margin-right: .15em; }
+.close .family__cousins { margin-bottom: 52px; font: italic 400 clamp(21px, 2.8svh, 26px)/1.55 var(--serif); color: #fff2cf; }
+.close .family__close { margin: 0 0 10px; font: italic 400 clamp(18px, 2.4svh, 21px)/1.4 var(--serif); color: #f6ecd2; }
+@media (max-width: 360px) { .close .family__list { font-size: 15.5px; } }
+
+/* the family section labels use the event-heading face: the italic serif, in sentence case, in gold */
+.close .family__eyebrow { font: italic 400 clamp(24px, 3.3svh, 30px)/1.15 var(--serif); letter-spacing: .01em; text-transform: none; color: #ffd98a; margin-bottom: 20px; }
+.close .family__eyebrow { display: block; white-space: nowrap; }
+.close .family__eyebrow::before, .close .family__eyebrow::after { content: none; }
+/* the cousins' names match the blessings list above them: same upright serif, size and colour */
+.close .family__cousins { font: 400 clamp(17px, 2.3svh, 20px)/1.4 var(--serif); color: #fbf1d8; display: grid; gap: 6px; }
+
+/* The sign-off stands apart from the lists: a clear gap, a small gold flower, then the line and the names, larger,
+   with Mars on a line of his own beneath Harini & Suraj. Mars himself sits on the stone step at the bottom of the river. */
+.close .family__end { margin-top: 18svh; display: grid; justify-items: center; }
+.close .family__orn { font-size: 22px; line-height: 1; color: #ffd98a; opacity: .85; margin-bottom: 14px; }
+.close .family__end .family__close { margin: 0 0 12px; font: italic 400 clamp(20px, 2.8svh, 24px)/1.35 var(--serif); color: #ffe9b8; }
+.close .family__end .family__names { font-size: clamp(44px, 6.6svh, 62px); line-height: 1.05; }
+.close .family__names span { display: block; font-size: .62em; margin-top: 4px; }
+.close .family__end .family__close { white-space: nowrap; font-size: clamp(18px, 2.5svh, 22px); }
+.close .family__end .family__names { white-space: nowrap; font-size: clamp(38px, 5.4svh, 48px); }
+/* the sign-off names brought down in line with the rest of the invite's headings */
+.close .family__end .family__names { font-size: clamp(30px, 4.2svh, 38px); }
+.close .family__names span { font-size: .7em; }
+
+/* Good to know, written like a note rather than a form: a lead line and a softer line under it for each point,
+   in the same serif as the rest of the cards, and the two buttons small and side by side */
+.travel .pcard__title { margin-bottom: 20px; }
+.gk { margin: 0 0 20px; text-align: center; }
+.gk__lead { margin: 0 0 3px; font: 400 19px/1.35 var(--serif); color: #0f3d29; }
+.gk__note { margin: 0; font: 400 15.5px/1.5 var(--serif); color: #4b5b2a; text-wrap: balance; }
+.travel__btns { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
+.travel__btns .btn { min-height: 40px; padding: 9px 12px; font-size: 15px; border-radius: 22px; }
+/* the counters: no pill around the number, just the minus and plus buttons either side of it */
+.pc__counts .stepper { border: 0; padding: 0; background: none; box-shadow: none; }
+
+/* Mars in the opening garden: every so often he pops up out of the bushes, looks about, gives his paw a few licks
+   and ducks back down. He sits behind the teal leaves and is clipped at their middle, so he vanishes into them. */
+.ly--mars { overflow: hidden; }
+.ly--mars .mars { position: absolute; inset: 0; transform: translateY(105%); animation: marsPop 15s ease-in-out 6.5s infinite; }
+.ly--mars img { position: absolute; inset: 0; width: 100%; height: 100%; will-change: auto; }
+.ly--mars .mars__b { opacity: 0; animation: marsLick 15s steps(1, end) 6.5s infinite; }
+@keyframes marsPop { 0%, 6% { transform: translateY(105%); } 12% { transform: translateY(0) rotate(-2deg); } 16% { transform: translateY(0) rotate(2deg); }
+  20%, 56% { transform: translateY(0) rotate(0); } 64%, 100% { transform: translateY(105%); } }
+@keyframes marsLick { 0% { opacity: 0; } 22% { opacity: 1; } 26% { opacity: 0; } 29% { opacity: 1; } 33% { opacity: 0; } 36% { opacity: 1; }
+  40% { opacity: 0; } 43% { opacity: 1; } 48% { opacity: 0; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ly--mars .mars { animation: none; transform: translateY(40%); } .ly--mars .mars__b { animation: none; } }
+.ly--mars { -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
+/* the opening names on three lines: Harini / weds / Suraj */
+.hero__names { line-height: 1.02; text-align: center; }
+.hero__names i { display: block; margin: .08em 0 .1em; }
+
+/* closing screen re-aligned: the sign-off rests in the upper third on its own (the cousins have scrolled away),
+   the river and its diyas fill the middle, and Mars sits large on the step at the bottom, facing us */
+.close .family__end { margin-top: 30svh; }
+.close .family { padding-bottom: 60svh; }
+
+.close .family__end .family__names { font-size: clamp(27px, 3.9svh, 34px); }
+.close .family__end .family__names i { font-size: .8em; margin: 0 .1em; }
+
+/* Mars up in the trees: a branch reaches in from the left through the foliage and he lies along it, front paw
+   dangling. His tail swings slowly, his head turns now and then, and he blinks. */
+.ly--cat img, .ly--cat .cb__head { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ly--cat .cb__tail { transform-origin: 51.3% 52.4%; animation: cbTail 2.8s ease-in-out infinite alternate; }
+.ly--cat .cb__head { transform-origin: 80.7% 46%; animation: cbHead 9s ease-in-out infinite; }
+.ly--cat .cb__blink { opacity: 0; animation: cbBlink 4.6s steps(1, end) infinite; }
+@keyframes cbTail { from { transform: rotate(-7deg); } to { transform: rotate(9deg); } }
+@keyframes cbHead { 0%, 18% { transform: rotate(0); } 26%, 40% { transform: rotate(-9deg); } 50%, 62% { transform: rotate(0); }
+  70%, 84% { transform: rotate(7deg); } 92%, 100% { transform: rotate(0); } }
+@keyframes cbBlink { 0% { opacity: 0; } 92% { opacity: 1; } 96% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ly--cat .cb__tail, .ly--cat .cb__head, .ly--cat .cb__blink { animation: none; } }
+
+/* Opening names, overlapping type: the two names in tall, fine Cormorant capitals, stacked tight, with a large
+   Pinyon Script ampersand laid across the gap between them. All in white, lifted off the pale sky by a soft
+   dark-green glow. */
+.hero__names--stack { top: 33%; display: grid; justify-items: center; color: #fffdf6; text-shadow: none; line-height: .86;
+  filter: drop-shadow(0 2px 10px rgba(16,44,28,.55)) drop-shadow(0 0 2px rgba(16,44,28,.35)); }
+.hero__names--stack .hn__a, .hero__names--stack .hn__b { font: 500 calc(var(--w) * .066)/.86 "Cormorant Garamond", var(--serif); text-transform: uppercase; letter-spacing: .02em; }
+.hero__names--stack .hn__a { transform: translateX(-.42em); }
+.hero__names--stack .hn__b { transform: translateX(.46em); }
+.hero__names--stack .hn__amp { font: 400 calc(var(--w) * .118)/1 "Pinyon Script", cursive; margin: -.36em 0 -.44em; transform: translateX(-.06em) rotate(-6deg); position: relative; z-index: 1; opacity: .96; }
+@media (max-width: 430px) { .hero__names--stack .hn__a, .hero__names--stack .hn__b { font-size: 15.5vw; } .hero__names--stack .hn__amp { font-size: 27vw; } }
+.hero__names--stack .hn__amp { font-size: calc(var(--w) * .17); margin: -.4em 0 -.52em; -webkit-text-stroke: .6px #fffdf6; transform: translateX(-.04em) rotate(-4deg); }
+@media (max-width: 430px) { .hero__names--stack .hn__amp { font-size: 40vw; } }
+.hero__names--stack .hn__amp { font-family: "IM Fell English", var(--serif); font-style: italic; font-size: calc(var(--w) * .13); margin: -.3em 0 -.36em; -webkit-text-stroke: 0; transform: translateX(-.08em) rotate(-3deg); }
+@media (max-width: 430px) { .hero__names--stack .hn__amp { font-size: 30vw; } }
+/* Mars on the branch, smaller and calmer in colour, with clearer movement: a wider tail swing, a fuller head turn,
+   more frequent blinks. Scaled from where his belly meets the branch so he stays sitting on it. */
+.ly--cat { scale: .72; transform-origin: 66.7% 63.5%; }
+.ly--cat .cb__tail { animation: cbTail 2.2s ease-in-out infinite alternate; }
+.ly--cat .cb__head { animation: cbHead 7s ease-in-out infinite; }
+.ly--cat .cb__blink { animation: cbBlink 3.4s steps(1, end) infinite; }
+@keyframes cbTail { from { transform: rotate(-13deg); } to { transform: rotate(15deg); } }
+@keyframes cbHead { 0%, 14% { transform: rotate(0); } 22%, 38% { transform: rotate(-13deg); } 46%, 58% { transform: rotate(0); }
+  66%, 82% { transform: rotate(11deg); } 90%, 100% { transform: rotate(0); } }
+@keyframes cbBlink { 0% { opacity: 0; } 90% { opacity: 1; } 95% { opacity: 0; } }
+
+/* Mars on the closing step: his tail swishes, his head tilts one way then the other, and he blinks.
+   The head and the eyelids share one pivot and one timing so the blink stays on his eyes as he tilts. */
+.el--wag img { animation: elWag 1.8s ease-in-out infinite alternate; }
+.el--tilt img, .el--blink img { animation: elTilt 8s ease-in-out infinite; }
+.el--blink { animation: elBlink 3.6s steps(1, end) infinite; }
+@keyframes elWag { from { rotate: -12deg; } to { rotate: 14deg; } }
+@keyframes elTilt { 0%, 18% { rotate: 0deg; } 28%, 44% { rotate: -9deg; } 54%, 64% { rotate: 0deg; } 74%, 88% { rotate: 7deg; } 100% { rotate: 0deg; } }
+@keyframes elBlink { 0% { opacity: 0; } 90% { opacity: 1; } 95% { opacity: 0; } }
+
+/* RSVP set in the same type as Good to know: the centred italic title, a softer serif line beneath it, and every
+   label in the plain serif at the lead-line size (no small capitals) */
+.rsvp .pcard__title { text-align: center; margin-bottom: 6px; }
+.rsvp .rsvp__intro { margin: 0 0 22px; }
+.rsvp .pc__line > span, .rsvp .pc__count > span, .rsvp .pc__group legend { font: 400 17px/1.3 var(--serif); letter-spacing: 0; text-transform: none; color: #0f3d29; }
+.rsvp .pc__count small { font-size: 14px; color: #4b5b2a; }
+.rsvp .pc__line input { font: 400 17px/1.3 var(--serif); color: #0f3d29; }
+.rsvp .choice span { font: 400 15.5px/1.3 var(--serif); }
+.rsvp .btn { font-size: 15px; }
+/* family page brought to the invite's type scale: names at the cards' body size, labels in the heading italic
+   one step down, the sign-off line at body size and the three names at card-title scale */
+.close .family__eyebrow { font-size: 24px; margin-bottom: 16px; }
+.close .family__list { font-size: 16px; line-height: 1.45; gap: 14px; margin-bottom: 44px; }
+.close .family__cousins { font-size: 16px; line-height: 1.45; gap: 4px; }
+.close .family__end .family__close { font-size: 17px; }
+.close .family__end .family__names { font-size: clamp(26px, 3.4svh, 30px); }
+@media (max-width: 360px) { .close .family__list { font-size: 14.5px; } }
+
+/* sign-off: the line a size up, the names in the same upright body serif as the lists above */
+.close .family__end .family__close { font-size: 22px; }
+.close .family__end .family__names { font: 400 22px/1.3 var(--serif); letter-spacing: .01em; color: #fff2cf; }
+.close .family__end .family__names .amp { display: inline; font-size: 1em; margin: 0; color: #ffd98a; }
+/* tightened spacing: less empty grove and sky between the wedding, the two cards and the family page */
+.grove--cards { padding-top: 0; padding-bottom: 0; }
+.card-pg { min-height: 100svh; }
+#travel { padding-top: 12svh; padding-bottom: 14svh; }
+#rsvp { padding-top: 14svh; padding-bottom: 12svh; }
+.card-pg + .card-pg { margin-top: -16svh; }
+.close .family { padding: 34svh 14px 44svh; }
+.close .family__end { margin-top: 14svh; }
+#travel { padding-top: 20svh; }
+.close .family { padding-top: 42svh; }
+
+/* Mars on the closing screen, painted softly like a watercolour: he hides behind the stone step and every so often
+   pops up with a bounce, looks left and right, and ducks back down. The timing is set in js/main.js and varies. */
+.mpeek { position: absolute; left: 32.05%; top: 83.2%; width: 35.9%; height: 13.27%; overflow: hidden; z-index: 1; }
+.mpeek__cat { position: absolute; inset: 0; transform: translateY(105%); transform-origin: 50% 100%; }
+.mpeek__cat img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* Event text, set like a printed invitation card: the event name large in Cormorant, the description in the
+   body serif, the date with a big Cormorant numeral between "FEB" and "2027", the times in spaced capitals, and the
+   attire line in italic. Two typefaces only. A soft, borderless glow of the scene's own light sits behind the
+   block so every line stays readable over the art. */
+.evx__text { width: min(84vw, 340px); gap: 0; padding: 22px 18px; position: relative; isolation: isolate; }
+.evx__text::before { content: ""; position: absolute; inset: -8% -10%; z-index: -1; border-radius: 50%;
+  background: radial-gradient(closest-side, var(--panel, rgba(255,248,230,.82)), var(--panel, rgba(255,248,230,.82)) 55%, transparent);
+  filter: blur(6px); pointer-events: none; }
+.evx__name { font: 500 min(13vw, 7svh, 60px)/1.02 "Cormorant Garamond", var(--serif); font-style: normal; letter-spacing: .005em; margin: 0 0 12px; }
+.evx__name--three { font-size: min(9.6vw, 5.2svh, 44px); gap: .2svh; }
+.evx__desc { font: 400 clamp(15px, 2.1svh, 18px)/1.45 var(--serif); font-style: normal; color: var(--ink); margin: 0 0 14px !important; text-wrap: balance; }
+.evx__date { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 4px !important; color: var(--title);
+  font: 400 clamp(15px, 2.1svh, 18px)/1 var(--serif); letter-spacing: .14em; text-transform: uppercase; }
+.evx__date b { font: 500 clamp(40px, 5.6svh, 52px)/1 "Cormorant Garamond", var(--serif); letter-spacing: 0; }
+.evx__time { display: grid; gap: 2px; margin: 0 0 14px !important; font: 400 clamp(14px, 1.95svh, 16.5px)/1.45 var(--serif); letter-spacing: .1em; text-transform: uppercase; color: var(--ink); }
+.evx__attire { font: italic 400 clamp(15px, 2.05svh, 17.5px)/1.4 var(--serif); color: var(--ink); text-wrap: balance; }
+.evx__attire i { font-style: italic; opacity: .8; }
+.evx--reception { --panel: rgba(8,22,30,.62); }
+.evx--puja { --panel: rgba(255,244,222,.84); }
+.evx--haldi { --panel: rgba(255,250,232,.84); }
+.evx--vivah { --panel: rgba(255,238,214,.84); }
+/* date and times in Cormorant so the numerals line up (the body serif uses old-style figures); tighter spacing;
+   a stronger, wider glow behind the block */
+.evx__date, .evx__time { font-family: "Cormorant Garamond", var(--serif); font-weight: 500; }
+.evx__date { font-size: clamp(16px, 2.2svh, 19px); }
+.evx__date b { font-size: clamp(38px, 5.2svh, 48px); }
+.evx__time { font-size: clamp(15px, 2.1svh, 18px); letter-spacing: .12em; margin-bottom: 10px !important; }
+.evx__name { margin-bottom: 8px; }
+.evx__desc { margin-bottom: 10px !important; }
+.evx__text { padding: 16px 16px; }
+.evx__text::before { inset: -12% -14%; background: radial-gradient(closest-side, var(--panel) 0, var(--panel) 62%, transparent); filter: blur(10px); }
+.evx--reception { --panel: rgba(6,16,26,.74); }
+.evx--puja { --panel: rgba(255,246,228,.9); --lift: -12svh; }
+.evx--haldi { --panel: rgba(255,251,236,.9); }
+.evx--vivah { --panel: rgba(255,240,218,.9); --lift: -24svh; }
+.evx__date, .evx__time { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
+.evx--puja { --lift: -19svh; }
+/* the Good to know screen starts after the wedding screen has ended, instead of sliding up over its floor */
+.grove--2.grove--cards { margin-top: 0; -webkit-mask-image: none; mask-image: none; }
+#travel { padding-top: 16svh; }
+/* the end of the wedding screen fades from its warm floor into the blue-hour sky of Good to know, so the two
+   screens hand over softly without either one sliding over the other */
+.evx--vivah::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 34svh; z-index: 1; pointer-events: none;
+  background: linear-gradient(rgba(12,24,52,0), rgba(12,24,52,.55) 45%, #0c1834); }
+.grove--cards::before { background: #0c1834; }
+#travel .cpg__art { -webkit-mask-image: linear-gradient(transparent, #000 16%, #000 91%, transparent); mask-image: linear-gradient(transparent, #000 16%, #000 91%, transparent); }
+.evx--vivah::after { background: linear-gradient(rgba(12,24,52,0), rgba(12,24,52,.7) 40%, #0c1834 80%); }
+/* no screen slides over the one before it: Good to know, RSVP and the family page each start after the previous
+   one ends, and their skies fade into one another at the join */
+.card-pg + .card-pg { margin-top: 0; }
+.card-pg + .card-pg .cpg__art { -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 90%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 90%, transparent); }
+.close { margin-top: 0; }
+/* each card screen is now exactly as tall as its painted scene, so the scene fades out at its own edges instead of
+   being cut off, and nothing fades or covers the cards themselves */
+.card-pg { min-height: 120svh; display: grid; place-items: center; }
+#travel, #rsvp { padding: 12svh 0; }
+.card-pg .cpg__art { -webkit-mask-image: linear-gradient(transparent, #000 13%, #000 87%, transparent); mask-image: linear-gradient(transparent, #000 13%, #000 87%, transparent); }
+
+.rsvp .rsvp__intro { white-space: nowrap; font-size: clamp(13.5px, 3.9vw, 15.5px); }
+/* family section labels at nearly the size of the card titles ("Good to know", "RSVP") */
+.close .family__eyebrow { font-size: clamp(30px, 9.6vw, 40px); line-height: 1.1; margin-bottom: 18px; }
+/* the family page fits on one screen: the lists start near the top, the sign-off follows straight on, and Mars
+   peeks over his step underneath */
+.close .family { padding: 7svh 14px 20svh; }
+.close .family::before { inset: 0 -18% 18svh; }
+.close .family__eyebrow { margin-bottom: 10px; }
+.close .family__list { gap: 9px; margin-bottom: 22px; }
+.close .family__cousins { margin-bottom: 0; gap: 1px; }
+.close .family__end { margin-top: 3.5svh; }
+.close .family__orn { margin-bottom: 6px; font-size: 18px; }
+.close .family__end .family__close { margin-bottom: 4px; }
+/* only a short fade where the family page meets the RSVP scene, so the first lines are fully clear */
+.close { -webkit-mask-image: linear-gradient(transparent, #000 5svh); mask-image: linear-gradient(transparent, #000 5svh); }
+.close .family { padding-top: 9svh; }
+/* card screens: one screen tall each, their scenes sized to fit exactly */
+.card-pg { min-height: 100svh; }
+.card-pg .cpg__art { width: max(100vw, 100svh * 390 / 844); }
+@media (min-aspect-ratio: 3/4) { .card-pg .cpg__art { width: calc(100svh * 390 / 844); } }
+#travel, #rsvp { padding: 8svh 0; }
+/* the dark hand-over after the wedding is shortened: Good to know begins inside the wedding screen's empty tail */
+#vivah { margin-bottom: -22svh; }
+.grove--cards { position: relative; z-index: 3; }
+#vivah::after { height: 30svh; }
+.grove--cards, .grove--cards::before, .grove--cards::after { background: none; }
+
+/* event text in the invite's own two styles: names, date and times in the IM Fell italic used for headings and
+   names (no capitals throughout); description and suggested attire in the upright IM Fell body copy of the invite */
+.evx__name { font: italic 400 min(12vw, 6.6svh, 58px)/1.04 var(--serif); letter-spacing: 0; }
+.evx__name--three { font-size: min(9.4vw, 5svh, 46px); }
+.evx__date, .evx__time { font-family: var(--serif); font-style: italic; font-weight: 400; text-transform: none; letter-spacing: .02em; font-feature-settings: normal; }
+.evx__date { font-size: clamp(17px, 2.4svh, 21px); gap: 8px; }
+.evx__date b { font: italic 400 clamp(36px, 5svh, 46px)/1 var(--serif); }
+.evx__time { font-size: clamp(16px, 2.25svh, 19px); letter-spacing: .01em; }
+.evx__desc, .evx__attire { font: 400 clamp(15px, 2.1svh, 18px)/1.45 var(--serif); font-style: normal; }
+#vivah { margin-bottom: -12svh; }
+.evx--puja { --lift: -22svh; }
+/* the closing line matches the section headings in size and style; it wraps onto two balanced lines */
+.close .family__end .family__close { font: italic 400 clamp(30px, 9.6vw, 40px)/1.12 var(--serif); color: #ffd98a; white-space: normal; text-wrap: balance; max-width: 92vw; margin-bottom: 10px; }
+.close .family { padding-top: 5svh; }
+.close .family__end { margin-top: 2svh; }
+.close .family__end .family__close { margin-bottom: 0; }
+.close .family__end .family__names { margin-top: 2px; }
+
+/* Mars a little smaller and higher, on a raised step, so his whole face clears the bottom of the screen */
+.mpeek { left: 35.64%; width: 28.72%; top: 79.3%; height: 10.62%; }
+
+/* check-in and check-out side by side, each with a spaced-capitals label over the time and the date */
+.gk__stay { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 10px 0; border-top: 1px solid rgba(154,141,106,.45); border-bottom: 1px solid rgba(154,141,106,.45); }
+.gk__stay > div + div { border-left: 1px solid rgba(154,141,106,.45); }
+.gk__label { margin: 0 0 4px; font: 400 12.5px/1.2 var(--serif); letter-spacing: .3em; text-transform: uppercase; color: #8a2f1e; }
+.gk__stay .gk__lead { margin-bottom: 0; }
+/* softer joins between the closing screens: each card scene melts into a shared deep dusk blue at its lower edge,
+   and the next scene rises out of that same blue */
+.card-pg .cpg__art { -webkit-mask-image: linear-gradient(transparent, #000 15%, #000 74%, transparent 98%); mask-image: linear-gradient(transparent, #000 15%, #000 74%, transparent 98%); }
+.card-pg::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 26svh; z-index: 1; pointer-events: none;
+  background: linear-gradient(rgba(14,22,48,0), rgba(14,22,48,.75) 55%, #0e1630); }
+.card-pg { background: #0e1630; }
+.close { -webkit-mask-image: linear-gradient(transparent, #000 4svh); mask-image: linear-gradient(transparent, #000 4svh); }
+/* family page: more room above the first heading, a longer fade in from the RSVP scene, the rest packed a touch
+   tighter so it all still fits on one screen above Mars */
+.close { -webkit-mask-image: linear-gradient(transparent, rgba(0,0,0,.5) 5svh, #000 10svh); mask-image: linear-gradient(transparent, rgba(0,0,0,.5) 5svh, #000 10svh); }
+.close .family { padding-top: 11svh; }
+.close .family__eyebrow { font-size: clamp(28px, 8.8vw, 36px); margin-bottom: 8px; }
+.close .family__list { gap: 6px; margin-bottom: 14px; }
+.close .family__end { margin-top: 1svh; }
+.close .family__orn { display: none; }
+.close .family__end .family__close { font-size: clamp(28px, 8.8vw, 36px); }
+/* a soft dark pool of shade behind the sign-off so it reads clearly over the reeds and diyas */
+.close .family__end { position: relative; isolation: isolate; }
+.close .family__end::before { content: ""; position: absolute; inset: -22% -16%; z-index: -1; pointer-events: none; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(3,12,20,.82), rgba(3,12,20,.7) 55%, transparent); filter: blur(8px); }
+/* Opening names, fonts swapped: "Harini" and "Suraj" in sentence case in the IM Fell italic, with the ampersand
+   in fine Cormorant in a soft gold, lighter than the names. The names are there the moment the screen opens. */
+.hero__names--stack .hn__a, .hero__names--stack .hn__b { font: italic 400 calc(var(--w) * .082)/.95 "IM Fell English", var(--serif); text-transform: none; letter-spacing: 0; }
+.hero__names--stack .hn__a { transform: translateX(-.32em); }
+.hero__names--stack .hn__b { transform: translateX(.34em); }
+.hero__names--stack .hn__amp { font: 400 calc(var(--w) * .12)/1 "Cormorant Garamond", var(--serif); font-style: normal; color: #f4d58c; opacity: .82;
+  margin: -.32em 0 -.38em; transform: none; -webkit-text-stroke: 0; }
+@media (max-width: 430px) { .hero__names--stack .hn__a, .hero__names--stack .hn__b { font-size: 19vw; } .hero__names--stack .hn__amp { font-size: 27vw; } }
+.hero.is-waiting .hero__names, .hero.is-landing .hero__names, .hero .hero__names { clip-path: none !important; transition: none !important; }
+.hero__names--stack .hn__amp { color: #d9a24a; opacity: .9; }
+/* Shubh Vivah: words brought down towards the middle of the screen, on a lighter, softer glow */
+.evx--vivah { --lift: -18svh; --panel: rgba(255,242,222,.62); }
+.evx--vivah .evx__text::before { inset: -16% -18%; filter: blur(18px); background: radial-gradient(closest-side, var(--panel) 0, var(--panel) 45%, transparent); }
+/* the weekday sits just above each event's date, in the same italic as the date */
+.evx__day { margin: 0 0 -2px; font: italic 400 clamp(16px, 2.2svh, 19px)/1.2 "IM Fell English", var(--serif); color: var(--title); letter-spacing: .01em; }
+.evx--reception .evx__day { color: var(--title); }
+
+/* Haldi: a lighter, softer glow behind the words so more of the scene shows through */
+.evx--haldi { --panel: rgba(255,250,234,.6); }
+.evx--haldi .evx__text::before { inset: -16% -18%; filter: blur(18px); background: radial-gradient(closest-side, var(--panel) 0, var(--panel) 45%, transparent); }
+/* Grah Shanti: the whole scene sits a little higher, so Ganesh and his chowki come up closer to the words */
+.evx--puja .evx__art { top: -5svh; }
+/* Opening names: smaller overall; the "&" in the same italic as the names, smaller, tucked behind both of them */
+.hero__names--stack .hn__a, .hero__names--stack .hn__b { position: relative; z-index: 2; font-size: calc(var(--w) * .066); }
+.hero__names--stack .hn__amp { position: relative; z-index: 1; font: italic 400 calc(var(--w) * .085)/1 "IM Fell English", var(--serif); color: #e8b65a; opacity: .7; margin: -.42em 0 -.5em; transform: none; }
+@media (max-width: 430px) { .hero__names--stack .hn__a, .hero__names--stack .hn__b { font-size: 15.5vw; } .hero__names--stack .hn__amp { font-size: 20vw; } }
+.hero__names--stack .hn__amp { color: #f0bf5e; opacity: .85; margin: -.36em 0 -.44em; }
+@media (max-width: 430px) { .hero__names--stack .hn__amp { font-size: 24vw; } }
+
+/* Footer: only the sign-off ("We can't wait to celebrate with you." and the names) sits in its own band at the very end,
+   with a gold scalloped edge; Mars now pops up over that edge instead of from behind the stone step */
+.close .family { padding-bottom: 6svh; }
+.close .fend { position: relative; z-index: 3; isolation: isolate; display: grid; justify-items: center; margin: 0; padding: 34px 20px calc(30px + env(safe-area-inset-bottom));
+  background: #08101f; text-shadow: none; text-align: center; }
+.close .fend::before { content: ""; position: absolute; inset: -11px 0 auto; height: 12px; z-index: 1; pointer-events: none; border-radius: 0;
+  background:
+    radial-gradient(circle at 50% 100%, #08101f 8.5px, transparent 9px) 0 0 / 20px 12px repeat-x,
+    radial-gradient(circle at 50% 100%, transparent 9.6px, rgba(255,217,138,.85) 10px, rgba(255,217,138,.85) 11.2px, transparent 11.7px) 0 0 / 20px 12px repeat-x; }
+.close .fend .family__close { font: italic 400 clamp(24px, 7.2vw, 30px)/1.15 "IM Fell English", var(--serif); color: #ffd98a; margin: 0; max-width: 92vw; text-wrap: balance; white-space: normal; }
+.close .fend .family__names { font: 400 18px/1.3 "IM Fell English", var(--serif); color: #fff2cf; margin: 8px 0 0; letter-spacing: .02em; }
+.close .fend .family__names .amp { color: #ffd98a; }
+.close .fend .mpeek { left: 50%; top: auto; bottom: calc(100% + 1px); translate: -50% 0; width: 118px; height: 92px; z-index: 0; }
+.close .el:has(> img[src*="close-step"]) { display: none; }
+.close .fend::before { filter: none; }
+.close .family { padding-bottom: 120px; }
+
+/* Event day, date and time: compact two-line block like the shared reference, in the body font.
+   Digits come from Cormorant (straight, lining figures) through the "Fell Figures" face; letters stay IM Fell. */
+.ewhen { margin: 12px 0 12px; color: var(--title); font-family: "Fell Figures", "IM Fell English", var(--serif); font-feature-settings: "lnum" 1; font-variant-numeric: lining-nums; }
+.ewhen p { margin: 0; font-style: normal; }
+.ewhen__date, .ewhen__dt { display: flex; align-items: center; justify-content: center; }
+.ewhen__date { gap: 14px; line-height: 1; }
+.ewhen__date b { font-weight: 400; font-size: clamp(28px, 3.8svh, 34px); }
+.ewhen__date span { font-size: clamp(15px, 2svh, 17px); text-transform: uppercase; letter-spacing: .3em; margin-right: -.3em; }
+.ewhen__dt { gap: 16px; margin-top: 10px !important; color: var(--ink); font-size: clamp(14px, 1.9svh, 16px); text-transform: uppercase; letter-spacing: .24em; }
+.ewhen__dt span:last-child { margin-right: -.24em; }
+.ewhen__dt i { width: 1px; height: 1.9em; background: currentColor; opacity: .7; }
+.ewhen__sub { margin-top: 8px !important; color: var(--ink); font-size: clamp(14px, 1.9svh, 16px); line-height: 1.5; }
+.evx .evx__attire { font: 400 clamp(13px, 1.75svh, 15px)/1.4 "IM Fell English", var(--serif) !important; font-style: normal !important; }
+/* event words centred on the screen (Shubh Vivah a touch lower, to stay clear of the toran strings) */
+.evx--reception { --lift: -21svh; }
+.evx--puja { --lift: -29svh; }
+.evx--haldi { --lift: -24svh; }
+.evx--vivah { --lift: -19svh; }
+/* Footer edge: crayon grass, ferns and jasmine instead of the scalloped line; Mars pops up out of the bushes */
+.close .fend { background: #0a1712; padding-top: 58px; }
+.close .fend::before { display: none; }
+.close .fend__grass { position: absolute; left: 0; right: 0; bottom: calc(100% - 16px); z-index: 2; pointer-events: none; }
+.close .fend__grass img { display: block; width: 100%; height: auto; }
+.close .fend .mpeek { bottom: calc(100% + 6px); z-index: 1; }
+.close .family { padding-bottom: 150px; }
+/* Opening names back to a plain centred stack: Harini / & / Suraj, same italic and same white for all three, with real gaps,
+   on a very soft dark glow so they read against the pale sky */
+.hero__names--stack { isolation: isolate; display: flex; flex-direction: column; align-items: center; gap: .06em; }
+.hero__names--stack::before { content: ""; position: absolute; inset: -14% -22%; z-index: -1; pointer-events: none; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(10,32,20,.38), rgba(10,32,20,.24) 55%, transparent); filter: blur(14px); }
+.hero__names--stack .hn__a, .hero__names--stack .hn__b, .hero__names--stack .hn__amp { position: static; transform: none; translate: none; margin: 0; color: #fff; opacity: 1;
+  font-family: "IM Fell English", var(--serif); font-style: italic; font-weight: 400; line-height: 1.05; }
+.hero__names--stack .hn__amp { font-size: .8em; line-height: 1; margin: 0; }
+@media (max-width: 430px) { .hero__names--stack .hn__amp { font-size: 12.5vw; } }
+/* names: no glow box, just a soft shadow on the letters themselves */
+.hero__names--stack::before { display: none; }
+.hero__names--stack .hn__a, .hero__names--stack .hn__b, .hero__names--stack .hn__amp { text-shadow: 0 1px 3px rgba(8,28,16,.45), 0 0 14px rgba(8,28,16,.35); filter: none; }
+/* Haldi: the ground (urli, handprints, trees) lifted clear of the hand-over to Shubh Vivah, words nudged up with it */
+.evx--haldi .evx__art { top: -7svh; }
+.evx--haldi { --lift: -27svh; }
+/* Shubh Vivah: attire on one line, words a little lower so the heading clears the sun */
+.evx--vivah .evx__attire { white-space: nowrap; }
+.evx--vivah .evx__attire { margin-inline: -40px; }
+.evx--vivah { --lift: -14svh; }
+
+/* Footer edge, take two: back bushes and ferns, Mars walking across, front grass tufts and jasmine in front of his paws.
+   The two grass layers drift at different speeds as the footer scrolls in, so he reads as walking through the bushes */
+.close .fwalk { position: absolute; left: 0; right: 0; bottom: calc(100% - 16px); aspect-ratio: 780 / 240; z-index: 2; pointer-events: none; overflow: hidden; }
+.close .fwalk > img { position: absolute; left: -3%; width: 106%; height: 100%; top: 0; display: block; will-change: transform; }
+.close .fwalk__track { position: absolute; left: 0; right: 0; bottom: 9%; height: 60%; }
+.close .fwalk__cat { position: absolute; left: 0; bottom: 0; width: clamp(92px, 27vw, 122px); transform: translateX(-140%); }
+.close .fwalk__cat svg { display: block; width: 100%; height: auto; overflow: visible; }
+.close .fwalk__cat.is-left svg { transform: scaleX(-1); }
+.cw__leg, .cw__tail, .cw__head, .cw__body { transform-box: fill-box; }
+.cw__leg { transform-origin: 50% 6%; }
+.cw__tail { transform-origin: 100% 100%; animation: cwTail 1.7s ease-in-out infinite alternate; }
+.cw__head { transform-origin: 20% 80%; }
+.is-walking .cw__leg--fn, .is-walking .cw__leg--bf { animation: cwStep .5s ease-in-out infinite alternate; }
+.is-walking .cw__leg--ff, .is-walking .cw__leg--bn { animation: cwStep .5s ease-in-out -.5s infinite alternate; }
+.is-walking .cw__body { animation: cwBob .25s ease-in-out infinite alternate; }
+.is-looking .cw__head { animation: cwLook 2.4s ease-in-out 1; }
+@keyframes cwStep { from { rotate: -20deg; } to { rotate: 20deg; } }
+@keyframes cwBob { to { translate: 0 -1.3px; } }
+@keyframes cwTail { from { rotate: -7deg; } to { rotate: 11deg; } }
+@keyframes cwLook { 0%, 100% { rotate: 0deg; } 30%, 55% { rotate: -9deg; translate: 0 -1px; } 70% { rotate: 4deg; } }
+.close .fend { padding-top: 62px; }
+.close .fwalk__track { bottom: 3%; }
+.close .fwalk__cat { width: clamp(100px, 30vw, 132px); }
+
+/* Footer edge, take three (from the moonlit-cat reference): Mars, in colour pencil, walks behind a band of meadow grass
+   that hides his paws, with tall dark grass blades in the foreground. While he walks, the two grass layers slide
+   past at different speeds, as if the camera were following him through the field */
+.close .fwalk { bottom: calc(100% - 2px); aspect-ratio: auto; height: clamp(210px, 60vw, 270px); overflow: hidden; }
+.close .fwalk__mid, .close .fwalk__front { position: absolute; left: 0; right: 0; bottom: 0; background-repeat: repeat-x; background-position: 0 100%; pointer-events: none; }
+.close .fwalk__mid { height: 46%; background-image: url("../assets/crayon/fmid.webp"); background-size: auto 100%; z-index: 2; }
+.close .fwalk__front { height: 80%; background-image: url("../assets/crayon/ffront.webp"); background-size: auto 100%; z-index: 3; }
+.close .fwalk__track { position: absolute; left: 0; right: 0; bottom: 18%; height: 70%; z-index: 1; }
+.close .fwalk__cat { width: clamp(150px, 44vw, 200px); }
+.close .fend { background: #0d1c1a; padding-top: 26px; }
+.cw__leg { transform-origin: 50% 4%; }
+.is-walking .cw__leg--fn, .is-walking .cw__leg--bf { animation: cwStep .56s ease-in-out infinite alternate; }
+.is-walking .cw__leg--ff, .is-walking .cw__leg--bn { animation: cwStep .56s ease-in-out -.56s infinite alternate; }
+.is-walking .cw__body { animation: cwBob .28s ease-in-out infinite alternate; }
+@keyframes cwStep { from { rotate: -16deg; } to { rotate: 16deg; } }
+.cw__tail { transform-origin: 80% 95%; animation: cwTail 2.2s ease-in-out infinite alternate; }
+@keyframes cwTail { from { rotate: -5deg; } to { rotate: 6deg; } }
+.close .fwalk__track { bottom: 11%; }
+.close .family { padding-bottom: 270px; }
+.close .fend { background: #0b1715; }
+.close .fwalk__front { height: 60%; }
+/* Shubh Vivah: Baarat and Hast Melap on one line, split by a short rule like the day | time line above */
+.ewhen__sub { white-space: nowrap; margin-inline: -30px; display: flex; align-items: center; justify-content: center; }
+.ewhen__sep { display: inline-block; width: 1px; height: 1.2em; margin: 0 12px; background: currentColor; opacity: .6; }
+.ewhen__sub { font-size: clamp(13px, 1.75svh, 15px); }
+/* Shubh Vivah: Baarat / Hast Melap at the same size as the day and time line, tucked up under it, with clear air before the attire */
+.ewhen__sub { font-size: clamp(14px, 1.9svh, 16px); margin-top: 5px !important; letter-spacing: .01em; }
+.ewhen__sep { margin: 0 9px; }
+.evx--vivah .ewhen { margin-bottom: 18px; }
+.ewhen__sub { margin-inline: 0; width: max-content; position: relative; left: 50%; translate: -50% 0; }
+.evx__text > .ewhen, .evx__text > .evx__attire { min-width: 0; max-width: 100%; justify-self: stretch; }
+.evx--vivah .evx__attire { margin-inline: 0; width: max-content; max-width: none; position: relative; left: 50%; translate: -50% 0; }
+.evx__text { grid-template-columns: minmax(0, 1fr); }
+/* the footer (Mars and the sign-off) is gone: the family page now ends on the cousins, with room for the river below */
+.close .family { padding-bottom: 26svh; }
+/* Baarat / Hast Melap in the same spaced capitals as the day and time, one event per line */
+.ewhen__sub { display: grid; justify-items: center; gap: 3px; white-space: nowrap; width: auto; left: auto; translate: none; margin-top: 8px !important;
+  text-transform: uppercase; letter-spacing: .16em; font-size: clamp(13px, 1.75svh, 15px); }
+.ewhen__sub span { margin-right: -.16em; }
+/* opening names: tighter stack, a touch smaller, deep green shadow at the same softness */
+.hero__names--stack { gap: 0; }
+.hero__names--stack .hn__a, .hero__names--stack .hn__b { line-height: .92; font-size: calc(var(--w) * .058); }
+.hero__names--stack .hn__amp { line-height: .9; margin: -.04em 0; font-size: calc(var(--w) * .046); }
+@media (max-width: 430px) { .hero__names--stack .hn__a, .hero__names--stack .hn__b { font-size: 13.5vw; } .hero__names--stack .hn__amp { font-size: 10.5vw; } }
+.hero__names--stack .hn__a, .hero__names--stack .hn__b, .hero__names--stack .hn__amp { text-shadow: 0 1px 3px rgba(14,66,34,.5), 0 0 14px rgba(14,66,34,.42); }
+/* opening names: smaller again, with a lighter, more diffuse green shadow */
+.hero__names--stack .hn__a, .hero__names--stack .hn__b { font-size: calc(var(--w) * .05); }
+.hero__names--stack .hn__amp { font-size: calc(var(--w) * .04); }
+@media (max-width: 430px) { .hero__names--stack .hn__a, .hero__names--stack .hn__b { font-size: 11.5vw; } .hero__names--stack .hn__amp { font-size: 9vw; } }
+.hero__names--stack .hn__a, .hero__names--stack .hn__b, .hero__names--stack .hn__amp { text-shadow: 0 1px 6px rgba(14,66,34,.32), 0 0 18px rgba(14,66,34,.22); }
+/* scroll parallax toned down: the ground pieces used to climb up to 150px into the words while a screen scrolled away,
+   so text and art overlapped mid-scroll; now they drift at most ~55px */
+.el { translate: 0 calc(var(--q, 0) * var(--z, 1) * -55px); }
+.close .el { translate: none; }
+/* screens no longer overlap: each event screen used to slide 26svh over the one before it while both were visible,
+   so two scenes showed at once. Now they meet with only a short soft seam. */
+.evx { margin-top: -5svh; -webkit-mask-image: linear-gradient(transparent, #000 5svh); mask-image: linear-gradient(transparent, #000 5svh); }
+/* date line and day | time line read as one block: same title colour, tucked closer together (Baarat / Hast Melap unchanged) */
+.ewhen__dt { color: var(--title); margin-top: 5px !important; }
+/* invitation card: no per-frame counter-scrolling (it jittered); while the section comes up it is fixed to the screen,
+   then the sticky pin holds it in exactly the same place */
+.inv--arch .ia.reveal, .inv--arch .ia.reveal.in { transform: scale(calc(.86 + var(--fade-in, 1) * .14)); will-change: transform, opacity; }
+.inv--arch.is-holding .ia-pin { position: fixed; top: 0; left: 0; right: 0; z-index: 3; }

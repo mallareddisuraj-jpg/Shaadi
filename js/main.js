@@ -1,4 +1,14 @@
 (() => {
+  /* The site opens straight on the names: the garden settles in (the slow zoom and the words writing in), then rests. */
+  (() => {
+    const hero = document.getElementById("hero"); if (!hero) return;
+    hero.classList.add("is-waiting");
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      hero.classList.replace("is-waiting", "is-landing");
+      setTimeout(() => hero.classList.replace("is-landing", "is-home"), 6000);
+    }));
+  })();
+
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- Lanterns ---------- */
@@ -56,129 +66,271 @@
   }, { threshold: 0.15 });
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
-  /* ---------- Photo section shows only once assets/couple.jpg exists ---------- */
-  const photo = document.getElementById("photo");
-  const probe = new Image();
-  probe.onload = () => { if (photo) { photo.hidden = false; photo.querySelectorAll(".reveal").forEach((el) => io.observe(el)); } };
-  probe.src = "assets/couple.jpg";
 
-  /* ---------- Music: a YouTube mix played through a hidden player, started by the guest's tap ---------- */
-  const VIDEO_ID = "VFqzggB5Isg";   // "Go To India // voices of kolkata" by MyRoadTunes
+  /* ---------- Music: the couple's song (assets/music/song.mp3), the whole track on repeat, kept soft ----------
+     The file is already trimmed to start at 0:24, where the violin comes in, turned down, and faded at both ends so the repeat is seamless.
+     It streams, so it starts quickly. Phones only allow sound after a tap, so it starts on the guest's first tap
+     anywhere on the page (a scroll alone doesn't count, by the browsers' rules), or on the music button. */
   const btn = document.getElementById("music");
-  const label = btn.querySelector(".music__label");
-  let player = null, ready = false, wantPlay = false;
-  const setPlaying = (on) => {
-    btn.classList.toggle("is-playing", on);
-    btn.setAttribute("aria-pressed", String(on));
-    label.textContent = on ? "Pause music" : "Play music";
+  const song = new Audio("assets/music/song.mp3?v=2");
+  song.loop = true; song.preload = "auto"; song.setAttribute("playsinline", ""); song.volume = 1;
+  let on = false, wantPlay = false;
+  const setPlaying = (v) => {
+    on = v; btn.classList.toggle("is-playing", v);
+    btn.setAttribute("aria-pressed", String(v)); btn.setAttribute("aria-label", v ? "Pause music" : "Play music");
   };
-  const play = () => {
-    wantPlay = true;
-    if (!ready) return;
-    try { player.unMute(); player.setVolume(60); player.playVideo(); } catch (e) {}
+  song.addEventListener("playing", () => setPlaying(true));
+  song.addEventListener("pause", () => setPlaying(false));
+  const play = () => { wantPlay = true; const p = song.play(); if (p && p.catch) p.catch(() => setPlaying(false)); };
+  const pause = () => { wantPlay = false; song.pause(); };
+  btn.addEventListener("click", (e) => { e.stopPropagation(); on || wantPlay ? pause() : play(); });
+  // the first tap anywhere starts it (unless that tap was on the music button, which handles itself)
+  const first = (e) => {
+    if (e.target.closest && e.target.closest("#music")) return;
+    ["pointerup", "touchend", "click", "keydown"].forEach((t) => document.removeEventListener(t, first, true));
+    if (!wantPlay) play();
   };
-  window.onYouTubeIframeAPIReady = () => {
-    player = new YT.Player("yt", {
-      width: "1", height: "1", videoId: VIDEO_ID, host: "https://www.youtube-nocookie.com",
-      playerVars: { playsinline: 1, controls: 0, loop: 1, playlist: VIDEO_ID, rel: 0 },
-      events: {
-        onReady: () => { ready = true; if (wantPlay) play(); },
-        onStateChange: (e) => setPlaying(e.data === YT.PlayerState.PLAYING || e.data === YT.PlayerState.BUFFERING),
-        onError: () => { btn.hidden = true; },
-      },
-    });
-  };
-  const yt = document.createElement("script");
-  yt.src = "https://www.youtube.com/iframe_api";
-  document.head.appendChild(yt);
-  btn.addEventListener("click", () => {
-    if (btn.classList.contains("is-playing")) { wantPlay = false; try { player.pauseVideo(); } catch (e) {} }
-    else play();
-  });
+  ["pointerup", "touchend", "click", "keydown"].forEach((t) => document.addEventListener(t, first, true));
+  // quiet when the guest switches away, back on when they return (if it was playing)
+  document.addEventListener("visibilitychange", () => { if (document.hidden) { if (on) { song.pause(); wantPlay = true; } } else if (wantPlay) play(); });
 
-  /* ---------- RSVP: a formatted reply opens in WhatsApp ---------- */
-  // The family's WhatsApp number, digits only with country code (e.g. "919876543210").
-  // Left empty, WhatsApp opens with the reply ready and the guest picks who to send it to.
-  const RSVP_TO = "919937759242";
-  const sheet = document.getElementById("rsvpSheet");
-  const openSheet = () => { sheet.showModal(); document.body.classList.add("sheet-open"); };
-  const closeSheet = () => sheet.close();
-  document.getElementById("openRsvp")?.addEventListener("click", openSheet);
-  document.getElementById("closeRsvp")?.addEventListener("click", closeSheet);
-  sheet?.addEventListener("close", () => document.body.classList.remove("sheet-open"));
-  sheet?.addEventListener("click", (e) => { if (e.target === sheet) closeSheet(); });   // tap outside the panel
-  const form = document.getElementById("rsvpForm");
-  if (form) {
-    const more = document.getElementById("rsvpMore");
-    const err = document.getElementById("rsvpError");
-    const out = document.getElementById("guests");
-    const thanks = document.getElementById("rsvpThanks");
-    let guests = 1;
-    form.addEventListener("change", (e) => {
-      if (e.target.name === "attending") more.hidden = e.target.value !== "yes";
-    });
-    form.querySelectorAll("[data-step]").forEach((b) => b.addEventListener("click", () => {
-      guests = Math.min(10, Math.max(1, guests + Number(b.dataset.step))); out.textContent = guests;
-    }));
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const f = new FormData(form);
-      const name = (f.get("name") || "").trim();
-      const attending = f.get("attending");
-      const fail = (msg) => { err.textContent = msg; err.hidden = false; };
-      if (!name) return fail("Please add your name.");
-      if (!attending) return fail("Please let us know if you can join us.");
-      const events = f.getAll("events");
-      if (attending === "yes" && !events.length) return fail("Please pick at least one celebration.");
-      err.hidden = true;
-      const lines = [`RSVP · Harini & Suraj`, ``, `Name: ${name}`];
-      if (f.get("phone")) lines.push(`Phone: ${f.get("phone").trim()}`);
-      if (attending === "yes") {
-        lines.push(`Joyfully accepts`, `Guests: ${guests}`, `Celebrations: ${events.join(", ")}`,
-          `Food: ${f.get("food")}`, `Arriving: ${f.get("arrival")}`, `Room at the venue: ${f.get("stay")}`);
-        if (f.get("notes")) lines.push(`Allergies / notes: ${f.get("notes").trim()}`);
-      } else {
-        lines.push(`Regretfully declines`);
-      }
-      if (f.get("message")) lines.push(``, `Message: ${f.get("message").trim()}`);
-      const text = encodeURIComponent(lines.join("\n"));
-      window.open(`https://wa.me/${RSVP_TO}?text=${text}`, "_blank", "noopener");
-      document.getElementById("rsvpThanksText").textContent = attending === "yes"
-        ? `We can’t wait to celebrate with you${guests > 1 ? ` and your ${guests - 1 === 1 ? "guest" : `${guests - 1} guests`}` : ""}.`
-        : "We’ll miss you, and we’ll be thinking of you on the day.";
-      form.hidden = true; thanks.hidden = false;
-    });
-    document.getElementById("rsvpAgain").addEventListener("click", () => { thanks.hidden = true; form.hidden = false; });
+  /* ---------- Main scene: layers part at different speeds as the page scrolls ---------- */
+  const hero = document.getElementById("hero");
+  const flies = document.getElementById("flies");
+  if (hero && !reduceMotion) {
+    const depth = { back: .22, ripples: .2, boat: .18, bank: .1, umbrella: .1, tassels: .1, couple: .1, feet: .1, trunks: .08, "fronds-r": -.14,
+      "fronds-l": -.14, "canopy-l": -.1, bells: -.2, vine: -.06, "banana-r": -.05, ferns: -.02, teal: -.1, plumeria: -.1 };
+    const parts = [...hero.querySelectorAll(".ly")].map((el) => [el, depth[el.className.split("ly--")[1]] || 0]).filter((x) => x[1]);
+    let queued = false;
+    const part = () => {
+      queued = false;
+      const y = window.scrollY, away = y > hero.offsetHeight;
+      hero.classList.toggle("is-away", away);
+      if (!away) for (const [el, d] of parts) el.style.transform = `translate3d(0, ${(y * d).toFixed(1)}px, 0)`;
+    };
+    window.addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(part); } }, { passive: true });
+    part();
+    for (let i = 0; i < 20; i++) {
+      const petal = i > 13, el = document.createElement(petal ? "b" : "i"), u = (n) => (Math.random() - .5) * n;
+      el.style.cssText = `left:${Math.random() * 100}%;${petal ? "" : `top:${Math.random() * 100}%;`}--t:${(petal ? 13 : 6) + Math.random() * 8}s;--d:${-Math.random() * 18}s;--x:${u(petal ? 240 : 150)}px;--y:${u(150)}px`;
+      flies.appendChild(el);
+    }
   }
 
-  /* ---------- Gate ---------- */
-  const gate = document.getElementById("gate");
-  const opener = document.getElementById("openInvite");
-  const band = document.querySelector(".cord__band");
-  let opened = false;
-  const openEnvelope = () => {
-    if (opened) return; opened = true;
-    play();
-    if (band) band.style.transform = "";
-    gate.classList.add("is-opening");                 // cord slides off, flaps open, card rises
-    setTimeout(() => {
-      gate.classList.add("is-open");                  // then the envelope fades into the cover
-      document.body.classList.add("cover-live");      // shooting stars start once the cover shows
-      document.body.classList.remove("locked");
-      window.scrollTo(0, 0);
-      document.querySelectorAll(".scene--sky .reveal").forEach((el) => el.classList.add("in"));
-    }, reduceMotion ? 0 : 5400);                     // the leaf is fully open at ~1.9s; the card then stays 3.5s
+  /* ---------- Event scenes: --p runs 0 to 1 as each passes the screen ---------- */
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const span = (p, a, b) => { const t = clamp((p - a) / (b - a)); return t * t * (3 - 2 * t); };
+  const scenes = [...document.querySelectorAll("[data-p]")];
+  const scroll2 = () => {
+    const vh = window.innerHeight;
+    for (const el of scenes) {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -vh || r.top > vh * 2) continue;
+      const p = clamp((vh - r.top) / vh);   // 1 once its top reaches the top of the screen
+      el.style.setProperty("--p", p.toFixed(4));
+    }
   };
-  // Pull the thread: drag sideways or down; the cord follows the finger, a long enough pull opens it. A tap also works.
-  let start = null;
-  opener.addEventListener("pointerdown", (e) => { start = { x: e.clientX, y: e.clientY }; opener.setPointerCapture(e.pointerId); });
-  opener.addEventListener("pointermove", (e) => {
-    if (!start || opened) return;
-    const d = Math.max(Math.abs(e.clientX - start.x), e.clientY - start.y, 0);
-    if (band) band.style.transform = `translateX(${Math.min(d, 90) * 0.6}px)`;
-    if (d > 70) openEnvelope();
-  });
-  const end = () => { if (start && !opened) openEnvelope(); start = null; };
-  opener.addEventListener("pointerup", end);
-  opener.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openEnvelope(); } });
+  { let q = false; window.addEventListener("scroll", () => { if (!q) { q = true; requestAnimationFrame(() => { q = false; scroll2(); }); } }, { passive: true }); scroll2(); }
+
+  /* ---------- Add to calendar: one entry for both days. iPhones and iPads get the Apple Calendar file, everyone else Google ---------- */
+  {
+    const btn = document.getElementById("calBtn"), ua = navigator.userAgent;
+    const apple = !/Android/.test(ua) && (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1));
+    if (btn && apple) { btn.href = "assets/harini-suraj-wedding.ics"; btn.removeAttribute("target"); }
+  }
+
+  /* ---------- RSVP: the reply goes into the family's Google Sheet ----------
+     SHEET_URL is the web-app address of the Apps Script in tools/rsvp-sheet.gs (see HANDOFF.md). Until it is set,
+     the form still thanks the guest but sends nothing. */
+  {
+    const SHEET_URL = "https://script.google.com/macros/s/AKfycbwoQ7jvkJMXV-lJMCpPGitM_T0vQlr83a7Bl-v23bFYup1s9qXiyTVNFna3xdFXAdjy/exec";
+    const form = document.getElementById("rsvpForm");
+    if (form) {
+      const travel = document.getElementById("rsvpTravel");
+      const total = document.getElementById("rsvpTotal"), done = document.getElementById("rsvpDone"), err = document.getElementById("rsvpErr");
+      const count = { adults: 1, kids: 0 };
+      const showTotal = () => { const n = count.adults + count.kids; if (total) total.textContent = `${n} ${n === 1 ? "guest" : "guests"} in all`; };
+      form.querySelectorAll(".stepper").forEach((st) => {
+        const key = st.dataset.for, out = st.querySelector("output");
+        st.addEventListener("click", (e) => {
+          const b = e.target.closest("button"); if (!b) return;
+          count[key] = Math.max(key === "adults" ? 1 : 0, Math.min(20, count[key] + Number(b.dataset.step)));
+          out.textContent = count[key]; showTotal();
+        });
+      });
+      form.addEventListener("change", (e) => {
+        if (e.target.name === "booked") travel.hidden = e.target.value !== "Yes";
+      });
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault(); err.hidden = true;
+        const fd = new FormData(form);
+        const name = (fd.get("name") || "").trim(), phone = (fd.get("phone") || "").trim();
+        if (!name || !phone) { err.textContent = "Please add your name and phone number."; err.hidden = false; return; }
+        const row = { submitted: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" }), name, phone, adults: count.adults, children: count.kids,
+          total: count.adults + count.kids, travel_booked: fd.get("booked") || "" };
+        if (fd.get("booked") === "Yes") Object.assign(row, { mode: fd.get("mode") || "", arrival_time: fd.get("arrival_time") || "",
+          departure_date: fd.get("departure_date") || "", departure_time: fd.get("departure_time") || "" });
+        const btn = form.querySelector('button[type="submit"]'); btn.disabled = true; btn.textContent = "Sending…";
+        try {
+          if (SHEET_URL) await fetch(SHEET_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(row) });
+          done.hidden = false; btn.textContent = "Reply sent";
+          done.textContent = `Thank you, ${name.split(" ")[0]}! We can’t wait to see you.`;
+        } catch (x) {
+          btn.disabled = false; btn.textContent = "Send";
+          err.textContent = "That didn’t go through. Please check your connection and try again."; err.hidden = false;
+        }
+      });
+    }
+  }
+
+  /* ---------- Event scenes: --q for depth and the arrival zoom, and the opening's flapping birds in the day skies ---------- */
+  {
+    const evs = [...document.querySelectorAll(".evx, .card-pg")];
+    const birds = document.querySelector(".hero .birds");
+    if (birds) document.querySelectorAll("[data-birds]").forEach((slot) => slot.appendChild(birds.cloneNode(true)));
+    let busy = false;
+    const draw = () => {
+      busy = false;
+      const vh = innerHeight;
+      for (const el of evs) {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -vh * .2 || r.top > vh * 1.2) continue;
+        const q = Math.max(-.5, Math.min(.5, (r.top + r.height / 2 - vh / 2) / -(vh + r.height) ));
+        el.style.setProperty("--q", q.toFixed(4));
+        el.style.setProperty("--v", Math.max(0, Math.min(1, 1 - (Math.abs(q) - .1) * 4.5)).toFixed(3));   // the words: full while centred, gone by the hand-over
+      }
+    };
+    addEventListener("scroll", () => { if (!busy) { busy = true; requestAnimationFrame(draw); } }, { passive: true });
+    addEventListener("resize", draw); draw();
+  }
+
+  /* Browsers only allow sound after a tap, so the music starts with the guest's first tap anywhere */
+
+  /* ---------- From the garden to the invitation: the banana leaves close in over the scene and become the arch's backdrop ----------
+     Scroll-driven. p runs 0 (on the scene) to 1 (arch in view). The leaves come in from the edges, the back ones first and the
+     nearest last so they overlap, until they cover the screen at p ≈ .6, with the garden fading out behind them.
+     The closing leaves (#gather) sit above the garden. Once they cover the screen, an identical copy inside the invitation's grove
+     takes over, so the arch frame can sit on top of them; that copy then scrolls up with the arch as you move on. */
+  (() => {
+    const hero = document.getElementById("hero"), inv = document.querySelector(".inv--arch"), gather = document.getElementById("gather");
+    const grove = inv && inv.closest(".grove");
+    if (!hero || !inv) return;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let back = null;
+    if (gather && grove && !still) { back = gather.cloneNode(true); back.id = "gatherBack"; back.className = "gather gather--back"; grove.prepend(back); }
+    const parse = (el) => ({ el, r: parseFloat(el.style.getPropertyValue("--r")), sx: parseFloat(el.style.getPropertyValue("--sx")),
+      sy: parseFloat(el.style.getPropertyValue("--sy")), o: parseFloat(el.style.getPropertyValue("--o")) || 0 });
+    const leaves = gather ? [...gather.querySelectorAll(".gl")].map(parse) : [];
+    if (back) back.querySelectorAll(".gl").forEach((el) => { el.style.transform = `rotate(${el.style.getPropertyValue("--r")})`; });
+    const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    const COVER = .64;                                         // by here every leaf is in place
+    let busy = false;
+    const draw = () => {
+      busy = false;
+      const top = inv.getBoundingClientRect().top;
+      const p = Math.min(1, Math.max(0, 1 - top / innerHeight));   // 1 once the invitation fills the screen
+      if (still || !leaves.length || !back) {              // reduced motion: a plain crossfade
+        const e = ss(0, 1, p);
+        hero.style.setProperty("--fade-out", (1 - e).toFixed(3)); inv.style.setProperty("--fade-in", e.toFixed(3)); return;
+      }
+      hero.style.setProperty("--fade-out", (1 - ss(.4, .62, p)).toFixed(3));
+      inv.style.setProperty("--fade-in", ss(.66, .96, p).toFixed(3));
+      // the frame doesn't ride up from below: it is held where it will settle, centred on the leaves, and grows out from there
+      // held by pinning, not by moving it against the scroll each frame (that lagged a frame behind and made the card jitter):
+      // until the section reaches the top the frame is fixed to the screen, then the sticky pin takes over at the same spot
+      inv.classList.toggle("is-holding", top > 0);
+      const closing = p > 0.02 && p < COVER;
+      gather.style.visibility = closing ? "visible" : "hidden";
+      const shift = Math.max(0, -top - (inv.offsetHeight - innerHeight));   // the leaves only leave once the pinned stretch is over     // how far the arch has moved up since it settled
+      back.style.visibility = p >= COVER && shift < innerHeight * 1.4 ? "visible" : "hidden";
+      back.style.transform = `translate3d(0, ${(-shift).toFixed(1)}px, 0)`;
+      back.style.setProperty("--fe", Math.min(26, shift / innerHeight * 60).toFixed(1) + "vh");
+      if (!closing) return;
+      for (const l of leaves) {
+        const start = .04 + (4 - l.o) * .045, k = 1 - ss(start, Math.min(COVER, start + .42), p);   // k: 1 = off at the edge, 0 = in place
+        l.el.style.transform = `translate3d(${(l.sx * 105 * k).toFixed(2)}vmax, ${(l.sy * 60 * k).toFixed(2)}vmax, 0) rotate(${(l.r + l.sx * 26 * k).toFixed(2)}deg) scale(${(1 + .3 * k).toFixed(3)})`;
+      }
+    };
+    addEventListener("scroll", () => { if (!busy) { busy = true; requestAnimationFrame(draw); } }, { passive: true });
+    addEventListener("resize", draw); draw();
+  })();
+
+  /* ---------- The arch's Pichwai border: one vine repeat every 24 units along the arch's edge, facing inward ---------- */
+  (() => {
+    const path = document.getElementById("iaShape"), vine = document.getElementById("iaVine");
+    if (!path || !vine || !path.getTotalLength) return;
+    const NS = "http://www.w3.org/2000/svg", L = path.getTotalLength(), n = Math.round(L / 24), step = L / n, inset = 9.5;
+    const at = (s) => path.getPointAtLength(((s % L) + L) % L);
+    const dir = (s) => { const a = at(s - .6), b = at(s + .6); return Math.atan2(b.y - a.y, b.x - a.x); };
+    // which side is inside: test a point just off the edge against the shape (by the shoelace sign of the outline)
+    let area = 0; for (let k = 0; k < 120; k++) { const p = at(k * L / 120), q = at((k + 1) * L / 120); area += p.x * q.y - q.x * p.y; }
+    const side = area > 0 ? 1 : -1;
+    for (let i = 0; i < n; i++) {
+      const s = i * step + step / 2, a0 = dir(s - 9), a1 = dir(s + 9);
+      let turn = Math.abs(a1 - a0); if (turn > Math.PI) turn = 2 * Math.PI - turn;
+      if (turn > 0.75) continue;                                     // leave the sharp points and steps of the arch bare
+      const p = at(s), a = dir(s), nx = -Math.sin(a) * side, ny = Math.cos(a) * side;
+      const u = document.createElementNS(NS, "use");
+      u.setAttribute("href", "#iaUnit");
+      u.setAttribute("transform", `translate(${(p.x + nx * inset).toFixed(2)} ${(p.y + ny * inset).toFixed(2)}) rotate(${(a * 180 / Math.PI).toFixed(1)}) scale(1 ${side})`);
+      u.style.setProperty("--i", i);
+      vine.appendChild(u);
+    }
+  })();
+})();
+
+/* Exact stamp perforations: half-holes evenly spaced along every edge, sized to the card's real width and height */
+(() => {
+  const R = 6, PITCH = 18;
+  const hole = (x, y) => `M${(x - R).toFixed(2)} ${y.toFixed(2)}a${R} ${R} 0 1 0 ${2 * R} 0a${R} ${R} 0 1 0 ${-2 * R} 0`;
+  const perf = (box, target) => {
+    const w = box.offsetWidth, h = box.offsetHeight; if (!w || !h) return;
+    const nx = Math.max(3, Math.round(w / PITCH)), ny = Math.max(3, Math.round(h / PITCH)), sx = w / nx, sy = h / ny;
+    let d = `M0 0H${w}V${h}H0Z`;
+    for (let i = 0; i < nx; i++) { const x = (i + .5) * sx; d += hole(x, 0) + hole(x, h); }
+    for (let j = 0; j < ny; j++) { const y = (j + .5) * sy; d += hole(0, y) + hole(w, y); }
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><path fill-rule="evenodd" d="${d}"/></svg>`;
+    target.style.setProperty('--perf', `url("data:image/svg+xml,${encodeURIComponent(svg)}")`);
+  };
+  const pairs = [...document.querySelectorAll('.ia')].map(b => [b, b.querySelector('.ia__paper')]).filter(p => p[1])
+    .concat([...document.querySelectorAll('.pcard')].map(b => [b, b]));
+  const ro = new ResizeObserver(es => es.forEach(e => { const p = pairs.find(q => q[0] === e.target); if (p) perf(p[0], p[1]); }));
+  pairs.forEach(([b, t]) => { perf(b, t); ro.observe(b); });
+})();
+
+/* Mars walks across the footer through the meadow: in from one side, sometimes a pause to look around, out the other,
+   then a different wait each time. While he walks, the meadow band and the tall foreground grass slide the other way
+   at different speeds, like a camera following him, which gives the field its depth. */
+(() => {
+  const wrap = document.querySelector('.fwalk'), cat = wrap && wrap.querySelector('.fwalk__cat');
+  if (!cat) return;
+  const mid = wrap.querySelector('.fwalk__mid'), front = wrap.querySelector('.fwalk__front');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { cat.style.transform = 'translateX(40%)'; return; }
+  const wait = ms => new Promise(r => setTimeout(r, ms)), rnd = (a, b) => a + Math.random() * (b - a);
+  const SPEED = 46, KM = .25, KF = .9; // cat px/s on screen; meadow and foreground drift as a share of that
+  let dir = 1, pm = 0, pf = 0;
+  const leg = (x0, x1) => {
+    const ms = Math.abs(x1 - x0) / SPEED * 1000, d = x1 - x0;
+    const m0 = pm, f0 = pf; pm -= d * KM; pf -= d * KF;
+    mid.animate([{ backgroundPositionX: m0 + 'px' }, { backgroundPositionX: pm + 'px' }], { duration: ms, easing: 'linear', fill: 'forwards' });
+    front.animate([{ backgroundPositionX: f0 + 'px' }, { backgroundPositionX: pf + 'px' }], { duration: ms, easing: 'linear', fill: 'forwards' });
+    return cat.animate([{ transform: `translateX(${x0}px)` }, { transform: `translateX(${x1}px)` }], { duration: ms, easing: 'linear', fill: 'forwards' }).finished;
+  };
+  async function walk() {
+    const W = wrap.clientWidth, cw = cat.offsetWidth, from = dir > 0 ? -cw - 10 : W + 10, to = dir > 0 ? W + 10 : -cw - 10;
+    cat.classList.toggle('is-left', dir < 0);
+    cat.classList.add('is-walking');
+    if (Math.random() < .5) {
+      const at = (W - cw) * rnd(.3, .6), m = dir > 0 ? at : W - cw - at;
+      await leg(from, m);
+      cat.classList.remove('is-walking'); cat.classList.add('is-looking');
+      await wait(rnd(1800, 3200)); cat.classList.remove('is-looking'); cat.classList.add('is-walking');
+      await leg(m, to);
+    } else await leg(from, to);
+    cat.classList.remove('is-walking');
+    dir = Math.random() < .7 ? -dir : dir;
+    setTimeout(walk, rnd(2500, 8000));
+  }
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); setTimeout(walk, 600); } });
+  io.observe(wrap);
 })();

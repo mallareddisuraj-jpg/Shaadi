@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Harini and Suraj//Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:harini-suraj-wedding-2027@shaadi
+DTSTAMP:20261215T000000Z
+DTSTART:20270226T133000Z
+DTEND:20270227T153000Z
+SUMMARY:Harini & Suraj's Wedding
+LOCATION:Le Roma Samsara\, Mitaganahalli\, Chagalahatti\, Bengaluru 562149
+DESCRIPTION:Welcome Reception\, 26 Feb 7 PM · Ganesh Sthapna\, Mandap Muhurat & Grah Shanti\, 27 Feb 7:30 AM · Haldi\, 10:30 AM · Shubh Vivah: Baarat 4:30 PM\, Hast Melap 6 PM
+END:VEVENT
+END:VCALENDAR

@@ -5,16 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Harini &amp; Suraj · 26–27 February 2027</title>
   <meta name="description" content="You’re invited to the wedding of Harini and Suraj at Le Roma Samsara, Bengaluru, on 26 &amp; 27 February 2027.">
-  <meta property="og:title" content="Harini weds Suraj">
+  <meta property="og:title" content="Harini &amp; Suraj">
   <meta property="og:description" content="26 · 27 February 2027 · Le Roma Samsara, Bengaluru">
-  <meta property="og:image" content="https://mallareddisuraj-jpg.github.io/Shaadi/assets/share.jpg">
-  <meta name="theme-color" content="#2b4e80">
+  <meta property="og:image" content="https://hariniandsuraj.in/assets/share.jpg?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://hariniandsuraj.in/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1d3a8a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=202611191224">
+  <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Cormorant+Garamond:wght@400;500&family=Pinyon+Script&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=20261217live">
 </head>
-<body class="locked">
+<body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <filter id="linen" x="0" y="0" width="100%" height="100%">
       <feTurbulence type="fractalNoise" baseFrequency="0.9 0.035" numOctaves="2" seed="3" result="h"/>
@@ -26,272 +31,361 @@
     </filter>
   </svg>
 
-  <!-- Opening: a banana-leaf envelope tied with gold cord. Pulling the cord (or a tap) opens it and starts the music. -->
-  <div class="gate" id="gate">
-    <div class="gate__leaves" aria-hidden="true"></div>
-    <div class="env" id="env" aria-hidden="true">
-      <img class="env__part env__back" src="assets/leaf-back.svg" alt="">
-      <div class="env__card">
-        <img src="assets/save-the-date.webp" alt="Save the date: Suraj and Harini as children">
-      </div>
-      <img class="env__part env__flap env__flap--left" src="assets/leaf-left.svg" alt="">
-      <img class="env__part env__flap env__flap--right" src="assets/leaf-right.svg" alt="">
-      <svg class="env__cord" viewBox="0 0 300 420" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e08f"/><stop offset=".5" stop-color="#c99a3a"/><stop offset="1" stop-color="#8a6420"/></linearGradient>
-        </defs>
-        <g class="cord__band">
-          <path d="M-10 282 C80 272 210 296 310 308" fill="none" stroke="#3a2a08" stroke-opacity=".35" stroke-width="5" transform="translate(0 3)"/>
-          <path class="cord" d="M-10 282 C80 272 210 296 310 308"/>
-        </g>
-        <g class="cord__bow">
-          <path class="cord cord--loop" d="M176 290 C150 260 118 268 122 284 C126 300 158 298 176 290"/>
-          <path class="cord cord--loop" d="M176 290 C200 256 236 268 230 286 C224 302 196 300 176 290"/>
-          <path class="cord cord--tail" d="M176 290 C170 316 156 342 148 368"/>
-          <path class="cord cord--tail cord--pull" d="M176 290 C190 318 206 346 214 376"/>
-          <circle cx="176" cy="290" r="5.5" fill="url(#gold)" stroke="#7a561a" stroke-width="1"/>
-          <circle class="cord__tip" cx="214" cy="378" r="4" fill="#e9c766"/>
-        </g>
-      </svg>
-    </div>
-    <button class="env__open" id="openInvite" type="button"><span class="eyebrow">Pull the thread to open</span></button>
+  <!-- From the garden to the invitation: the same banana leaves close back in over the scene as you scroll, then fade into the grove behind the arch (js/main.js) -->
+  <div class="gather" id="gather" aria-hidden="true">
+    <i class="gl" style="left:12%;top:18%;width:34.53vmax;height:74vmax;margin:-37vmax 0 0 -17.27vmax;--r:-38deg;--sx:-1;--sy:-0.32;--o:0;--w:1.1deg"><img src="assets/crayon/leaf-d.webp" alt=""></i>
+    <i class="gl" style="left:88%;top:14%;width:34.53vmax;height:74vmax;margin:-37vmax 0 0 -17.27vmax;--r:40deg;--sx:1;--sy:-0.36;--o:0;--w:1.61deg"><img src="assets/crayon/leaf-d.webp" alt=""></i>
+    <i class="gl" style="left:14%;top:62%;width:35.47vmax;height:76vmax;margin:-38vmax 0 0 -17.73vmax;--r:-62deg;--sx:-1;--sy:0.12;--o:0;--w:2.17deg"><img src="assets/crayon/leaf-d.webp" alt=""></i>
+    <i class="gl" style="left:86%;top:60%;width:35.47vmax;height:76vmax;margin:-38vmax 0 0 -17.73vmax;--r:58deg;--sx:1;--sy:0.1;--o:0;--w:2.38deg"><img src="assets/crayon/leaf-d.webp" alt=""></i>
+    <i class="gl" style="left:10%;top:98%;width:32.67vmax;height:70vmax;margin:-35vmax 0 0 -16.33vmax;--r:-28deg;--sx:-1;--sy:0.48;--o:0;--w:1.92deg"><img src="assets/crayon/leaf-d.webp" alt=""></i>
+    <i class="gl" style="left:92%;top:98%;width:32.67vmax;height:70vmax;margin:-35vmax 0 0 -16.33vmax;--r:30deg;--sx:1;--sy:0.48;--o:0;--w:1.21deg"><img src="assets/crayon/leaf-d.webp" alt=""></i>
+    <i class="gl" style="left:50%;top:44%;width:33.6vmax;height:72vmax;margin:-36vmax 0 0 -16.8vmax;--r:-84deg;--sx:-1;--sy:-0.06;--o:0;--w:1.7deg"><img src="assets/crayon/leaf-d.webp" alt=""></i>
+    <i class="gl" style="left:34%;top:8%;width:30.8vmax;height:66vmax;margin:-33vmax 0 0 -15.4vmax;--r:-118deg;--sx:-1;--sy:-0.42;--o:1;--w:1.74deg"><img src="assets/crayon/leaf-b.webp" alt=""></i>
+    <i class="gl" style="left:70%;top:6%;width:30.8vmax;height:66vmax;margin:-33vmax 0 0 -15.4vmax;--r:122deg;--sx:1;--sy:-0.44;--o:1;--w:1.75deg"><img src="assets/crayon/leaf-b.webp" alt=""></i>
+    <i class="gl" style="left:24%;top:42%;width:32.67vmax;height:70vmax;margin:-35vmax 0 0 -16.33vmax;--r:-74deg;--sx:-1;--sy:-0.08;--o:1;--w:1.69deg"><img src="assets/crayon/leaf-b.webp" alt=""></i>
+    <i class="gl" style="left:78%;top:36%;width:32.67vmax;height:70vmax;margin:-35vmax 0 0 -16.33vmax;--r:70deg;--sx:1;--sy:-0.14;--o:1;--w:1.95deg"><img src="assets/crayon/leaf-b.webp" alt=""></i>
+    <i class="gl" style="left:30%;top:84%;width:31.73vmax;height:68vmax;margin:-34vmax 0 0 -15.87vmax;--r:-52deg;--sx:-1;--sy:0.34;--o:1;--w:1.95deg"><img src="assets/crayon/leaf-b.webp" alt=""></i>
+    <i class="gl" style="left:74%;top:82%;width:31.73vmax;height:68vmax;margin:-34vmax 0 0 -15.87vmax;--r:50deg;--sx:1;--sy:0.32;--o:1;--w:1.21deg"><img src="assets/crayon/leaf-b.webp" alt=""></i>
+    <i class="gl" style="left:12%;top:28%;width:29.87vmax;height:64vmax;margin:-32vmax 0 0 -14.93vmax;--r:-104deg;--sx:-1;--sy:-0.22;--o:2;--w:1.21deg"><img src="assets/crayon/leaf-a.webp" alt=""></i>
+    <i class="gl" style="left:86%;top:24%;width:30.8vmax;height:66vmax;margin:-33vmax 0 0 -15.4vmax;--r:108deg;--sx:1;--sy:-0.26;--o:2;--w:1.4deg"><img src="assets/crayon/leaf-a.webp" alt=""></i>
+    <i class="gl" style="left:18%;top:74%;width:30.8vmax;height:66vmax;margin:-33vmax 0 0 -15.4vmax;--r:-70deg;--sx:-1;--sy:0.24;--o:2;--w:1.9deg"><img src="assets/crayon/leaf-a.webp" alt=""></i>
+    <i class="gl" style="left:84%;top:70%;width:29.87vmax;height:64vmax;margin:-32vmax 0 0 -14.93vmax;--r:66deg;--sx:1;--sy:0.2;--o:2;--w:1.01deg"><img src="assets/crayon/leaf-a.webp" alt=""></i>
+    <i class="gl" style="left:48%;top:98%;width:28.93vmax;height:62vmax;margin:-31vmax 0 0 -14.47vmax;--r:-14deg;--sx:1;--sy:0.48;--o:2;--w:2.13deg"><img src="assets/crayon/leaf-a.webp" alt=""></i>
+    <i class="gl" style="left:22%;top:54%;width:23.33vmax;height:50vmax;margin:-25vmax 0 0 -11.67vmax;--r:-56deg;--sx:-1;--sy:0.04;--o:3;--w:1.94deg"><img src="assets/crayon/leaf-c.webp" alt=""></i>
+    <i class="gl" style="left:76%;top:52%;width:24.27vmax;height:52vmax;margin:-26vmax 0 0 -12.13vmax;--r:60deg;--sx:1;--sy:0.02;--o:3;--w:1.26deg"><img src="assets/crayon/leaf-c.webp" alt=""></i>
+    <i class="gl" style="left:56%;top:16%;width:21.47vmax;height:46vmax;margin:-23vmax 0 0 -10.73vmax;--r:150deg;--sx:1;--sy:-0.34;--o:3;--w:1.14deg"><img src="assets/crayon/leaf-c.webp" alt=""></i>
+    <i class="gl" style="left:8%;top:62%;width:15.83vmax;height:38vmax;margin:-19vmax 0 0 -7.92vmax;--r:0deg;--sx:-1;--sy:0.12;--o:3;--w:2.16deg"><img src="assets/crayon/leaf-bunch.webp" alt=""></i>
+    <i class="gl" style="left:90%;top:84%;width:13.33vmax;height:32vmax;margin:-16vmax 0 0 -6.67vmax;--r:4deg;--sx:1;--sy:0.34;--o:3;--w:1.5deg"><img src="assets/crayon/leaf-bunch.webp" alt=""></i>
+    <i class="gl" style="left:2%;top:96%;width:33.6vmax;height:72vmax;margin:-36vmax 0 0 -16.8vmax;--r:24deg;--sx:-1;--sy:0.46;--o:4;--w:1.49deg"><img src="assets/crayon/leaf-a.webp" alt=""></i>
+    <i class="gl" style="left:98%;top:44%;width:32.67vmax;height:70vmax;margin:-35vmax 0 0 -16.33vmax;--r:-20deg;--sx:1;--sy:-0.06;--o:4;--w:1.23deg"><img src="assets/crayon/leaf-b.webp" alt=""></i>
   </div>
+  <noscript><style>.leaves, .globe { display: none; }</style></noscript>
 
   <main>
-    <!-- 01 · Sky cover -->
-    <section class="scene scene--sky">
-      <!-- The designer's page 2, in layers, so each plant can sway in the wind -->
-      <div class="cover" aria-hidden="true">
-        <div class="cover__stage">
-          <img class="cv cv--sky" src="assets/cv-sky.jpg" alt="" style="left:0.0%;top:0.0%;width:100.0%;height:100.0%">
-          <svg class="cv cv--stars" viewBox="0 0 1588 2246" preserveAspectRatio="none" style="left:0;top:0;width:100%;height:100%"><defs><linearGradient id="ah"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="av" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><radialGradient id="halo"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".3" stop-color="#e3edff" stop-opacity=".18"/><stop offset="1" stop-color="#cfe0ff" stop-opacity="0"/></radialGradient><filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation=".9"/></filter></defs><g filter="url(#soft)"><g class="tw" style="--o:0.61;--tw:4.1s;--td:-2.2s"><circle cx="928.2" cy="512.9" r="26.0" fill="url(#halo)"/><rect x="876.1" y="511.0" width="104.2" height="3.6" rx="1.8" fill="url(#ah)"/><rect x="926.4" y="460.8" width="3.6" height="104.2" rx="1.8" fill="url(#av)"/><circle cx="928.2" cy="512.9" r="4.7" fill="#fff"/></g><g class="tw" style="--o:0.84;--tw:3.0s;--td:-5.2s"><circle cx="516.0" cy="278.9" r="14.6" fill="url(#halo)"/><rect x="486.9" y="277.9" width="58.3" height="2.0" rx="1.0" fill="url(#ah)"/><rect x="515.0" y="249.8" width="2.0" height="58.3" rx="1.0" fill="url(#av)"/><circle cx="516.0" cy="278.9" r="2.6" fill="#fff"/></g><g class="tw" style="--o:0.85;--tw:2.6s;--td:-3.0s"><circle cx="1566.6" cy="368.2" r="15.2" fill="url(#halo)"/><rect x="1536.2" y="367.1" width="60.8" height="2.1" rx="1.1" fill="url(#ah)"/><rect x="1565.5" y="337.8" width="2.1" height="60.8" rx="1.1" fill="url(#av)"/><circle cx="1566.6" cy="368.2" r="2.7" fill="#fff"/></g><g class="tw" style="--o:0.75;--tw:5.5s;--td:-0.5s"><circle cx="735.8" cy="746.3" r="5.0" fill="url(#halo)"/><rect x="725.9" y="745.5" width="19.8" height="1.6" rx="0.8" fill="url(#ah)"/><rect x="735.0" y="736.4" width="1.6" height="19.8" rx="0.8" fill="url(#av)"/><circle cx="735.8" cy="746.3" r="2.2" fill="#fff"/></g><g class="tw" style="--o:0.74;--tw:4.4s;--td:-3.7s"><circle cx="1507.5" cy="1660.3" r="5.0" fill="url(#halo)"/><rect x="1497.6" y="1659.5" width="19.8" height="1.6" rx="0.8" fill="url(#ah)"/><rect x="1506.7" y="1650.4" width="1.6" height="19.8" rx="0.8" fill="url(#av)"/><circle cx="1507.5" cy="1660.3" r="2.2" fill="#fff"/></g><g class="tw" style="--o:0.75;--tw:2.7s;--td:-2.3s"><circle cx="1507.4" cy="607.2" r="5.0" fill="url(#halo)"/><rect x="1497.5" y="606.4" width="19.8" height="1.6" rx="0.8" fill="url(#ah)"/><rect x="1506.6" y="597.3" width="1.6" height="19.8" rx="0.8" fill="url(#av)"/><circle cx="1507.4" cy="607.2" r="2.2" fill="#fff"/></g><g class="tw" style="--o:0.75;--tw:4.9s;--td:-2.7s"><circle cx="1013.4" cy="1680.5" r="5.0" fill="url(#halo)"/><rect x="1003.5" y="1679.7" width="19.8" height="1.6" rx="0.8" fill="url(#ah)"/><rect x="1012.6" y="1670.6" width="1.6" height="19.8" rx="0.8" fill="url(#av)"/><circle cx="1013.4" cy="1680.5" r="2.2" fill="#fff"/></g><g class="tw" style="--o:0.75;--tw:4.9s;--td:-0.9s"><circle cx="454.2" cy="1990.4" r="5.0" fill="url(#halo)"/><rect x="444.3" y="1989.6" width="19.8" height="1.6" rx="0.8" fill="url(#ah)"/><rect x="453.4" y="1980.5" width="1.6" height="19.8" rx="0.8" fill="url(#av)"/><circle cx="454.2" cy="1990.4" r="2.2" fill="#fff"/></g><g class="tw" style="--o:0.75;--tw:3.4s;--td:-0.7s"><circle cx="976.5" cy="41.7" r="5.0" fill="url(#halo)"/><rect x="966.6" y="40.9" width="19.8" height="1.6" rx="0.8" fill="url(#ah)"/><rect x="975.7" y="31.8" width="1.6" height="19.8" rx="0.8" fill="url(#av)"/><circle cx="976.5" cy="41.7" r="2.2" fill="#fff"/></g><g class="tw" style="--o:0.75;--tw:4.2s;--td:-5.5s"><circle cx="934.9" cy="1241.3" r="5.0" fill="url(#halo)"/><rect x="925.0" y="1240.5" width="19.8" height="1.6" rx="0.8" fill="url(#ah)"/><rect x="934.1" y="1231.4" width="1.6" height="19.8" rx="0.8" fill="url(#av)"/><circle cx="934.9" cy="1241.3" r="2.2" fill="#fff"/></g><g class="tw" style="--o:0.74;--tw:4.5s;--td:-4.6s"><circle cx="971.5" cy="1674.8" r="5.0" fill="url(#halo)"/><rect x="961.6" y="1674.0" width="19.8" height="1.6" rx="0.8" fill="url(#ah)"/><rect x="970.7" y="1664.9" width="1.6" height="19.8" rx="0.8" fill="url(#av)"/><circle cx="971.5" cy="1674.8" r="2.2" fill="#fff"/></g><g class="tw" style="--o:0.74;--tw:3.8s;--td:-4.5s"><circle cx="952.1" cy="631.5" r="5.0" fill="url(#halo)"/><rect x="942.2" y="630.7" width="19.8" height="1.6" rx="0.8" fill="url(#ah)"/><rect x="951.3" y="621.6" width="1.6" height="19.8" rx="0.8" fill="url(#av)"/><circle cx="952.1" cy="631.5" r="2.2" fill="#fff"/></g><g class="tw" style="--o:0.73;--tw:2.9s;--td:-1.7s"><circle cx="14.5" cy="1660.6" r="5.0" fill="url(#halo)"/><rect x="4.6" y="1659.8" width="19.8" height="1.6" rx="0.8" fill="url(#ah)"/><rect x="13.7" y="1650.7" width="1.6" height="19.8" rx="0.8" fill="url(#av)"/><circle cx="14.5" cy="1660.6" r="2.2" fill="#fff"/></g><g class="tw" style="--o:0.75;--tw:4.8s;--td:-4.4s"><circle cx="673.9" cy="1866.8" r="5.0" fill="url(#halo)"/><rect x="664.0" y="1866.0" width="19.8" height="1.6" rx="0.8" fill="url(#ah)"/><rect x="673.1" y="1856.9" width="1.6" height="19.8" rx="0.8" fill="url(#av)"/><circle cx="673.9" cy="1866.8" r="2.2" fill="#fff"/></g><g class="tw" style="--o:0.75;--tw:3.9s;--td:-0.5s"><circle cx="260.2" cy="724.2" r="5.0" fill="url(#halo)"/><rect x="250.3" y="723.4" width="19.8" height="1.6" rx="0.8" fill="url(#ah)"/><rect x="259.4" y="714.3" width="1.6" height="19.8" rx="0.8" fill="url(#av)"/><circle cx="260.2" cy="724.2" r="2.2" fill="#fff"/></g><g class="tw" style="--o:0.74;--tw:3.5s;--td:-1.3s"><circle cx="433.4" cy="2176.0" r="5.0" fill="url(#halo)"/><rect x="423.5" y="2175.2" width="19.8" height="1.6" rx="0.8" fill="url(#ah)"/><rect x="432.6" y="2166.1" width="1.6" height="19.8" rx="0.8" fill="url(#av)"/><circle cx="433.4" cy="2176.0" r="2.2" fill="#fff"/></g><g class="tw" style="--o:0.74;--tw:3.5s;--td:-4.9s"><circle cx="1395.5" cy="163.6" r="5.0" fill="url(#halo)"/><rect x="1385.6" y="162.8" width="19.8" height="1.6" rx="0.8" fill="url(#ah)"/><rect x="1394.7" y="153.7" width="1.6" height="19.8" rx="0.8" fill="url(#av)"/><circle cx="1395.5" cy="163.6" r="2.2" fill="#fff"/></g><g class="tw" style="--o:0.74;--tw:3.2s;--td:-5.3s"><circle cx="655.0" cy="1075.3" r="4.7" fill="url(#halo)"/><rect x="645.6" y="1074.5" width="18.7" height="1.6" rx="0.8" fill="url(#ah)"/><rect x="654.2" y="1065.9" width="1.6" height="18.7" rx="0.8" fill="url(#av)"/><circle cx="655.0" cy="1075.3" r="2.2" fill="#fff"/></g><g class="tw" style="--o:0.75;--tw:5.4s;--td:-0.3s"><circle cx="440.6" cy="1694.6" r="5.0" fill="url(#halo)"/><rect x="430.7" y="1693.8" width="19.8" height="1.6" rx="0.8" fill="url(#ah)"/><rect x="439.8" y="1684.7" width="1.6" height="19.8" rx="0.8" fill="url(#av)"/><circle cx="440.6" cy="1694.6" r="2.2" fill="#fff"/></g><g class="tw" style="--o:0.73;--tw:3.8s;--td:-3.0s"><circle cx="177.4" cy="100.3" r="4.7" fill="url(#halo)"/><rect x="168.0" y="99.5" width="18.7" height="1.6" rx="0.8" fill="url(#ah)"/><rect x="176.6" y="91.0" width="1.6" height="18.7" rx="0.8" fill="url(#av)"/><circle cx="177.4" cy="100.3" r="2.2" fill="#fff"/></g><g class="tw" style="--o:0.73;--tw:2.7s;--td:-2.5s"><circle cx="245.6" cy="1119.2" r="4.4" fill="url(#halo)"/><rect x="236.8" y="1118.4" width="17.6" height="1.6" rx="0.8" fill="url(#ah)"/><rect x="244.8" y="1110.4" width="1.6" height="17.6" rx="0.8" fill="url(#av)"/><circle cx="245.6" cy="1119.2" r="2.2" fill="#fff"/></g><g class="tw" style="--o:0.68;--tw:5.5s;--td:-0.7s"><circle cx="1581.6" cy="51.9" r="4.4" fill="url(#halo)"/><rect x="1572.8" y="51.1" width="17.6" height="1.6" rx="0.8" fill="url(#ah)"/><rect x="1580.8" y="43.1" width="1.6" height="17.6" rx="0.8" fill="url(#av)"/><circle cx="1581.6" cy="51.9" r="2.2" fill="#fff"/></g><g class="tw" style="--o:0.56;--tw:4.5s;--td:-0.7s"><circle cx="754.5" cy="198.7" r="2.8" fill="url(#halo)"/><rect x="749.0" y="197.9" width="11.0" height="1.6" rx="0.8" fill="url(#ah)"/><rect x="753.7" y="193.2" width="1.6" height="11.0" rx="0.8" fill="url(#av)"/><circle cx="754.5" cy="198.7" r="2.2" fill="#fff"/></g><g class="tw" style="--o:0.58;--tw:4.5s;--td:-5.4s"><circle cx="942.0" cy="206.0" r="2.5" fill="url(#halo)"/><rect x="937.0" y="205.2" width="9.9" height="1.6" rx="0.8" fill="url(#ah)"/><rect x="941.2" y="201.1" width="1.6" height="9.9" rx="0.8" fill="url(#av)"/><circle cx="942.0" cy="206.0" r="2.2" fill="#fff"/></g><g class="tw" style="--o:0.58;--tw:3.2s;--td:-0.0s"><circle cx="1228.8" cy="408.1" r="2.5" fill="url(#halo)"/><rect x="1223.9" y="407.3" width="9.9" height="1.6" rx="0.8" fill="url(#ah)"/><rect x="1228.0" y="403.2" width="1.6" height="9.9" rx="0.8" fill="url(#av)"/><circle cx="1228.8" cy="408.1" r="2.2" fill="#fff"/></g><g class="tw" style="--o:0.58;--tw:2.9s;--td:-3.2s"><circle cx="81.6" cy="877.3" r="2.8" fill="url(#halo)"/><rect x="76.1" y="876.5" width="11.0" height="1.6" rx="0.8" fill="url(#ah)"/><rect x="80.8" y="871.8" width="1.6" height="11.0" rx="0.8" fill="url(#av)"/><circle cx="81.6" cy="877.3" r="2.2" fill="#fff"/></g><g class="tw" style="--o:0.59;--tw:2.7s;--td:-0.5s"><circle cx="12.2" cy="2020.8" r="2.8" fill="url(#halo)"/><rect x="6.7" y="2020.0" width="11.0" height="1.6" rx="0.8" fill="url(#ah)"/><rect x="11.4" y="2015.3" width="1.6" height="11.0" rx="0.8" fill="url(#av)"/><circle cx="12.2" cy="2020.8" r="2.2" fill="#fff"/></g><g class="tw" style="--o:0.50;--tw:4.2s;--td:-5.5s"><circle cx="1343.4" cy="881.0" r="2.2" fill="url(#halo)"/><rect x="1339.0" y="880.2" width="8.8" height="1.6" rx="0.8" fill="url(#ah)"/><rect x="1342.6" y="876.6" width="1.6" height="8.8" rx="0.8" fill="url(#av)"/><circle cx="1343.4" cy="881.0" r="2.2" fill="#fff"/></g><g class="tw" style="--o:0.52;--tw:3.9s;--td:-2.4s"><circle cx="260.4" cy="1046.0" r="2.2" fill="url(#halo)"/><rect x="256.0" y="1045.2" width="8.8" height="1.6" rx="0.8" fill="url(#ah)"/><rect x="259.6" y="1041.6" width="1.6" height="8.8" rx="0.8" fill="url(#av)"/><circle cx="260.4" cy="1046.0" r="2.2" fill="#fff"/></g><g class="tw" style="--o:0.52;--tw:4.6s;--td:-0.6s"><circle cx="1322.3" cy="890.0" r="2.2" fill="url(#halo)"/><rect x="1317.9" y="889.2" width="8.8" height="1.6" rx="0.8" fill="url(#ah)"/><rect x="1321.5" y="885.6" width="1.6" height="8.8" rx="0.8" fill="url(#av)"/><circle cx="1322.3" cy="890.0" r="2.2" fill="#fff"/></g><g class="tw" style="--o:0.52;--tw:4.5s;--td:-1.0s"><circle cx="282.9" cy="1050.7" r="2.2" fill="url(#halo)"/><rect x="278.5" y="1049.9" width="8.8" height="1.6" rx="0.8" fill="url(#ah)"/><rect x="282.1" y="1046.3" width="1.6" height="8.8" rx="0.8" fill="url(#av)"/><circle cx="282.9" cy="1050.7" r="2.2" fill="#fff"/></g><g class="tw" style="--o:0.49;--tw:4.5s;--td:-5.7s"><circle cx="464.7" cy="70.9" r="2.2" fill="url(#halo)"/><rect x="460.3" y="70.1" width="8.8" height="1.6" rx="0.8" fill="url(#ah)"/><rect x="463.9" y="66.5" width="1.6" height="8.8" rx="0.8" fill="url(#av)"/><circle cx="464.7" cy="70.9" r="2.2" fill="#fff"/></g><g class="tw" style="--o:0.52;--tw:2.8s;--td:-3.3s"><circle cx="536.7" cy="1.8" r="2.5" fill="url(#halo)"/><rect x="531.8" y="1.0" width="9.9" height="1.6" rx="0.8" fill="url(#ah)"/><rect x="535.9" y="-3.2" width="1.6" height="9.9" rx="0.8" fill="url(#av)"/><circle cx="536.7" cy="1.8" r="2.2" fill="#fff"/></g><g class="tw" style="--o:0.38;--tw:4.5s;--td:-0.9s"><circle cx="1137.0" cy="446.4" r="1.9" fill="url(#halo)"/><rect x="1133.2" y="445.6" width="7.7" height="1.6" rx="0.8" fill="url(#ah)"/><rect x="1136.2" y="442.5" width="1.6" height="7.7" rx="0.8" fill="url(#av)"/><circle cx="1137.0" cy="446.4" r="2.2" fill="#fff"/></g><g class="tw" style="--o:0.38;--tw:3.5s;--td:-6.0s"><circle cx="688.9" cy="587.5" r="1.7" fill="url(#halo)"/><rect x="685.6" y="586.7" width="6.6" height="1.6" rx="0.8" fill="url(#ah)"/><rect x="688.1" y="584.2" width="1.6" height="6.6" rx="0.8" fill="url(#av)"/><circle cx="688.9" cy="587.5" r="2.2" fill="#fff"/></g><g class="tw" style="--o:0.39;--tw:5.8s;--td:-0.7s"><circle cx="201.7" cy="602.4" r="1.7" fill="url(#halo)"/><rect x="198.4" y="601.6" width="6.6" height="1.6" rx="0.8" fill="url(#ah)"/><rect x="200.9" y="599.1" width="1.6" height="6.6" rx="0.8" fill="url(#av)"/><circle cx="201.7" cy="602.4" r="2.2" fill="#fff"/></g></g></svg>
-          <div class="stars" aria-hidden="true">
-            <i style="left:39.5%;top:9%;--a:155deg;--d:1s"></i>
-            <i style="left:31.7%;top:17%;--a:24deg;--d:5s"></i>
-            <i style="left:57.8%;top:36%;--a:162deg;--d:9s"></i>
-            <i style="left:22.5%;top:5%;--a:30deg;--d:13s"></i>
-            <i style="left:51.3%;top:23%;--a:148deg;--d:17s"></i>
+    <div class="flies" id="flies" aria-hidden="true"></div>
+    <!-- 01 · Main scene; its ground plants dissolve into the foliage that runs behind the rest of the page.
+         Both are vectors drawn by tools/draw.py. -->
+    <section class="hero" id="hero">
+      <div class="hero__canvas">
+        <div class="hero__scene" role="img" aria-label="A couple under a flower-hung umbrella by the water, in a garden">
+        <!-- layers -->
+        <i class="ly ly--back" style="left:0%;top:0%;width:100%;height:100%"><img src="assets/crayon/back.webp" alt=""></i>
+        <i class="ly ly--ripples" style="left:0%;top:62.36%;width:100%;height:17.98%"><img src="assets/crayon/ripples.webp" alt=""></i>
+        <i class="ly ly--boat ly--swans" style="left:0%;top:59.2%;width:13%;height:5.6%"><img src="assets/crayon/swans.webp" alt=""></i>
+        <i class="ly ly--bank" style="left:0%;top:75.84%;width:100%;height:24.16%"><img src="assets/crayon/bank.webp" alt=""></i>
+        <i class="ly ly--umbrella" style="left:42.5%;top:51.69%;width:15%;height:29.21%"><img src="assets/crayon/umbrella.webp" alt=""></i>
+        <i class="ly ly--tassels" style="left:42.5%;top:58.71%;width:15%;height:8.43%"><img src="assets/crayon/tassels.webp" alt=""></i>
+        <i class="ly ly--couple" style="left:42.5%;top:58.99%;width:15%;height:21.91%"><img src="assets/crayon/couple.webp?v=3" alt=""></i>
+        <i class="ly ly--feet" style="left:39%;top:77.53%;width:22%;height:4.49%"><img src="assets/crayon/feet.webp" alt=""></i>
+        <i class="ly ly--side-l" style="left:0%;top:3.37%;width:42%;height:96.63%"><img src="assets/crayon/side-l.webp" alt=""></i>
+        <i class="ly ly--side-r" style="left:58%;top:3.37%;width:42%;height:96.63%"><img src="assets/crayon/side-r.webp" alt=""></i>
+        <i class="ly ly--trunks" style="left:57.5%;top:0%;width:28%;height:100%"><img src="assets/crayon/trunks.webp" alt=""></i>
+        <i class="ly ly--fronds-r" style="left:41%;top:0%;width:59%;height:31.46%"><img src="assets/crayon/fronds-r.webp" alt=""></i>
+        <i class="ly ly--banana-r" style="left:61.5%;top:26.97%;width:24%;height:60.67%"><img src="assets/crayon/banana-r.webp" alt=""></i>
+        <i class="ly ly--canopy-l" style="left:19%;top:0%;width:34%;height:40.45%"><img src="assets/crayon/canopy-l.webp" alt=""></i>
+        <i class="ly ly--fronds-l" style="left:0%;top:0%;width:50%;height:31.46%"><img src="assets/crayon/fronds-l.webp" alt=""></i>
+        <i class="ly ly--vine" style="left:16.5%;top:3.37%;width:23%;height:80.9%"><img src="assets/crayon/vine.webp" alt=""></i>
+        <i class="ly ly--bells" style="left:34.5%;top:0%;width:13.5%;height:30.34%"><img src="assets/crayon/bells.webp" alt=""></i>
+        <i class="ly ly--ferns" style="left:19%;top:74.16%;width:63%;height:23.6%"><img src="assets/crayon/ferns.webp" alt=""></i>
+        <i class="ly ly--teal" style="left:55.5%;top:67.42%;width:22.5%;height:32.58%"><img src="assets/crayon/teal.webp" alt=""></i>
+        <i class="ly ly--plumeria" style="left:18.5%;top:71.35%;width:28%;height:23.6%"><img src="assets/crayon/plumeria.webp" alt=""></i>
+        <i class="ly ly--front" style="left:0%;top:86.52%;width:100%;height:13.48%"><img src="assets/crayon/front.webp" alt=""></i>
+        <!-- /layers -->
+        <svg class="birds" viewBox="0 0 460 150" fill="#14301f" aria-hidden="true"><g transform="translate(20 60) scale(0.9)"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3.1;0 0" keyTimes="0;.5;1" dur="0.51s" begin="-0.05s" repeatCount="indefinite"/><path d="M0 8C8 -8 20 -10 26 6C32 -10 46 -8 54 6C44 2 34 6 27 16C20 6 10 2 0 8Z"><animate attributeName="d" values="M0 -6C8 -14 20 -10 26 6C32 -10 46 -14 54 -6C44 -4 34 4 27 16C20 4 10 -4 0 -6Z;M0 8C8 -8 20 -10 26 6C32 -10 46 -8 54 6C44 2 34 6 27 16C20 6 10 2 0 8Z;M4 22C10 8 20 2 26 6C32 2 44 8 50 22C42 14 34 10 27 16C20 10 12 14 4 22Z;M0 8C8 -8 20 -10 26 6C32 -10 46 -8 54 6C44 2 34 6 27 16C20 6 10 2 0 8Z;M0 -6C8 -14 20 -10 26 6C32 -10 46 -14 54 -6C44 -4 34 4 27 16C20 4 10 -4 0 -6Z" keyTimes="0;.3;.5;.75;1" dur="0.51s" begin="-0.05s" repeatCount="indefinite"/></path></g></g><g transform="translate(90 30) scale(1)"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3.1;0 0" keyTimes="0;.5;1" dur="0.49s" begin="-0.03s" repeatCount="indefinite"/><path d="M0 8C8 -8 20 -10 26 6C32 -10 46 -8 54 6C44 2 34 6 27 16C20 6 10 2 0 8Z"><animate attributeName="d" values="M0 -6C8 -14 20 -10 26 6C32 -10 46 -14 54 -6C44 -4 34 4 27 16C20 4 10 -4 0 -6Z;M0 8C8 -8 20 -10 26 6C32 -10 46 -8 54 6C44 2 34 6 27 16C20 6 10 2 0 8Z;M4 22C10 8 20 2 26 6C32 2 44 8 50 22C42 14 34 10 27 16C20 10 12 14 4 22Z;M0 8C8 -8 20 -10 26 6C32 -10 46 -8 54 6C44 2 34 6 27 16C20 6 10 2 0 8Z;M0 -6C8 -14 20 -10 26 6C32 -10 46 -14 54 -6C44 -4 34 4 27 16C20 4 10 -4 0 -6Z" keyTimes="0;.3;.5;.75;1" dur="0.49s" begin="-0.03s" repeatCount="indefinite"/></path></g></g><g transform="translate(150 74) scale(0.8)"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3.6;0 0" keyTimes="0;.5;1" dur="0.66s" begin="-0.53s" repeatCount="indefinite"/><path d="M0 8C8 -8 20 -10 26 6C32 -10 46 -8 54 6C44 2 34 6 27 16C20 6 10 2 0 8Z"><animate attributeName="d" values="M0 -6C8 -14 20 -10 26 6C32 -10 46 -14 54 -6C44 -4 34 4 27 16C20 4 10 -4 0 -6Z;M0 8C8 -8 20 -10 26 6C32 -10 46 -8 54 6C44 2 34 6 27 16C20 6 10 2 0 8Z;M4 22C10 8 20 2 26 6C32 2 44 8 50 22C42 14 34 10 27 16C20 10 12 14 4 22Z;M0 8C8 -8 20 -10 26 6C32 -10 46 -8 54 6C44 2 34 6 27 16C20 6 10 2 0 8Z;M0 -6C8 -14 20 -10 26 6C32 -10 46 -14 54 -6C44 -4 34 4 27 16C20 4 10 -4 0 -6Z" keyTimes="0;.3;.5;.75;1" dur="0.66s" begin="-0.53s" repeatCount="indefinite"/></path></g></g><g transform="translate(210 20) scale(1.1)"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -2.9;0 0" keyTimes="0;.5;1" dur="0.51s" begin="-0.27s" repeatCount="indefinite"/><path d="M0 8C8 -8 20 -10 26 6C32 -10 46 -8 54 6C44 2 34 6 27 16C20 6 10 2 0 8Z"><animate attributeName="d" values="M0 -6C8 -14 20 -10 26 6C32 -10 46 -14 54 -6C44 -4 34 4 27 16C20 4 10 -4 0 -6Z;M0 8C8 -8 20 -10 26 6C32 -10 46 -8 54 6C44 2 34 6 27 16C20 6 10 2 0 8Z;M4 22C10 8 20 2 26 6C32 2 44 8 50 22C42 14 34 10 27 16C20 10 12 14 4 22Z;M0 8C8 -8 20 -10 26 6C32 -10 46 -8 54 6C44 2 34 6 27 16C20 6 10 2 0 8Z;M0 -6C8 -14 20 -10 26 6C32 -10 46 -14 54 -6C44 -4 34 4 27 16C20 4 10 -4 0 -6Z" keyTimes="0;.3;.5;.75;1" dur="0.51s" begin="-0.27s" repeatCount="indefinite"/></path></g></g><g transform="translate(270 66) scale(0.9)"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -2.8;0 0" keyTimes="0;.5;1" dur="0.50s" begin="-0.05s" repeatCount="indefinite"/><path d="M0 8C8 -8 20 -10 26 6C32 -10 46 -8 54 6C44 2 34 6 27 16C20 6 10 2 0 8Z"><animate attributeName="d" values="M0 -6C8 -14 20 -10 26 6C32 -10 46 -14 54 -6C44 -4 34 4 27 16C20 4 10 -4 0 -6Z;M0 8C8 -8 20 -10 26 6C32 -10 46 -8 54 6C44 2 34 6 27 16C20 6 10 2 0 8Z;M4 22C10 8 20 2 26 6C32 2 44 8 50 22C42 14 34 10 27 16C20 10 12 14 4 22Z;M0 8C8 -8 20 -10 26 6C32 -10 46 -8 54 6C44 2 34 6 27 16C20 6 10 2 0 8Z;M0 -6C8 -14 20 -10 26 6C32 -10 46 -14 54 -6C44 -4 34 4 27 16C20 4 10 -4 0 -6Z" keyTimes="0;.3;.5;.75;1" dur="0.50s" begin="-0.05s" repeatCount="indefinite"/></path></g></g><g transform="translate(330 40) scale(1)"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3.7;0 0" keyTimes="0;.5;1" dur="0.66s" begin="-0.55s" repeatCount="indefinite"/><path d="M0 8C8 -8 20 -10 26 6C32 -10 46 -8 54 6C44 2 34 6 27 16C20 6 10 2 0 8Z"><animate attributeName="d" values="M0 -6C8 -14 20 -10 26 6C32 -10 46 -14 54 -6C44 -4 34 4 27 16C20 4 10 -4 0 -6Z;M0 8C8 -8 20 -10 26 6C32 -10 46 -8 54 6C44 2 34 6 27 16C20 6 10 2 0 8Z;M4 22C10 8 20 2 26 6C32 2 44 8 50 22C42 14 34 10 27 16C20 10 12 14 4 22Z;M0 8C8 -8 20 -10 26 6C32 -10 46 -8 54 6C44 2 34 6 27 16C20 6 10 2 0 8Z;M0 -6C8 -14 20 -10 26 6C32 -10 46 -14 54 -6C44 -4 34 4 27 16C20 4 10 -4 0 -6Z" keyTimes="0;.3;.5;.75;1" dur="0.66s" begin="-0.55s" repeatCount="indefinite"/></path></g></g><g transform="translate(120 110) scale(0.8)"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3.0;0 0" keyTimes="0;.5;1" dur="0.64s" begin="-0.12s" repeatCount="indefinite"/><path d="M0 8C8 -8 20 -10 26 6C32 -10 46 -8 54 6C44 2 34 6 27 16C20 6 10 2 0 8Z"><animate attributeName="d" values="M0 -6C8 -14 20 -10 26 6C32 -10 46 -14 54 -6C44 -4 34 4 27 16C20 4 10 -4 0 -6Z;M0 8C8 -8 20 -10 26 6C32 -10 46 -8 54 6C44 2 34 6 27 16C20 6 10 2 0 8Z;M4 22C10 8 20 2 26 6C32 2 44 8 50 22C42 14 34 10 27 16C20 10 12 14 4 22Z;M0 8C8 -8 20 -10 26 6C32 -10 46 -8 54 6C44 2 34 6 27 16C20 6 10 2 0 8Z;M0 -6C8 -14 20 -10 26 6C32 -10 46 -14 54 -6C44 -4 34 4 27 16C20 4 10 -4 0 -6Z" keyTimes="0;.3;.5;.75;1" dur="0.64s" begin="-0.12s" repeatCount="indefinite"/></path></g></g><g transform="translate(300 112) scale(0.75)"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3.8;0 0" keyTimes="0;.5;1" dur="0.60s" begin="-0.44s" repeatCount="indefinite"/><path d="M0 8C8 -8 20 -10 26 6C32 -10 46 -8 54 6C44 2 34 6 27 16C20 6 10 2 0 8Z"><animate attributeName="d" values="M0 -6C8 -14 20 -10 26 6C32 -10 46 -14 54 -6C44 -4 34 4 27 16C20 4 10 -4 0 -6Z;M0 8C8 -8 20 -10 26 6C32 -10 46 -8 54 6C44 2 34 6 27 16C20 6 10 2 0 8Z;M4 22C10 8 20 2 26 6C32 2 44 8 50 22C42 14 34 10 27 16C20 10 12 14 4 22Z;M0 8C8 -8 20 -10 26 6C32 -10 46 -8 54 6C44 2 34 6 27 16C20 6 10 2 0 8Z;M0 -6C8 -14 20 -10 26 6C32 -10 46 -14 54 -6C44 -4 34 4 27 16C20 4 10 -4 0 -6Z" keyTimes="0;.3;.5;.75;1" dur="0.60s" begin="-0.44s" repeatCount="indefinite"/></path></g></g><g transform="translate(390 80) scale(0.85)"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 -3.4;0 0" keyTimes="0;.5;1" dur="0.65s" begin="-0.06s" repeatCount="indefinite"/><path d="M0 8C8 -8 20 -10 26 6C32 -10 46 -8 54 6C44 2 34 6 27 16C20 6 10 2 0 8Z"><animate attributeName="d" values="M0 -6C8 -14 20 -10 26 6C32 -10 46 -14 54 -6C44 -4 34 4 27 16C20 4 10 -4 0 -6Z;M0 8C8 -8 20 -10 26 6C32 -10 46 -8 54 6C44 2 34 6 27 16C20 6 10 2 0 8Z;M4 22C10 8 20 2 26 6C32 2 44 8 50 22C42 14 34 10 27 16C20 10 12 14 4 22Z;M0 8C8 -8 20 -10 26 6C32 -10 46 -8 54 6C44 2 34 6 27 16C20 6 10 2 0 8Z;M0 -6C8 -14 20 -10 26 6C32 -10 46 -14 54 -6C44 -4 34 4 27 16C20 4 10 -4 0 -6Z" keyTimes="0;.3;.5;.75;1" dur="0.65s" begin="-0.06s" repeatCount="indefinite"/></path></g></g></svg><i class="shaft"></i><i class="shaft shaft--2"></i>
+        </div>
+        <h1 class="hero__names hero__names--stack reveal" aria-label="Harini and Suraj"><span class="hn__a">Harini</span><span class="hn__amp" aria-hidden="true">&amp;</span><span class="hn__b">Suraj</span></h1>
+      </div>
+    </section>
+
+    <div class="grove">
+      <!-- The formal invitation: a cream arch, the card from the earlier design, set over the grove's foliage -->
+      <section class="inv inv--arch">
+        <div class="ia-pin">
+        <div class="ia reveal">
+          <div class="ia__paper" aria-hidden="true"></div>
+          <div class="ia__copy">
+            <img class="ia__mark reveal" src="assets/ganesh-mark.svg" alt="Shree Ganesh">
+            <p class="ia__shloka reveal" lang="sa">वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।<br>निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥</p>
+            <p class="ia__lead reveal">With the blessings of Shree Ganesh, it is our honour and pleasure to invite you to the wedding of</p>
+            <div class="ia__person reveal">
+              <p class="ia__name">Harini</p>
+              <p class="ia__rel">daughter of Meera and Jayesh Ashar<br>sister of Devashree Ashar</p>
+            </div>
+            <p class="ia__and reveal">&amp;</p>
+            <div class="ia__person reveal">
+              <p class="ia__name">Suraj</p>
+              <p class="ia__rel">son of Lakshmi and Sankara Prasad Mallareddi<br>brother of Surekha Mallareddi</p>
+            </div>
+            <p class="ia__when reveal">on 26<sup>th</sup> and 27<sup>th</sup> February, 2027<span>at Le Roma Samsara, Bangalore</span></p>
           </div>
-          <img class="cv cv--cypress" src="assets/cv-cypress.webp" alt="" style="left:0.0%;top:11.4%;width:38.885%;height:80.352%">
-          <img class="cv cv--fan" src="assets/cv-fan.webp" alt="" style="left:11.344%;top:49.372%;width:27.541%;height:32.141%">
-          <img class="cv cv--willow" src="assets/cv-willow.webp" alt="" style="left:75.118%;top:33.144%;width:24.882%;height:53.009%">
-          <img class="cv cv--grove" src="assets/cv-grove.webp" alt="" style="left:15.856%;top:72.901%;width:84.144%;height:27.099%">
-          <img class="cv cv--cone" src="assets/cv-cone.webp" alt="" style="left:50.622%;top:72.901%;width:11.652%;height:20.914%">
-          <img class="cv cv--banana" src="assets/cv-banana.webp" alt="" style="left:0.0%;top:66.274%;width:56.746%;height:33.726%">
-          <img class="cv cv--fern" src="assets/cv-fern.webp" alt="" style="left:40.262%;top:0.0%;width:59.524%;height:25.228%">
-          <img class="cv cv--lotus" src="assets/cv-lotus.webp" alt="" style="left:17.134%;top:86.152%;width:28.613%;height:13.848%">
-          <svg class="cover__wind" viewBox="0 0 794 1123" preserveAspectRatio="none">
-            <path d="M-40 300 C120 270 260 330 420 300 S700 270 840 300"/>
-            <path d="M-40 520 C140 495 300 545 470 515 S720 490 840 520"/>
-            <path d="M-40 760 C100 735 250 785 400 760 S690 730 840 765"/>
-            <path d="M-40 170 C160 150 330 195 500 170 S740 150 840 172"/>
-          </svg>
+        </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="evx evx--reception" id="reception" data-p style="--ol:0 100%;--or:100% 0">
+      <div class="evx__bg" aria-hidden="true"><img src="assets/crayon/ev/reception-sky.webp" alt="" loading="lazy"></div>
+      <div class="evx__art" aria-hidden="true">
+        <i class="el el--sky" style="left:0.00%;top:0.00%;width:100.00%;height:100.00%;--z:0.12"><img src="assets/crayon/ev/reception-sky.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--stars" style="left:0.00%;top:0.32%;width:98.55%;height:61.06%;--z:0.08;--t:3.2s;--d:-1.2s"><img src="assets/crayon/ev/reception-stars.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--back" style="left:0.00%;top:57.46%;width:100.00%;height:42.54%;--z:0.35"><img src="assets/crayon/ev/reception-back.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--front" style="left:5.64%;top:74.45%;width:88.72%;height:9.24%;--z:1.15"><img src="assets/crayon/ev/reception-front.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--leaf" style="left:0.00%;top:0.00%;width:30.09%;height:100.00%;--z:0.8;--ox:18.8%;--oy:100.0%;--t:5.9s;--d:-5.1s"><img src="assets/crayon/ev/reception-tree0.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--leaf" style="left:71.03%;top:0.00%;width:28.97%;height:100.00%;--z:0.8;--ox:80.5%;--oy:100.0%;--t:5.5s;--d:-2.8s"><img src="assets/crayon/ev/reception-tree1.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--leaf" style="left:0.00%;top:75.36%;width:37.26%;height:24.64%;--z:1.1;--ox:-6.9%;--oy:100.0%;--t:8.2s;--d:-0.7s"><img src="assets/crayon/ev/reception-banana0.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--leaf" style="left:0.00%;top:70.58%;width:16.50%;height:23.74%;--z:1.1;--ox:-31.1%;--oy:112.0%;--t:7.2s;--d:-4.4s"><img src="assets/crayon/ev/reception-banana1.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--hang" style="left:71.97%;top:0.00%;width:9.74%;height:24.13%;--z:0.9;--ox:50.9%;--oy:0.0%;--t:4.6s;--d:-1.8s"><img src="assets/crayon/ev/reception-vine0.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--hang" style="left:77.61%;top:0.00%;width:8.80%;height:36.22%;--z:0.9;--ox:56.3%;--oy:0.0%;--t:6.6s;--d:-3.0s"><img src="assets/crayon/ev/reception-vine1.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--hang" style="left:82.99%;top:0.00%;width:9.32%;height:30.17%;--z:0.9;--ox:56.0%;--oy:0.0%;--t:6.7s;--d:-1.0s"><img src="assets/crayon/ev/reception-vine2.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--hang" style="left:88.72%;top:0.00%;width:9.23%;height:40.92%;--z:0.9;--ox:55.6%;--oy:0.0%;--t:5.2s;--d:-0.6s"><img src="assets/crayon/ev/reception-vine3.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--hang" style="left:93.85%;top:0.00%;width:6.15%;height:32.19%;--z:0.9;--ox:83.3%;--oy:0.0%;--t:6.0s;--d:-5.6s"><img src="assets/crayon/ev/reception-vine4.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--lights" style="left:0.00%;top:13.55%;width:100.00%;height:11.10%;--z:0.55;--ox:50.0%;--oy:6.0%;--t:2.8s;--d:-2.2s"><img src="assets/crayon/ev/reception-lights0.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--lights" style="left:0.00%;top:22.12%;width:100.00%;height:9.28%;--z:0.65;--ox:50.0%;--oy:17.0%;--t:2.5s;--d:-1.9s"><img src="assets/crayon/ev/reception-lights1.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--glow" style="left:3.25%;top:72.95%;width:93.85%;height:8.89%;--z:1.15;--ox:49.8%;--oy:24.4%;--t:1.5s;--d:-0.4s"><img src="assets/crayon/ev/reception-candles.webp" alt="" loading="lazy" decoding="async"></i>
+      </div>
+      <div class="evx__text reveal">
+        <h2 class="evx__name">Welcome Reception</h2>
+        <p class="evx__desc">An easy evening in the garden to meet both families, followed by dinner.</p>
+        <div class="ewhen"><p class="ewhen__date"><b>26</b><span>Feb</span><b>2027</b></p><p class="ewhen__dt"><span>Friday</span><i aria-hidden="true"></i><span>7:00 PM</span></p></div>
+        <p class="evx__attire">Suggested attire: Cocktail or Indo-western evening wear</p>
+      </div>
+    </section>
+
+    <section class="evx evx--puja" id="puja" data-p style="--ol:0 100%;--or:100% 100%">
+      <div class="evx__bg" aria-hidden="true"><img src="assets/crayon/ev/puja-sky.webp" alt="" loading="lazy"></div>
+      <div class="evx__art" aria-hidden="true">
+        <i class="el el--sky" style="left:0.00%;top:0.00%;width:100.00%;height:100.00%;--z:0.12"><img src="assets/crayon/ev/puja-sky.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--clouds" style="left:11.79%;top:28.24%;width:77.86%;height:42.46%;--z:0.22;--t:53.5s;--d:-38.8s"><img src="assets/crayon/ev/puja-clouds.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--back" style="left:0.00%;top:67.06%;width:100.00%;height:21.37%;--z:0.35"><img src="assets/crayon/ev/puja-back.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--front" style="left:0.00%;top:78.16%;width:100.00%;height:21.84%;--z:1.15"><img src="assets/crayon/ev/puja-front.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--front" style="left:36.24%;top:67.06%;width:34.02%;height:18.72%;--z:1.15"><img src="assets/crayon/ev/puja-ganesh.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--frame" style="left:0.00%;top:0.00%;width:100.00%;height:100.00%;--z:0.7"><img src="assets/crayon/ev/puja-frame.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--hang" style="left:7.69%;top:4.86%;width:84.53%;height:4.34%;--z:0.75;--ox:50.1%;--oy:19.1%;--t:5.8s;--d:-0.5s"><img src="assets/crayon/ev/puja-toran.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--hang" style="left:7.44%;top:11.89%;width:84.62%;height:11.93%;--z:0.8;--ox:50.3%;--oy:11.6%;--t:5.3s;--d:-1.1s"><img src="assets/crayon/ev/puja-toran2.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--leaf" style="left:0.00%;top:49.17%;width:24.96%;height:50.83%;--z:1.0;--ox:24.7%;--oy:100.0%;--t:6.3s;--d:-5.1s"><img src="assets/crayon/ev/puja-plant0.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--leaf" style="left:75.13%;top:49.25%;width:24.87%;height:50.75%;--z:1.0;--ox:75.3%;--oy:100.0%;--t:6.1s;--d:-5.4s"><img src="assets/crayon/ev/puja-plant1.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--glow" style="left:29.32%;top:81.48%;width:7.95%;height:4.03%;--z:1.15;--ox:50.5%;--oy:71.6%;--t:2.3s;--d:-0.1s"><img src="assets/crayon/ev/puja-flame0.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--glow" style="left:10.94%;top:90.56%;width:8.97%;height:4.11%;--z:1.15;--ox:49.5%;--oy:74.0%;--t:1.8s;--d:-0.9s"><img src="assets/crayon/ev/puja-flame1.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--glow" style="left:79.66%;top:90.52%;width:9.91%;height:4.15%;--z:1.15;--ox:50.0%;--oy:74.3%;--t:1.4s;--d:-0.6s"><img src="assets/crayon/ev/puja-flame2.webp" alt="" loading="lazy" decoding="async"></i>
+        <div class="evx__birds" data-birds></div>
+      </div>
+      <div class="evx__text reveal">
+        <h2 class="evx__name evx__name--three"><span>Ganesh Sthapna</span><span>Mandap Muhurat</span><span>Grah Shanti</span></h2>
+        <p class="evx__desc">Be with us as the first prayers are said and the wedding rituals begin.</p>
+        <div class="ewhen"><p class="ewhen__date"><b>27</b><span>Feb</span><b>2027</b></p><p class="ewhen__dt"><span>Saturday</span><i aria-hidden="true"></i><span>7:30 AM</span></p></div>
+        <p class="evx__attire">Suggested attire: Traditional wear in soft colours</p>
+      </div>
+    </section>
+
+    <section class="evx evx--haldi" id="haldi" data-p style="--ol:0 0;--or:100% 0">
+      <div class="evx__bg" aria-hidden="true"><img src="assets/crayon/ev/haldi-sky.webp" alt="" loading="lazy"></div>
+      <div class="evx__art" aria-hidden="true">
+        <i class="el el--sky" style="left:0.00%;top:0.00%;width:100.00%;height:100.00%;--z:0.12"><img src="assets/crayon/ev/haldi-sky.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--clouds" style="left:18.72%;top:24.41%;width:61.11%;height:51.07%;--z:0.22;--t:58.1s;--d:-6.5s"><img src="assets/crayon/ev/haldi-clouds.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--back" style="left:0.00%;top:60.70%;width:100.00%;height:21.41%;--z:0.35"><img src="assets/crayon/ev/haldi-back.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--front" style="left:0.00%;top:71.45%;width:100.00%;height:28.55%;--z:1.15"><img src="assets/crayon/ev/haldi-front.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--front" style="left:0.00%;top:71.84%;width:100.00%;height:14.53%;--z:1.12"><img src="assets/crayon/ev/haldi-things.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--leaf" style="left:7.69%;top:32.78%;width:90.60%;height:43.96%;--z:0.9;--ox:46.7%;--oy:27.9%;--t:7.3s;--d:-0.9s"><img src="assets/crayon/ev/haldi-petals0.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--leaf" style="left:5.47%;top:17.10%;width:86.24%;height:58.57%;--z:0.98;--ox:51.6%;--oy:47.7%;--t:7.2s;--d:-6.5s"><img src="assets/crayon/ev/haldi-petals1.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--leaf" style="left:7.01%;top:29.86%;width:78.72%;height:35.62%;--z:1.06;--ox:54.6%;--oy:42.6%;--t:6.1s;--d:-0.1s"><img src="assets/crayon/ev/haldi-petals2.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--leaf" style="left:11.28%;top:20.58%;width:86.92%;height:54.19%;--z:1.1400000000000001;--ox:44.5%;--oy:45.1%;--t:5.8s;--d:-3.1s"><img src="assets/crayon/ev/haldi-petals3.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--frame" style="left:0.00%;top:0.00%;width:100.00%;height:100.00%;--z:0.7"><img src="assets/crayon/ev/haldi-frame.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--hang" style="left:25.64%;top:5.81%;width:9.83%;height:11.89%;--z:0.8;--ox:52.2%;--oy:5.0%;--t:4.6s;--d:-0.4s"><img src="assets/crayon/ev/haldi-orn0.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--hang" style="left:36.92%;top:4.54%;width:9.23%;height:11.14%;--z:0.8;--ox:50.0%;--oy:6.0%;--t:6.0s;--d:-5.5s"><img src="assets/crayon/ev/haldi-orn1.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--hang" style="left:53.25%;top:4.66%;width:10.17%;height:11.02%;--z:0.8;--ox:51.3%;--oy:5.0%;--t:5.8s;--d:-2.3s"><img src="assets/crayon/ev/haldi-orn2.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--hang" style="left:64.44%;top:5.81%;width:9.49%;height:11.73%;--z:0.8;--ox:50.5%;--oy:5.1%;--t:6.4s;--d:-0.6s"><img src="assets/crayon/ev/haldi-orn3.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--leaf" style="left:0.00%;top:2.05%;width:46.67%;height:22.87%;--z:1.0;--ox:-16.5%;--oy:22.1%;--t:7.2s;--d:-1.2s"><img src="assets/crayon/ev/haldi-banana0.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--leaf" style="left:0.00%;top:0.00%;width:46.84%;height:35.90%;--z:1.0;--ox:-10.9%;--oy:-3.3%;--t:7.3s;--d:-7.0s"><img src="assets/crayon/ev/haldi-banana1.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--leaf" style="left:0.00%;top:0.00%;width:14.62%;height:30.37%;--z:1.0;--ox:17.5%;--oy:-11.7%;--t:5.7s;--d:-3.1s"><img src="assets/crayon/ev/haldi-banana2.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--hang" style="left:5.47%;top:0.00%;width:5.98%;height:34.72%;--z:1.05;--ox:54.3%;--oy:0.0%;--t:6.3s;--d:-0.9s"><img src="assets/crayon/ev/haldi-pearl0.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--hang" style="left:13.93%;top:0.00%;width:5.81%;height:39.22%;--z:1.05;--ox:51.5%;--oy:0.0%;--t:5.3s;--d:-5.3s"><img src="assets/crayon/ev/haldi-pearl1.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--hang" style="left:22.65%;top:0.00%;width:6.50%;height:32.94%;--z:1.05;--ox:46.1%;--oy:0.0%;--t:7.5s;--d:-0.9s"><img src="assets/crayon/ev/haldi-pearl2.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--hang" style="left:73.25%;top:0.00%;width:7.26%;height:34.64%;--z:0.95;--ox:50.6%;--oy:0.0%;--t:6.6s;--d:-6.3s"><img src="assets/crayon/ev/haldi-garland0.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--hang" style="left:80.00%;top:0.00%;width:7.18%;height:42.65%;--z:0.95;--ox:50.0%;--oy:0.0%;--t:5.2s;--d:-3.2s"><img src="assets/crayon/ev/haldi-garland1.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--hang" style="left:86.15%;top:0.00%;width:7.95%;height:37.84%;--z:0.95;--ox:51.6%;--oy:0.0%;--t:4.6s;--d:-1.7s"><img src="assets/crayon/ev/haldi-garland2.webp" alt="" loading="lazy" decoding="async"></i>
+      </div>
+      <div class="evx__text reveal">
+        <h2 class="evx__name">Haldi</h2>
+        <p class="evx__desc">A bright morning of turmeric and marigolds, followed by lunch.</p>
+        <div class="ewhen"><p class="ewhen__date"><b>27</b><span>Feb</span><b>2027</b></p><p class="ewhen__dt"><span>Saturday</span><i aria-hidden="true"></i><span>10:30 AM</span></p></div>
+        <p class="evx__attire">Suggested attire: Sun-kissed shades of yellow, orange and pink</p>
+      </div>
+    </section>
+
+    <section class="evx evx--vivah" id="vivah" data-p style="--ol:20% 14%;--or:80% 14%">
+      <div class="evx__bg" aria-hidden="true"><img src="assets/crayon/ev/vivah-sky.webp" alt="" loading="lazy"></div>
+      <div class="evx__art" aria-hidden="true">
+        <i class="el el--sky" style="left:0.00%;top:0.00%;width:100.00%;height:100.00%;--z:0.12"><img src="assets/crayon/ev/vivah-sky.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--clouds" style="left:10.77%;top:23.18%;width:80.43%;height:45.77%;--z:0.22;--t:53.5s;--d:-31.6s"><img src="assets/crayon/ev/vivah-clouds.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--sun" style="left:29.91%;top:16.59%;width:40.17%;height:18.44%;--z:0.2;--ox:50.0%;--oy:50.1%;--t:6.5s;--d:-0.6s"><img src="assets/crayon/ev/vivah-sun.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--back" style="left:0.00%;top:59.99%;width:100.00%;height:21.60%;--z:0.35"><img src="assets/crayon/ev/vivah-back.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--still" style="left:20.51%;top:58.29%;width:58.63%;height:28.16%;--z:0.85"><img src="assets/crayon/ev/vivah-mandap.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--front" style="left:0.00%;top:82.11%;width:100.00%;height:17.89%;--z:1.15"><img src="assets/crayon/ev/vivah-front.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--glow" style="left:12.91%;top:91.07%;width:8.12%;height:3.75%;--z:1.15;--ox:49.5%;--oy:73.7%;--t:1.7s;--d:-1.5s"><img src="assets/crayon/ev/vivah-flame0.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--glow" style="left:78.97%;top:91.15%;width:8.38%;height:3.79%;--z:1.15;--ox:49.0%;--oy:70.8%;--t:2.0s;--d:-0.9s"><img src="assets/crayon/ev/vivah-flame1.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--hang" style="left:4.44%;top:17.30%;width:14.44%;height:21.84%;--z:0.9;--ox:50.9%;--oy:2.2%;--t:5.7s;--d:-5.6s"><img src="assets/crayon/ev/vivah-lantern0.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--hang" style="left:80.77%;top:17.14%;width:14.62%;height:22.16%;--z:0.9;--ox:50.9%;--oy:2.9%;--t:6.2s;--d:-0.1s"><img src="assets/crayon/ev/vivah-lantern1.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--leaf" style="left:3.76%;top:40.05%;width:92.31%;height:33.06%;--z:0.9;--ox:50.1%;--oy:15.1%;--t:7.9s;--d:-2.6s"><img src="assets/crayon/ev/vivah-petals0.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--leaf" style="left:2.74%;top:35.31%;width:93.76%;height:20.85%;--z:0.98;--ox:50.4%;--oy:46.6%;--t:6.8s;--d:-1.5s"><img src="assets/crayon/ev/vivah-petals1.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--leaf" style="left:7.86%;top:20.30%;width:87.52%;height:43.17%;--z:1.06;--ox:48.1%;--oy:57.3%;--t:6.8s;--d:-2.2s"><img src="assets/crayon/ev/vivah-petals2.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--leaf" style="left:5.04%;top:22.00%;width:90.09%;height:42.89%;--z:1.1400000000000001;--ox:49.9%;--oy:53.7%;--t:5.8s;--d:-3.6s"><img src="assets/crayon/ev/vivah-petals3.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--frame" style="left:0.00%;top:0.00%;width:100.00%;height:100.00%;--z:0.7"><img src="assets/crayon/ev/vivah-frame.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--billow" style="left:0.00%;top:0.00%;width:100.00%;height:26.66%;--z:0.6;--ox:50.0%;--oy:0.0%;--t:6.3s;--d:-4.9s"><img src="assets/crayon/ev/vivah-drape0.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--billow" style="left:0.00%;top:0.00%;width:100.00%;height:15.64%;--z:0.65;--ox:50.0%;--oy:0.0%;--t:6.1s;--d:-4.7s"><img src="assets/crayon/ev/vivah-drape1.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--billow" style="left:0.00%;top:0.00%;width:100.00%;height:9.16%;--z:0.7;--ox:50.0%;--oy:0.0%;--t:8.4s;--d:-4.2s"><img src="assets/crayon/ev/vivah-drape2.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--hang" style="left:6.67%;top:16.31%;width:86.84%;height:8.29%;--z:0.75;--ox:49.9%;--oy:17.6%;--t:6.6s;--d:-1.6s"><img src="assets/crayon/ev/vivah-swag.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--hang" style="left:10.94%;top:13.67%;width:6.58%;height:16.03%;--z:0.95;--ox:51.9%;--oy:3.4%;--t:6.7s;--d:-2.9s"><img src="assets/crayon/ev/vivah-garland0.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--hang" style="left:17.18%;top:13.78%;width:7.35%;height:20.14%;--z:0.95;--ox:52.3%;--oy:2.2%;--t:5.2s;--d:-5.0s"><img src="assets/crayon/ev/vivah-garland1.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--hang" style="left:24.27%;top:13.74%;width:6.92%;height:14.26%;--z:0.95;--ox:49.4%;--oy:3.3%;--t:5.7s;--d:-2.1s"><img src="assets/crayon/ev/vivah-garland2.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--hang" style="left:68.63%;top:13.82%;width:7.18%;height:14.22%;--z:0.95;--ox:51.2%;--oy:2.8%;--t:7.1s;--d:-2.6s"><img src="assets/crayon/ev/vivah-garland3.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--hang" style="left:75.30%;top:13.70%;width:7.09%;height:20.22%;--z:0.95;--ox:51.8%;--oy:2.5%;--t:6.5s;--d:-1.1s"><img src="assets/crayon/ev/vivah-garland4.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--hang" style="left:82.31%;top:13.78%;width:6.67%;height:15.92%;--z:0.95;--ox:50.0%;--oy:2.7%;--t:7.0s;--d:-1.8s"><img src="assets/crayon/ev/vivah-garland5.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--glow" style="left:29.40%;top:73.42%;width:41.03%;height:18.96%;--z:1.15;--ox:50.2%;--oy:64.0%;--t:1.5s;--d:-1.4s"><img src="assets/crayon/ev/vivah-fire.webp" alt="" loading="lazy" decoding="async"></i>
+      </div>
+      <div class="evx__text reveal">
+        <h2 class="evx__name">Shubh Vivah</h2>
+        <p class="evx__desc">Shower the couple with your blessings as they take their vows and begin a life together.</p>
+        <div class="ewhen"><p class="ewhen__date"><b>27</b><span>Feb</span><b>2027</b></p><p class="ewhen__dt"><span>Saturday</span><i aria-hidden="true"></i><span>4:00 PM</span></p><p class="ewhen__sub"><span>Baarat welcome · 4:30 PM</span><span>Hast Melap · 6:00 PM</span></p></div>
+        <p class="evx__attire">Suggested attire: Timeless Indian traditional classics</p>
+      </div>
+    </section>
+
+    <!-- RSVP, getting there and the family: cream cards on the crayon grove -->
+    <div class="grove grove--2 grove--cards">
+      <section class="card-pg" id="travel">
+        <div class="evx__art cpg__art" aria-hidden="true">
+        <i class="el el--sky" style="left:0.00%;top:0.00%;width:100.00%;height:100.00%;--z:0.12"><img src="assets/crayon/ev/travel-sky.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--clouds" style="left:9.15%;top:63.39%;width:82.05%;height:9.99%;--z:0.22;--t:50.5s;--d:-27.1s"><img src="assets/crayon/ev/travel-clouds.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--stars" style="left:0.00%;top:0.16%;width:98.55%;height:49.76%;--z:0.08;--t:3.9s;--d:-0.3s"><img src="assets/crayon/ev/travel-stars.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--back" style="left:0.00%;top:70.73%;width:100.00%;height:21.45%;--z:0.35"><img src="assets/crayon/ev/travel-back.webp?v=2" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--front" style="left:0.00%;top:89.89%;width:100.00%;height:10.11%;--z:1.1"><img src="assets/crayon/ev/travel-viaduct.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--clouds" style="left:0.00%;top:86.45%;width:85.47%;height:5.25%;--z:1.05;--t:52.9s;--d:-28.7s"><img src="assets/crayon/ev/travel-train.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--clouds" style="left:39.74%;top:7.23%;width:47.01%;height:6.40%;--z:0.5;--t:46.0s;--d:-33.4s"><img src="assets/crayon/ev/travel-plane.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--leaf" style="left:0.00%;top:56.48%;width:32.65%;height:43.52%;--z:1.0;--ox:7.9%;--oy:100.0%;--t:7.7s;--d:-0.8s"><img src="assets/crayon/ev/travel-palm0.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--leaf" style="left:68.03%;top:56.64%;width:31.97%;height:43.36%;--z:1.0;--ox:92.0%;--oy:100.0%;--t:7.6s;--d:-3.4s"><img src="assets/crayon/ev/travel-palm1.webp" alt="" loading="lazy" decoding="async"></i>
+        </div>
+        <div class="pcard travel reveal">
+          <h2 class="pcard__title">Good to know</h2>
+          <div class="gk">
+            <p class="gk__lead">We’re celebrating at Le Roma Samsara</p>
+            <p class="gk__note">Survey No. 97, Mitaganahalli, Chagalahatti, Bengaluru 562149</p>
+          </div>
+          <div class="gk gk__stay">
+            <div><p class="gk__label">Check-in</p><p class="gk__lead">5:00 PM</p><p class="gk__note">26 Feb 2027</p></div>
+            <div><p class="gk__label">Check-out</p><p class="gk__lead">10:00 AM</p><p class="gk__note">28 Feb 2027</p></div>
+          </div>
+          <div class="gk">
+            <p class="gk__lead">Flying in?</p>
+            <p class="gk__note">Kempegowda International Airport (BLR) is the closest airport to the venue.</p>
+          </div>
+          <div class="gk">
+            <p class="gk__lead">Coming by train?</p>
+            <p class="gk__note">Yelahanka Junction (YNK) is the closest station. KSR Bengaluru City (SBC) and Yesvantpur (YPR) have the most trains.</p>
+          </div>
+          <div class="gk">
+            <p class="gk__lead">No gifts, blessings only</p>
+            <p class="gk__note">Having you there is the gift.</p>
+          </div>
+          <div class="travel__btns">
+            <a class="btn" href="https://maps.app.goo.gl/3obsquyuHtbwUPwj8" target="_blank" rel="noopener">Directions</a>
+            <a class="btn btn--ghost" id="calBtn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Harini%20%26%20Suraj%27s%20Wedding&amp;dates=20270226T190000%2F20270227T210000&amp;ctz=Asia%2FKolkata&amp;location=Le%20Roma%20Samsara%2C%20Mitaganahalli%2C%20Chagalahatti%2C%20Bengaluru%20562149&amp;details=Welcome%20Reception%2026%20Feb%207%20PM%20%C2%B7%20Ganesh%20Sthapna%2027%20Feb%207%3A30%20AM%20%C2%B7%20Haldi%2010%3A30%20AM%20%C2%B7%20Baarat%204%3A30%20PM%20%C2%B7%20Hast%20Melap%206%20PM" target="_blank" rel="noopener">Add to calendar</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="card-pg" id="rsvp">
+        <div class="evx__art cpg__art" aria-hidden="true">
+        <i class="el el--sky" style="left:0.00%;top:0.00%;width:100.00%;height:100.00%;--z:0.12"><img src="assets/crayon/ev/rsvp-sky.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--clouds" style="left:8.12%;top:15.17%;width:84.19%;height:65.48%;--z:0.22;--t:50.6s;--d:-8.8s"><img src="assets/crayon/ev/rsvp-clouds.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--back" style="left:0.00%;top:71.33%;width:100.00%;height:28.67%;--z:0.35"><img src="assets/crayon/ev/rsvp-back.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--front" style="left:0.00%;top:89.14%;width:100.00%;height:10.86%;--z:1.1"><img src="assets/crayon/ev/rsvp-wall.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--still" style="left:8.72%;top:80.57%;width:20.17%;height:19.43%;--z:1.15"><img src="assets/crayon/ev/rsvp-postbox.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--front" style="left:72.22%;top:89.30%;width:26.32%;height:10.70%;--z:1.15"><img src="assets/crayon/ev/rsvp-pots.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--lights" style="left:0.00%;top:2.76%;width:100.00%;height:8.33%;--z:0.8;--t:2.9s;--d:-0.2s"><img src="assets/crayon/ev/rsvp-lights0.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--lights" style="left:0.00%;top:0.43%;width:100.00%;height:6.28%;--z:0.8;--t:3.1s;--d:-0.7s"><img src="assets/crayon/ev/rsvp-lights1.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--hang" style="left:1.28%;top:0.00%;width:16.67%;height:19.39%;--z:0.85;--ox:50.8%;--oy:0.0%;--t:4.5s;--d:-0.8s"><img src="assets/crayon/ev/rsvp-lantern0.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--hang" style="left:81.79%;top:0.00%;width:16.50%;height:18.17%;--z:0.85;--ox:51.3%;--oy:0.0%;--t:5.9s;--d:-3.3s"><img src="assets/crayon/ev/rsvp-lantern1.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--bob" style="left:25.30%;top:9.44%;width:11.37%;height:3.79%;--z:0.6;--ox:48.1%;--oy:51.0%;--t:4.0s;--d:-0.7s"><img src="assets/crayon/ev/rsvp-env0.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--bob" style="left:63.33%;top:10.66%;width:10.43%;height:4.07%;--z:0.6;--ox:51.6%;--oy:52.4%;--t:4.2s;--d:-3.9s"><img src="assets/crayon/ev/rsvp-env1.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--bob" style="left:45.98%;top:6.83%;width:10.26%;height:3.67%;--z:0.6;--ox:51.7%;--oy:52.7%;--t:4.3s;--d:-4.0s"><img src="assets/crayon/ev/rsvp-env2.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--leaf" style="left:0.00%;top:22.43%;width:12.82%;height:49.21%;--z:1.0;--ox:0.0%;--oy:-2.2%;--t:5.6s;--d:-5.5s"><img src="assets/crayon/ev/rsvp-boug0.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--leaf" style="left:87.01%;top:22.47%;width:12.99%;height:49.09%;--z:1.0;--ox:100.0%;--oy:-2.3%;--t:8.2s;--d:-4.4s"><img src="assets/crayon/ev/rsvp-boug1.webp" alt="" loading="lazy" decoding="async"></i>
+        </div>
+        <form class="pcard rsvp reveal" id="rsvpForm" novalidate>
+          <h2 class="pcard__title">RSVP</h2>
+          <p class="gk__note rsvp__intro">We’re counting the days till we see you.</p>
+          <label class="pc__line"><span>Your name</span><input name="name" type="text" autocomplete="name" required></label>
+          <label class="pc__line"><span>Phone number</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+          <div class="pc__counts">
+            <div class="pc__count"><span>Adults</span>
+              <div class="stepper" data-for="adults"><button type="button" data-step="-1" aria-label="One fewer adult">−</button><output id="adults">1</output><button type="button" data-step="1" aria-label="One more adult">+</button></div></div>
+            <div class="pc__count"><span>Children <small>under 12</small></span>
+              <div class="stepper" data-for="kids"><button type="button" data-step="-1" aria-label="One fewer child">−</button><output id="kids">0</output><button type="button" data-step="1" aria-label="One more child">+</button></div></div>
+          </div>
+          <fieldset class="pc__group"><legend>Have you booked your travel?</legend>
+            <div class="choice"><label><input type="radio" name="booked" value="Yes"><span>Yes</span></label>
+            <label><input type="radio" name="booked" value="Not yet"><span>Not yet</span></label></div></fieldset>
+          <div class="rsvp__travel" id="rsvpTravel" hidden>
+            <fieldset class="pc__group"><legend>How are you getting here?</legend>
+              <div class="choice"><label><input type="radio" name="mode" value="Flight"><span>Flight</span></label>
+              <label><input type="radio" name="mode" value="Train"><span>Train</span></label>
+              <label><input type="radio" name="mode" value="Bus"><span>Bus</span></label>
+              <label><input type="radio" name="mode" value="Road"><span>By road</span></label></div></fieldset>
+            <label class="pc__line"><span>Arrival time</span><input name="arrival_time" type="time"></label>
+            <div class="pc__pair">
+              <label class="pc__line"><span>Departure date</span><input name="departure_date" type="date" min="2027-02-26" max="2027-03-10"></label>
+              <label class="pc__line"><span>Departure time</span><input name="departure_time" type="time"></label>
+            </div>
+          </div>
+          <button class="btn" type="submit">Send</button>
+          <p class="rsvp__done" id="rsvpDone" hidden></p>
+          <p class="rsvp__err" id="rsvpErr" hidden></p>
+        </form>
+      </section>
+    </div>
+
+    <!-- The close: the family's blessing, over the river of floating diyas. The river stays put while the names scroll over it. -->
+    <section class="close" id="family">
+      <div class="close__stage" aria-hidden="true">
+        <div class="evx__art">
+        <i class="el el--sky" style="left:0.00%;top:0.00%;width:100.00%;height:100.00%;--z:0.12"><img src="assets/crayon/ev/close-sky.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--stars" style="left:0.00%;top:0.00%;width:99.40%;height:51.78%;--z:0.08;--t:2.8s;--d:-2.7s"><img src="assets/crayon/ev/close-stars.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--sun" style="left:82.82%;top:13.70%;width:17.18%;height:8.25%;--z:0.2;--ox:52.2%;--oy:49.3%;--t:7.0s;--d:-4.2s"><img src="assets/crayon/ev/close-moon.webp?v=2" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--back" style="left:0.00%;top:48.50%;width:100.00%;height:11.26%;--z:0.35"><img src="assets/crayon/ev/close-back.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--still" style="left:0.00%;top:55.57%;width:100.00%;height:44.43%;--z:0.9"><img src="assets/crayon/ev/close-water.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--leaf" style="left:0.68%;top:64.81%;width:35.98%;height:35.19%;--z:1.15;--ox:-1.9%;--oy:100.0%;--t:5.5s;--d:-0.3s"><img src="assets/crayon/ev/close-reeds0.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--leaf" style="left:63.50%;top:64.53%;width:36.50%;height:35.47%;--z:1.15;--ox:100.0%;--oy:100.0%;--t:6.1s;--d:-2.4s"><img src="assets/crayon/ev/close-reeds1.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--bob" style="left:25.30%;top:67.61%;width:11.11%;height:3.99%;--z:1.0699999999999998;--ox:49.2%;--oy:57.4%;--t:4.4s;--d:-4.3s"><img src="assets/crayon/ev/close-diya0.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--bob" style="left:59.06%;top:65.68%;width:10.17%;height:3.79%;--z:1.055;--ox:49.6%;--oy:55.2%;--t:3.9s;--d:-0.5s"><img src="assets/crayon/ev/close-diya1.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--bob" style="left:8.72%;top:77.92%;width:13.33%;height:4.70%;--z:1.0999999999999999;--ox:50.0%;--oy:56.3%;--t:4.3s;--d:-0.6s"><img src="assets/crayon/ev/close-diya2.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--bob" style="left:44.44%;top:69.87%;width:11.62%;height:4.19%;--z:1.0775;--ox:50.0%;--oy:57.5%;--t:3.4s;--d:-1.9s"><img src="assets/crayon/ev/close-diya3.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--bob" style="left:78.12%;top:75.47%;width:12.31%;height:4.78%;--z:1.0925;--ox:52.8%;--oy:57.0%;--t:4.6s;--d:-0.3s"><img src="assets/crayon/ev/close-diya4.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--bob" style="left:13.50%;top:88.11%;width:14.79%;height:5.29%;--z:1.1225;--ox:50.9%;--oy:59.0%;--t:4.1s;--d:-2.9s"><img src="assets/crayon/ev/close-diya5.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--bob" style="left:72.56%;top:87.32%;width:14.02%;height:5.77%;--z:1.115;--ox:53.0%;--oy:55.5%;--t:4.7s;--d:-1.8s"><img src="assets/crayon/ev/close-diya6.webp" alt="" loading="lazy" decoding="async"></i>
+        <i class="el el--still" style="left:22.39%;top:88.63%;width:55.56%;height:11.37%;--z:1.05"><img src="assets/crayon/ev/close-step.webp?v=2" alt="" loading="lazy" decoding="async"></i>
         </div>
       </div>
-      <div class="lanterns" data-count="10" aria-hidden="true"></div>
-      <div class="sky__title">
-        <h1 class="display reveal">Harini</h1>
-        <p class="weds reveal">W E D S</p>
-        <h1 class="display reveal">Suraj</h1>
-        <p class="eyebrow reveal">26 · 27 February 2027</p>
-      </div>
-      <p class="scroll-cue eyebrow">Scroll</p>
-    </section>
-
-    <!-- 04 · Invitation card -->
-    <section class="card textured">
-      <div class="card__inner">
-        <p class="deva reveal">ॐ श्री गणेशाय नमः</p>
-        <div class="art art--ganesh reveal" role="img" aria-label="Lord Ganesha"></div>
-        <p class="body reveal">With the blessings of our families</p>
-        <svg class="divider reveal" viewBox="0 0 240 16" aria-hidden="true"><path d="M0 8h100M140 8h100" /><path d="M120 1l7 7-7 7-7-7z" fill="none"/></svg>
-        <p class="parents reveal">Meera &amp; Jayesh Ashar</p>
-        <p class="body amp reveal">&amp;</p>
-        <p class="parents reveal">Lakshmi &amp; Sankara Prasad Mallareddi</p>
-        <h2 class="display invite reveal">Invite</h2>
-        <p class="body reveal">you to celebrate the wedding of their children</p>
-        <p class="heading reveal">Harini &amp; Suraj</p>
-      </div>
-    </section>
-
-    <!-- 05 · Couple photo -->
-    <section class="photo textured" id="photo" hidden>
-      <div class="art art--rose" aria-hidden="true"></div>
-      <figure class="carved reveal">
-        <img class="couple" src="assets/couple.jpg" alt="Harini and Suraj">
-      </figure>
-    </section>
-
-    <!-- 06 · Celebrations: one panel per event, the designer's framed scene with the details beneath -->
-    <section class="events-intro textured">
-      <img class="deco deco--toran" src="assets/deco-toran.webp" alt="" aria-hidden="true">
-      <header class="events__head reveal">
-        <p class="eyebrow">Two days of celebration</p>
-        <h2 class="heading">The Celebrations</h2>
-      </header>
-    </section>
-    <section class="textured event event--welcome">
-      <figure class="event__scene reveal"><img src="assets/ev-checkin.webp" alt="The palace lawn" loading="lazy" decoding="async"></figure>
-      <div class="event__text reveal">
-        <p class="eyebrow">Friday · 26 February</p>
-        <h3 class="event__name">Check-in &amp; High Tea</h3>
-        <p class="eyebrow event__time">6:00 PM</p>
-      </div>
-    </section>
-    <section class="textured event event--dinner">
-      <figure class="event__scene reveal"><img src="assets/ev-welcome.webp" alt="The night garden" loading="lazy" decoding="async"></figure>
-      <div class="event__text reveal">
-        <p class="eyebrow">Friday · 26 February</p>
-        <h3 class="event__name">Welcome Reception</h3>
-        <p class="eyebrow event__time">7:00 PM onwards</p>
-        <p class="event__note">Followed by dinner</p>
-      </div>
-    </section>
-    <section class="textured event event--haldi">
-      <img class="deco deco--marigold deco--marigold-l" src="assets/deco-marigold.webp" alt="" aria-hidden="true">
-      <img class="deco deco--marigold deco--marigold-r" src="assets/deco-marigold.webp" alt="" aria-hidden="true">
-      <figure class="event__scene reveal"><img src="assets/ev-haldi.webp" alt="The courtyard" loading="lazy" decoding="async"></figure>
-      <div class="event__text reveal">
-        <p class="eyebrow">Saturday · 27 February</p>
-        <h3 class="event__name">Haldi</h3>
-        <p class="eyebrow event__time">10:00 AM</p>
-        <p class="event__note">Followed by lunch</p>
-      </div>
-    </section>
-    <section class="textured event event--wedding">
-      <figure class="event__scene reveal"><img src="assets/ev-wedding.webp" alt="The lotus pavilion" loading="lazy" decoding="async"></figure>
-      <div class="event__text reveal">
-        <p class="eyebrow">Saturday · 27 February</p>
-        <h3 class="event__name">Shubh Vivaah</h3>
-        <p class="eyebrow event__time">4:30 PM onwards</p>
-        <p class="event__note">Followed by dinner</p>
-      </div>
-    </section>
-
-    <!-- 07 · See the route -->
-    <section class="route textured">
-      <div class="route__inner reveal">
-        <h2 class="heading">See the Route</h2>
-        <p class="body">Le Roma Samsara, Mitganahalli, Chagalahatti, Bengaluru 562149</p>
-        <div class="route__actions">
-          <a class="route__btn" href="https://maps.app.goo.gl/3obsquyuHtbwUPwj8" target="_blank" rel="noopener">
-            <span class="gate__ring"><span class="gate__dot"></span></span>
-            <span class="eyebrow">Open the map</span>
-          </a>
-          <button class="route__btn" type="button" id="openRsvp" aria-haspopup="dialog">
-            <span class="gate__ring ring--rsvp"><span>RSVP</span></span>
-            <span class="eyebrow">Kindly respond</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 08 · Closing -->
-    <section class="closing textured">
-      <div class="lanterns" data-count="9" aria-hidden="true"></div>
-      <div class="closing__inner reveal">
-        <p class="body">We can’t wait to celebrate with you</p>
-        <p class="heading">Harini &amp; Suraj</p>
-        <p class="eyebrow">26 · 27 February 2027 · Bengaluru</p>
+      <div class="family">
+        <p class="family__eyebrow reveal">With the blessings of</p>
+        <ul class="family__list reveal">
+          <li><span>Late Smt. Indumati Jayant Ashar</span><span><i>&amp;</i> Late Shree Jayant Ranchhoddas Ashar</span></li>
+          <li><span>Late Smt. Kalavati Suresh Ashar</span><span><i>&amp;</i> Late Shree Suresh Ranchhoddas Ashar</span></li>
+          <li><span>Smt. Devyani Nayan Ashar</span><span><i>&amp;</i> Shree Nayan Jayant Ashar</span></li>
+          <li><span>Smt. Rupa Ketan Ashar</span><span><i>&amp;</i> Shree Ketan Suresh Ashar</span></li>
+        </ul>
+        <p class="family__eyebrow reveal">Inviting you with love</p>
+        <p class="family__cousins reveal">Dhruv Ashar<br>Varun Soni<br>Rashmi Chawla<br>Viraj Soni<br>Prithvi Parmar</p>
       </div>
     </section>
   </main>
 
-  <!-- RSVP: opens from the route section; replies go to the family on WhatsApp (number set in js/main.js) -->
-  <dialog class="rsvp-sheet" id="rsvpSheet" aria-labelledby="rsvpTitle">
-    <div class="rsvp-sheet__inner">
-      <button class="rsvp-sheet__close" type="button" id="closeRsvp" aria-label="Close">×</button>
-      <header class="rsvp__head">
-        <p class="eyebrow">Kindly respond</p>
-        <h2 class="heading" id="rsvpTitle">RSVP</h2>
-      </header>
-        <form class="rsvp__card reveal" id="rsvpForm" novalidate>
-          <img class="rsvp__lotus rsvp__lotus--l" src="assets/deco-lotus-a.webp" alt="" aria-hidden="true">
-          <img class="rsvp__lotus rsvp__lotus--r" src="assets/deco-lotus-b.webp" alt="" aria-hidden="true">
-          <label class="field">
-            <span class="field__label">Your name</span>
-            <input name="name" type="text" autocomplete="name" placeholder="Full name" required>
-          </label>
-          <label class="field">
-            <span class="field__label">Phone</span>
-            <input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91">
-          </label>
-          <fieldset class="field">
-            <legend class="field__label">Will you join us?</legend>
-            <div class="choice choice--pair">
-              <label><input type="radio" name="attending" value="yes" required><span>Joyfully accept</span></label>
-              <label><input type="radio" name="attending" value="no"><span>Regretfully decline</span></label>
-            </div>
-          </fieldset>
-          <div class="rsvp__more" id="rsvpMore" hidden>
-            <fieldset class="field">
-              <legend class="field__label">Which celebrations?</legend>
-              <div class="choice choice--list">
-                <label><input type="checkbox" name="events" value="Check-in & High Tea" checked><span>Check-in &amp; High Tea <small>Fri 26 Feb · 6:00 PM</small></span></label>
-                <label><input type="checkbox" name="events" value="Welcome Reception" checked><span>Welcome Reception <small>Fri 26 Feb · 7:00 PM</small></span></label>
-                <label><input type="checkbox" name="events" value="Haldi" checked><span>Haldi <small>Sat 27 Feb · 10:00 AM</small></span></label>
-                <label><input type="checkbox" name="events" value="Shubh Vivaah" checked><span>Shubh Vivaah <small>Sat 27 Feb · 4:30 PM</small></span></label>
-              </div>
-            </fieldset>
-            <div class="field field--row">
-              <span class="field__label">Guests, including you</span>
-              <div class="stepper">
-                <button type="button" data-step="-1" aria-label="Fewer guests">−</button>
-                <output name="guests" id="guests">1</output>
-                <button type="button" data-step="1" aria-label="More guests">+</button>
-              </div>
-            </div>
-            <fieldset class="field">
-              <legend class="field__label">Food preference</legend>
-              <div class="choice choice--chips">
-                <label><input type="radio" name="food" value="Vegetarian" checked><span>Vegetarian</span></label>
-                <label><input type="radio" name="food" value="Non-vegetarian"><span>Non-veg</span></label>
-                <label><input type="radio" name="food" value="Jain"><span>Jain</span></label>
-                <label><input type="radio" name="food" value="Vegan"><span>Vegan</span></label>
-              </div>
-            </fieldset>
-            <fieldset class="field">
-              <legend class="field__label">Arriving on</legend>
-              <div class="choice choice--chips">
-                <label><input type="radio" name="arrival" value="Thu 25 Feb"><span>Thu 25</span></label>
-                <label><input type="radio" name="arrival" value="Fri 26 Feb" checked><span>Fri 26</span></label>
-                <label><input type="radio" name="arrival" value="Sat 27 Feb"><span>Sat 27</span></label>
-              </div>
-            </fieldset>
-            <fieldset class="field">
-              <legend class="field__label">Will you need a room at the venue?</legend>
-              <div class="choice choice--chips">
-                <label><input type="radio" name="stay" value="Yes" checked><span>Yes, please</span></label>
-                <label><input type="radio" name="stay" value="No"><span>No, thank you</span></label>
-              </div>
-            </fieldset>
-            <label class="field">
-              <span class="field__label">Allergies or anything we should know</span>
-              <input name="notes" type="text" placeholder="Optional">
-            </label>
-          </div>
-          <label class="field">
-            <span class="field__label">A note for Harini &amp; Suraj</span>
-            <textarea name="message" rows="3" placeholder="Optional"></textarea>
-          </label>
-          <p class="rsvp__error" id="rsvpError" role="alert" hidden></p>
-          <button class="rsvp__send" type="submit"><span>Send RSVP</span></button>
-          <p class="rsvp__fine">Your reply opens in WhatsApp, ready to send to the family.</p>
-        </form>
-        <div class="rsvp__thanks" id="rsvpThanks" hidden>
-          <p class="heading">Thank you</p>
-          <p class="body" id="rsvpThanksText">We can’t wait to celebrate with you.</p>
-          <button type="button" class="rsvp__again" id="rsvpAgain">Change my reply</button>
-        </div>
-    </div>
-  </dialog>
-
-  <div class="yt" aria-hidden="true"><div id="yt"></div></div>
-  <button class="music" id="music" type="button" aria-pressed="false">
-    <span class="music__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-    <span class="music__label">Play music</span>
+  <button class="music" id="music" type="button" aria-pressed="false" aria-label="Play music">
+    <svg class="music__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path class="music__spk" d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z" fill="currentColor" fill-opacity=".18"/>
+      <g class="music__off"><path d="M16 9.5l5 5M21 9.5l-5 5"/></g>
+      <g class="music__on"><path class="w1" d="M15.6 9.6a3.4 3.4 0 0 1 0 4.8"/><path class="w2" d="M18.2 7.2a6.8 6.8 0 0 1 0 9.6"/></g>
+    </svg>
   </button>
-
-  <script src="js/main.js?v=202611191224"></script>
+  <script src="js/main.js?v=20261217live"></script>
 </body>
 </html>
