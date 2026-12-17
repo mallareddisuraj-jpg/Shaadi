@@ -1617,3 +1617,32 @@ body.in-space .gather { display: none; }
 #hero .hero__names { transition: opacity 1.4s ease 1.4s !important; }
 #hero.is-opening .hero__names { opacity: 0 !important; transition: none !important; }
 #hero .hero__names { transition: opacity 1.3s ease .1s !important; }
+
+/* ---------- Phone smoothness, round two: no masks on moving scenes, no animated filters ----------
+   A mask on a whole screen makes the phone re-render that entire screen off to the side on every frame that anything
+   in it moves (petals, flames, lights). The soft seams are now painted with a plain gradient in the colour of the
+   screen above, which looks the same and costs nothing to keep. */
+.evx, .close { -webkit-mask-image: none !important; mask-image: none !important; }
+.card-pg .cpg__art, #travel .cpg__art, .card-pg + .card-pg .cpg__art { -webkit-mask-image: none !important; mask-image: none !important; }
+.evx__seam { position: absolute; left: 0; right: 0; top: 0; height: 8svh; z-index: 6; pointer-events: none;
+  background: linear-gradient(var(--seam, transparent), transparent); }
+#reception { --seam: #1b5328; } #puja { --seam: #163658; } #haldi { --seam: #fac274; } #vivah { --seam: #f6f3cb; }
+.card-pg::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 16svh; z-index: 1; pointer-events: none;
+  background: linear-gradient(#0e1630, rgba(14,22,48,0)); }
+.close::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 10svh; z-index: 2; pointer-events: none;
+  background: linear-gradient(#0e1630, rgba(14,22,48,0)); }
+/* the reception's string lights twinkle by fading, not by re-filtering the whole image every frame */
+.ev-lights1 img, .ev-lights2 img { animation-name: swing, lightsTw !important; }
+@keyframes lightsTw { from { opacity: .82; } to { opacity: 1; } }
+/* the Ganesh mark on the invitation no longer pulses a glow filter */
+.ia__copy > .ia__mark { animation: none !important; }
+/* 120 Hz pass: screens render normally (skipping and re-rendering them on the way back caused hitches);
+   scroll-linked zoom and fade are gone, the words simply reveal */
+.evx, .card-pg { content-visibility: visible; contain-intrinsic-size: none; }
+.evx__art { --q: 0; }
+.evx__text { --v: 1; }
+/* edge trees sway outward and back only, with no breathing scale, so their cut edge never comes into view */
+.el--edgeL img { animation-name: edgeL !important; }
+.el--edgeR img { animation-name: edgeR !important; }
+@keyframes edgeL { from { rotate: 0deg; } to { rotate: -2.2deg; } }
+@keyframes edgeR { from { rotate: 0deg; } to { rotate: 2.2deg; } }

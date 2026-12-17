@@ -48,9 +48,7 @@
     ticking = false;
   };
   if (!reduceMotion) {
-    window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(parallax); } }, { passive: true });
-    window.addEventListener("resize", parallax);
-    parallax();
+    // (no scroll listener: nothing on the page uses data-speed any more)
   }
 
   /* ---------- Reveal on scroll ---------- */
@@ -116,8 +114,8 @@
       hero.classList.toggle("is-away", away);
       if (!away) for (const [el, d] of parts) el.style.transform = `translate3d(0, ${(y * d).toFixed(1)}px, 0)`;
     };
-    window.addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(part); } }, { passive: true });
-    part();
+    // The garden no longer moves its layers against the scroll: that ran script on every frame and held the phone
+    // back from scrolling at its full refresh rate. It scrolls as one picture now; its animations pause once off screen.
     for (let i = 0; i < 20; i++) {
       const petal = i > 13, el = document.createElement(petal ? "b" : "i"), u = (n) => (Math.random() - .5) * n;
       el.style.cssText = `left:${Math.random() * 100}%;${petal ? "" : `top:${Math.random() * 100}%;`}--t:${(petal ? 13 : 6) + Math.random() * 8}s;--d:${-Math.random() * 18}s;--x:${u(petal ? 240 : 150)}px;--y:${u(150)}px`;
@@ -138,7 +136,7 @@
       el.style.setProperty("--p", p.toFixed(4));
     }
   };
-  { let q = false; window.addEventListener("scroll", () => { if (!q) { q = true; requestAnimationFrame(() => { q = false; scroll2(); }); } }, { passive: true }); scroll2(); }
+  // (the old --p scroll values are no longer used by anything)
 
   /* ---------- Add to calendar: one entry for both days. iPhones and iPads get the Apple Calendar file, everyone else Google ---------- */
   {
@@ -211,8 +209,9 @@
         if (txt) txt.style.setProperty("--v", Math.max(0, Math.min(1, 1 - (Math.abs(q) - .1) * 4.5)).toFixed(3));
       }
     };
-    addEventListener("scroll", () => { if (!busy) { busy = true; requestAnimationFrame(draw); } }, { passive: true });
-    addEventListener("resize", draw); draw();
+    // No per-frame zoom or fade on scroll any more, so scrolling is left entirely to the phone's compositor
+    // (that is what lets it run at 90/120 Hz). The words still appear as each screen comes in, via the reveal classes.
+    void draw;
   }
 
   /* Browsers only allow sound after a tap, so the music starts with the guest's first tap anywhere */
@@ -371,11 +370,25 @@
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     const imgs = e.target.querySelectorAll("img");
     if (e.isIntersecting) {
-      imgs.forEach((im) => { if (im.dataset.keep) { im.src = im.dataset.keep; delete im.dataset.keep; } });
+      // decode off the main thread first, then swap in, so a screen coming back doesn't stall the scroll
+      imgs.forEach((im) => { const src = im.dataset.keep; if (!src) return; delete im.dataset.keep;
+        const pre = new Image(); pre.decoding = "async"; pre.src = src;
+        (pre.decode ? pre.decode() : Promise.resolve()).catch(() => {}).then(() => { im.src = src; }); });
     } else {
       imgs.forEach((im) => { const src = im.getAttribute("src"); if (src && !src.startsWith("data:")) { im.dataset.keep = src; im.src = BLANK; } });
     }
-  }), { rootMargin: "150% 0px" });
+  }), { rootMargin: "220% 0px" });
   secs.forEach((s) => io.observe(s));
 })();
 
+
+/* soft seam at the top of each event screen, in the colour of the screen above (replaces a costly mask) */
+document.querySelectorAll(".evx").forEach((sec) => { const i = document.createElement("i"); i.className = "evx__seam"; i.setAttribute("aria-hidden", "true"); sec.appendChild(i); });
+
+/* Trees and plants drawn against the screen's left or right edge end at that edge, so swaying them inward showed
+   their cut side. They now sway only outward and back, so the cut edge always stays off screen. */
+document.querySelectorAll(".el--leaf").forEach((el) => {
+  const l = parseFloat(el.style.left), w = parseFloat(el.style.width), h = parseFloat(el.style.height);
+  if (h < 40) return;
+  if (l <= .5) el.classList.add("el--edgeL"); else if (l + w >= 99.5) el.classList.add("el--edgeR");
+});
