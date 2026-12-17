@@ -1646,7 +1646,21 @@ body.in-space .gather { display: none; }
 .el--edgeR img { animation-name: edgeR !important; }
 @keyframes edgeL { from { rotate: 0deg; } to { rotate: -2.2deg; } }
 @keyframes edgeR { from { rotate: 0deg; } to { rotate: 2.2deg; } }
-/* more banana leaves between the opening garden and the invitation card, so the two pages do not crowd each other */
-.inv--arch { padding-top: 22svh; }
 /* family page: clear space between the blessings and "Inviting you with love" */
 .close .family__list + .family__eyebrow { margin-top: 38px; }
+/* the invitation card settles in the middle of the screen: when a scroll comes to rest near it, the page eases it to centre */
+html { scroll-snap-type: y proximity; }
+.inv--arch .ia { scroll-snap-align: center; }
+/* leaves to Welcome Reception: the leaves fade down into a deep night green, and the Reception's sky rises out of
+   that same green, so there is no line where one screen stops and the next begins */
+.gather--back::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 22svh; pointer-events: none; z-index: 5;
+  background: linear-gradient(rgba(10,30,26,0), rgba(10,30,26,.75) 55%, #0a1e1a); }
+#reception { --seam: #0a1e1a; }
+#reception .evx__seam { height: 16svh; }
+.grove::after { background: linear-gradient(rgba(10,30,26,0), #0a1e1a 92%) !important; }
+/* the Reception slides 5svh over the bottom of the leaves, so the fade must be complete before that overlap starts */
+.gather--back::after { height: 26svh; background: linear-gradient(rgba(10,30,26,0), rgba(10,30,26,.8) 45%, #0a1e1a 74%) !important; }
+.grove::after { height: 26svh; background: linear-gradient(rgba(10,30,26,0), #0a1e1a 74%) !important; }
+/* more of the banana leaves below the invitation card (as much as shows above it) before they fade into the Reception */
+.inv--arch { padding-bottom: 20svh; }
+.gather--back::after, .grove::after { height: 20svh; }
