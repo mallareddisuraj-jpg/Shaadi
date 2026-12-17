@@ -1601,3 +1601,19 @@ body.in-space .gather { display: none; }
 .music { background: rgba(7,33,26,.62); } .shaft { will-change: opacity; }
 /* the invitation is a single screen now: it settles within one scroll from the garden, and one scroll more takes you on to the Welcome Reception */
 .inv--arch { height: 100svh; }
+/* memory: one compositing layer per scene piece, not two */
+.ly img { will-change: auto; }
+
+/* ---------- Opening reveal: the banana leaves start closed over the garden and open outwards (see main.js) ---------- */
+.hero .hero__names { transition: opacity 1.6s ease 1.6s !important; }
+.hero.is-opening .hero__names { opacity: 0 !important; transition: none !important; }
+
+/* ---------- Second page: the banana leaves are a flat backdrop; the invitation card simply sits on them ---------- */
+.gather--back { position: absolute; inset: 0; z-index: 0; transform: none !important;
+  -webkit-mask-image: linear-gradient(transparent, #000 14svh); mask-image: linear-gradient(transparent, #000 14svh); }
+.inv--arch { height: auto; min-height: 100svh; }
+.ia-pin, .inv--arch.is-holding .ia-pin { position: relative; top: auto; height: 100svh; }
+.inv--arch .ia.reveal, .inv--arch .ia.reveal.in { transform: none; opacity: 1; will-change: auto; }
+#hero .hero__names { transition: opacity 1.4s ease 1.4s !important; }
+#hero.is-opening .hero__names { opacity: 0 !important; transition: none !important; }
+#hero .hero__names { transition: opacity 1.3s ease .1s !important; }

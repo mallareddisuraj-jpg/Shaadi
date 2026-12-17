@@ -234,36 +234,41 @@
     const leaves = gather ? [...gather.querySelectorAll(".gl")].map(parse) : [];
     if (back) back.querySelectorAll(".gl").forEach((el) => { el.style.transform = `rotate(${el.style.getPropertyValue("--r")})`; });
     const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-    const COVER = .48;                                         // by here every leaf is in place
-    let busy = false;
-    const draw = () => {
-      busy = false;
-      const top = inv.getBoundingClientRect().top;
-      const p = Math.min(1, Math.max(0, 1 - top / innerHeight));   // 1 once the invitation fills the screen
-      if (still || !leaves.length || !back) {              // reduced motion: a plain crossfade
-        const e = ss(0, 1, p);
-        hero.style.setProperty("--fade-out", (1 - e).toFixed(3)); inv.style.setProperty("--fade-in", e.toFixed(3)); return;
-      }
-      hero.style.setProperty("--fade-out", (1 - ss(.26, .46, p)).toFixed(3));
-      inv.style.setProperty("--fade-in", ss(.46, .72, p).toFixed(3));
-      // the frame doesn't ride up from below: it is held where it will settle, centred on the leaves, and grows out from there
-      // held by pinning, not by moving it against the scroll each frame (that lagged a frame behind and made the card jitter):
-      // until the section reaches the top the frame is fixed to the screen, then the sticky pin takes over at the same spot
-      inv.classList.toggle("is-holding", top > 0);
-      const closing = p > 0.02 && p < COVER;
-      gather.style.visibility = closing ? "visible" : "hidden";
-      const shift = Math.max(0, -top - (inv.offsetHeight - innerHeight));   // the leaves only leave once the pinned stretch is over     // how far the arch has moved up since it settled
-      back.style.visibility = p >= COVER && shift < innerHeight * 1.4 ? "visible" : "hidden";
-      back.style.transform = `translate3d(0, ${(-shift).toFixed(1)}px, 0)`;
-      back.style.setProperty("--fe", Math.min(26, shift / innerHeight * 60).toFixed(1) + "vh");
-      if (!closing) return;
+    // Flat now: the banana leaves are a still backdrop for the invitation, laid out exactly as they used to settle,
+    // and the page simply scrolls from the garden to the invitation. No closing animation, no pinning, no fading.
+    if (back) { back.style.visibility = "visible"; back.style.transform = "none"; }
+    hero.style.setProperty("--fade-out", "1"); inv.style.setProperty("--fade-in", "1");
+
+    // Opening: the same banana leaves that used to close over the garden start closed over it, and open outwards,
+    // the reverse of that animation: the nearest leaves lift away first, the back ones last, revealing the garden and the names.
+    const place = (p) => {
       for (const l of leaves) {
-        const start = .02 + (4 - l.o) * .03, k = 1 - ss(start, Math.min(COVER, start + .3), p);   // k: 1 = off at the edge, 0 = in place
+        const start = .02 + (4 - l.o) * .03, k = 1 - ss(start, start + .3, p);   // k: 1 = off at the edge, 0 = in place
         l.el.style.transform = `translate3d(${(l.sx * 105 * k).toFixed(2)}vmax, ${(l.sy * 60 * k).toFixed(2)}vmax, 0) rotate(${(l.r + l.sx * 26 * k).toFixed(2)}deg) scale(${(1 + .3 * k).toFixed(3)})`;
       }
     };
-    addEventListener("scroll", () => { if (!busy) { busy = true; requestAnimationFrame(draw); } }, { passive: true });
-    addEventListener("resize", draw); draw();
+    const finish = () => { if (gather) gather.style.display = "none"; hero.classList.remove("is-opening"); };
+    if (!gather || !leaves.length || still) { finish(); return; }
+    gather.style.display = ""; gather.style.visibility = "visible"; place(1);   // closed: every leaf in place
+    const go = () => {
+      if (go.done) return; go.done = true;
+      // Run by the browser's own animation engine (CSS transitions), not frame-by-frame script, so the leaves glide
+      // smoothly even while the phone is still busy drawing the garden behind them. Each leaf drifts off its own edge
+      // over 3.2 s with a soft ease; the nearest set off first and the back ones up to 0.9 s later.
+      const DUR = 3.2, SPREAD = .9;
+      gather.getBoundingClientRect();   // make sure the closed positions are painted before the move starts
+      for (const l of leaves) {
+        const delay = (4 - Math.min(4, l.o)) / 4 * SPREAD;
+        l.el.style.transition = `transform ${DUR}s cubic-bezier(.45,0,.35,1) ${delay.toFixed(2)}s`;
+        l.el.style.transform = `translate3d(${(l.sx * 80).toFixed(2)}vmax, ${(l.sy * 46).toFixed(2)}vmax, 0) rotate(${(l.r + l.sx * 20).toFixed(2)}deg) scale(1.22)`;
+      }
+      setTimeout(() => hero.classList.remove("is-opening"), (DUR * .55 + SPREAD * .5) * 1000);   // names as the middle clears
+      setTimeout(finish, (DUR + SPREAD) * 1000 + 100);
+    };
+    const imgs = [...document.querySelectorAll("#hero img, #gather img")].filter((i) => !i.complete);
+    Promise.all(imgs.map((i) => new Promise((r) => { i.addEventListener("load", r, { once: true }); i.addEventListener("error", r, { once: true }); })))
+      .then(() => setTimeout(go, 80));
+    setTimeout(go, 1500);   // never wait longer than this on a slow connection
   })();
 
   /* ---------- The arch's Pichwai border: one vine repeat every 24 units along the arch's edge, facing inward ---------- */
@@ -353,3 +358,24 @@
   const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("is-off", !e.isIntersecting)), { rootMargin: "25% 0px" });
   secs.forEach((s) => io.observe(s));
 })();
+
+/* ---------- Memory: screens far from view hand their pictures back ----------
+   Phones (iPhones especially) close a page that holds too many large pictures in memory at once, which showed up as
+   "Can't open this page" after a few minutes of scrolling. Each screen's pictures are now only kept while that screen
+   is within about a screen and a half of view; further away they are swapped for an empty placeholder, and put back
+   before the screen comes into sight. */
+(() => {
+  if (!("IntersectionObserver" in window)) return;
+  const BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+  const secs = document.querySelectorAll(".hero, .evx, .card-pg, .close");
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    const imgs = e.target.querySelectorAll("img");
+    if (e.isIntersecting) {
+      imgs.forEach((im) => { if (im.dataset.keep) { im.src = im.dataset.keep; delete im.dataset.keep; } });
+    } else {
+      imgs.forEach((im) => { const src = im.getAttribute("src"); if (src && !src.startsWith("data:")) { im.dataset.keep = src; im.src = BLANK; } });
+    }
+  }), { rootMargin: "150% 0px" });
+  secs.forEach((s) => io.observe(s));
+})();
+
