@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Cormorant+Garamond:wght@400;500&family=Pinyon+Script&family=Tiro+Devanagari+Sanskrit&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261218leavesbelow">
+  <link rel="stylesheet" href="css/style.css?v=20261222tb">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -244,8 +244,8 @@
       </div>
       <div class="evx__text reveal">
         <h2 class="evx__name">Shubh Vivah</h2>
-        <p class="evx__desc">Shower the couple with your blessings as they take their vows and begin a life together.</p>
-        <div class="ewhen"><p class="ewhen__date"><b>27</b><span>Feb</span><b>2027</b></p><p class="ewhen__dt"><span>Saturday</span><i aria-hidden="true"></i><span>4:00 PM</span></p><p class="ewhen__sub"><span>Baarat welcome · 4:30 PM</span><span>Hast Melap · 6:00 PM</span></p></div>
+        <p class="evx__desc">Gather to bless the couple as they take their vows amidst friends &amp; family.</p>
+        <div class="ewhen"><p class="ewhen__date"><b>27</b><span>Feb</span><b>2027</b></p><p class="ewhen__dt"><span>Saturday</span><i aria-hidden="true"></i><span>4:00 PM</span></p><p class="ewhen__sub"><span>Baarat welcome · 4:30 PM</span><span>Hast Melap · 6:00 PM</span><span>Dinner · 7:30 PM</span></p></div>
         <p class="evx__attire">Suggested attire: Timeless Indian traditional classics</p>
       </div>
     </section>
@@ -280,7 +280,7 @@
           </div>
           <div class="gk">
             <p class="gk__lead">Coming by train?</p>
-            <p class="gk__note">Yelahanka Junction (YNK) is the closest station. KSR Bengaluru City (SBC) and Yesvantpur (YPR) have the most trains.</p>
+            <p class="gk__note">Yelahanka Junction (YNK) is the nearest main station. KSR Bengaluru City (SBC) and Yesvantpur (YPR) have the most trains, and the Vande Bharat from Mumbai arrives at SMVT Bengaluru.</p>
           </div>
           <div class="gk">
             <p class="gk__lead">No gifts, blessings only</p>
@@ -329,13 +329,16 @@
             <fieldset class="pc__group"><legend>How are you getting here?</legend>
               <div class="choice"><label><input type="radio" name="mode" value="Flight"><span>Flight</span></label>
               <label><input type="radio" name="mode" value="Train"><span>Train</span></label>
-              <label><input type="radio" name="mode" value="Bus"><span>Bus</span></label>
-              <label><input type="radio" name="mode" value="Road"><span>By road</span></label></div></fieldset>
-            <label class="pc__line"><span>Arrival time</span><input name="arrival_time" type="time"></label>
-            <div class="pc__pair">
-              <label class="pc__line"><span>Departure date</span><input name="departure_date" type="date" min="2027-02-26" max="2027-03-10"></label>
-              <label class="pc__line"><span>Departure time</span><input name="departure_time" type="time"></label>
-            </div>
+              <label><input type="radio" name="mode" value="Bus"><span>Bus</span></label></div></fieldset>
+            <label class="pc__line pc__sel" id="rsvpStation" hidden><span>Station</span>
+              <select name="station"><option value="" selected>Choose your station</option><option value="SMVT Bengaluru (SMVB)">SMVT Bengaluru (SMVB)</option><option value="KSR Bengaluru City (SBC)">KSR Bengaluru City (SBC)</option><option value="Yesvantpur (YPR)">Yesvantpur (YPR)</option><option value="Yelahanka (YNK)">Yelahanka (YNK)</option><option value="Other">Other, I’ll type it</option></select></label>
+            <label class="pc__line" id="rsvpStationOther" hidden><span>Name</span><input name="station_other" type="text" placeholder="Type the station name"></label>
+            <div class="pc__when"><span>Arriving</span>
+              <select name="arrival_date" aria-label="Arrival date"><option value="2027-02-24">Wed 24 Feb</option><option value="2027-02-25">Thu 25 Feb</option><option value="2027-02-26" selected>Fri 26 Feb</option><option value="2027-02-27">Sat 27 Feb</option><option value="2027-02-28">Sun 28 Feb</option><option value="2027-03-01">Mon 1 Mar</option><option value="2027-03-02">Tue 2 Mar</option></select>
+              <div class="tbox" data-for="arrival_time"><input class="tbox__h" type="text" inputmode="numeric" maxlength="2" placeholder="4" aria-label="Arrival time hour"><b aria-hidden="true">:</b><input class="tbox__m" type="text" inputmode="numeric" maxlength="2" placeholder="00" aria-label="Arrival time minutes"><button class="tbox__ap" type="button" aria-label="Arrival time: AM or PM">PM</button><input type="hidden" name="arrival_time"></div></div>
+            <div class="pc__when"><span>Leaving</span>
+              <select name="departure_date" aria-label="Departure date"><option value="2027-02-24">Wed 24 Feb</option><option value="2027-02-25">Thu 25 Feb</option><option value="2027-02-26">Fri 26 Feb</option><option value="2027-02-27">Sat 27 Feb</option><option value="2027-02-28" selected>Sun 28 Feb</option><option value="2027-03-01">Mon 1 Mar</option><option value="2027-03-02">Tue 2 Mar</option></select>
+              <div class="tbox" data-for="departure_time"><input class="tbox__h" type="text" inputmode="numeric" maxlength="2" placeholder="4" aria-label="Departure time hour"><b aria-hidden="true">:</b><input class="tbox__m" type="text" inputmode="numeric" maxlength="2" placeholder="00" aria-label="Departure time minutes"><button class="tbox__ap" type="button" aria-label="Departure time: AM or PM">PM</button><input type="hidden" name="departure_time"></div></div>
           </div>
           <button class="btn" type="submit">Send</button>
           <p class="rsvp__done" id="rsvpDone" hidden></p>
@@ -386,6 +389,6 @@
       <g class="music__on"><path class="w1" d="M15.6 9.6a3.4 3.4 0 0 1 0 4.8"/><path class="w2" d="M18.2 7.2a6.8 6.8 0 0 1 0 9.6"/></g>
     </svg>
   </button>
-  <script src="js/main.js?v=20261218leavesbelow"></script>
+  <script src="js/main.js?v=20261222tb"></script>
 </body>
 </html>

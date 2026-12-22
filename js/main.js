@@ -155,6 +155,10 @@
       const travel = document.getElementById("rsvpTravel");
       const total = document.getElementById("rsvpTotal"), done = document.getElementById("rsvpDone"), err = document.getElementById("rsvpErr");
       const count = { adults: 1, kids: 0 };
+      const pick = (sel, v) => { const o = form.querySelector(`select[name="${sel}"] option[value="${v}"]`); return o ? o.textContent : ""; };
+      const dayLabel = (v) => (v ? pick("departure_date", v) + " 2027" : "");
+      const timeLabel = (v) => { if (!v) return ""; const [h, m] = v.split(":").map(Number); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`; };
+      const when = (d, t) => [d ? pick("arrival_date", d) + " 2027" : "", timeLabel(t)].filter(Boolean).join(" · ");
       const showTotal = () => { const n = count.adults + count.kids; if (total) total.textContent = `${n} ${n === 1 ? "guest" : "guests"} in all`; };
       form.querySelectorAll(".stepper").forEach((st) => {
         const key = st.dataset.for, out = st.querySelector("output");
@@ -174,8 +178,8 @@
         if (!name || !phone) { err.textContent = "Please add your name and phone number."; err.hidden = false; return; }
         const row = { submitted: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" }), name, phone, adults: count.adults, children: count.kids,
           total: count.adults + count.kids, travel_booked: fd.get("booked") || "" };
-        if (fd.get("booked") === "Yes") Object.assign(row, { mode: fd.get("mode") || "", arrival_time: fd.get("arrival_time") || "",
-          departure_date: fd.get("departure_date") || "", departure_time: fd.get("departure_time") || "" });
+        if (fd.get("booked") === "Yes") Object.assign(row, { mode: (fd.get("mode") || "") + (fd.get("mode") === "Train" && fd.get("station") ? " · " + (fd.get("station") === "Other" ? ((fd.get("station_other") || "").trim() || "Other") : fd.get("station")) : ""), arrival_time: when(fd.get("arrival_date"), fd.get("arrival_time")),
+          departure_date: dayLabel(fd.get("departure_date")), departure_time: timeLabel(fd.get("departure_time")) });
         const btn = form.querySelector('button[type="submit"]'); btn.disabled = true; btn.textContent = "Sending…";
         try {
           if (SHEET_URL) await fetch(SHEET_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(row) });
@@ -387,7 +391,10 @@
 
 
 /* soft seam at the top of each event screen, in the colour of the screen above (replaces a costly mask) */
-document.querySelectorAll(".evx").forEach((sec) => { const i = document.createElement("i"); i.className = "evx__seam"; i.setAttribute("aria-hidden", "true"); sec.appendChild(i); });
+document.querySelectorAll(".evx").forEach((sec) => {
+  const i = document.createElement("i"); i.className = "evx__seam"; i.setAttribute("aria-hidden", "true"); sec.appendChild(i);
+  const j = document.createElement("i"); j.className = "evx__seamb"; j.setAttribute("aria-hidden", "true"); sec.appendChild(j);   // and a fade at the bottom into the next screen's colour
+});
 
 /* Trees and plants drawn against the screen's left or right edge end at that edge, so swaying them inward showed
    their cut side. They now sway only outward and back, so the cut edge always stays off screen. */
@@ -435,4 +442,69 @@ document.querySelectorAll(".el--leaf").forEach((el) => {
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
+})();
+
+/* RSVP: the station dropdown appears only when the guest chooses Train, and a box to type the station appears for "Other".
+   The station is saved with the travel mode (for example "Train · Yelahanka (YNK)"), and the arrival date and time are saved
+   together in the arrival_time column, so the sheet needs no new column. Time lists are half-hourly, written out here. */
+(() => {
+  const form = document.getElementById("rsvpForm"), box = document.getElementById("rsvpStation"), other = document.getElementById("rsvpStationOther");
+  if (!form || !box) return;
+  const fmt = (m) => { const h = Math.floor(m / 60), mm = m % 60, h12 = ((h + 11) % 12) + 1; return `${h12}:${mm ? "30" : "00"} ${h < 12 ? "AM" : "PM"}`; };
+  /* Time boxes: hour, minutes and AM/PM in one small field. Guests type the numbers, or scroll / swipe up and down on a part
+     to change it (minutes move in 5s), and tap AM/PM to switch. It starts from a faint 4:00 PM hint, so nothing is saved
+     until the guest touches it; the chosen time goes into the hidden input as 24-hour "HH:MM". */
+  form.querySelectorAll(".tbox").forEach((tb) => {
+    const h = tb.querySelector(".tbox__h"), m = tb.querySelector(".tbox__m"), ap = tb.querySelector(".tbox__ap"), out = tb.querySelector('input[type="hidden"]');
+    const st = { h: 4, m: 0, pm: true, set: false };
+    const draw = () => {
+      tb.classList.toggle("is-set", st.set);
+      if (st.set) { h.value = String(st.h); m.value = String(st.m).padStart(2, "0"); }
+      ap.textContent = st.pm ? "PM" : "AM";
+      out.value = st.set ? `${String((st.h % 12) + (st.pm ? 12 : 0)).padStart(2, "0")}:${String(st.m).padStart(2, "0")}` : "";
+    };
+    const touch = () => { st.set = true; };
+    const bump = (part, d) => {
+      touch();
+      if (part === "h") st.h = ((st.h - 1 + d + 120) % 12) + 1;
+      else if (part === "m") st.m = (Math.round(st.m / 5) * 5 + d * 5 + 600) % 60;
+      else st.pm = !st.pm;
+      draw();
+    };
+    [[h, "h"], [m, "m"], [ap, "ap"]].forEach(([el, part]) => {
+      el.addEventListener("wheel", (e) => { e.preventDefault(); bump(part, e.deltaY < 0 ? 1 : -1); }, { passive: false });
+      let y0 = null, moved = false;
+      el.addEventListener("touchstart", (e) => { y0 = e.touches[0].clientY; moved = false; }, { passive: true });
+      el.addEventListener("touchmove", (e) => {
+        if (y0 === null) return; const dy = e.touches[0].clientY - y0;
+        if (Math.abs(dy) >= 16) { e.preventDefault(); bump(part, dy < 0 ? 1 : -1); y0 = e.touches[0].clientY; moved = true; }
+      }, { passive: false });
+      el.addEventListener("touchend", (e) => { if (moved) e.preventDefault(); y0 = null; });
+      el.addEventListener("keydown", (e) => { if (e.key === "ArrowUp" || e.key === "ArrowDown") { e.preventDefault(); bump(part, e.key === "ArrowUp" ? 1 : -1); } });
+    });
+    ap.addEventListener("click", () => { if (!st.set) { touch(); draw(); return; } bump("ap", 1); });
+    h.addEventListener("input", () => {
+      h.value = h.value.replace(/\D/g, "").slice(0, 2); if (!h.value) return;
+      let n = Number(h.value); if (n > 12) { n = Number(h.value.slice(-1)) || 12; }
+      if (n === 0) return; st.h = n; touch(); out.value = ""; draw();
+      if (h.value.length === 2 || n > 1) m.focus();
+    });
+    m.addEventListener("input", () => {
+      m.value = m.value.replace(/\D/g, "").slice(0, 2); if (!m.value) return;
+      const n = Math.min(59, Number(m.value)); st.m = n; touch();
+      tb.classList.add("is-set"); h.value = String(st.h); ap.textContent = st.pm ? "PM" : "AM";
+      out.value = `${String((st.h % 12) + (st.pm ? 12 : 0)).padStart(2, "0")}:${String(n).padStart(2, "0")}`;
+    });
+    m.addEventListener("blur", () => { if (st.set) draw(); });
+    [h, m].forEach((el) => el.addEventListener("focus", () => el.select()));
+    form.addEventListener("reset", () => setTimeout(() => { st.h = 4; st.m = 0; st.pm = true; st.set = false; h.value = m.value = ""; draw(); }));
+    draw();
+  });
+  const sel = box.querySelector("select");
+  const sync = () => { const m = form.querySelector('input[name="mode"]:checked'); const train = !!m && m.value === "Train"; box.hidden = !train;
+    if (!train) sel.value = ""; other.hidden = !(train && sel.value === "Other"); };
+  const tint = () => form.querySelectorAll("select").forEach((s) => s.classList.toggle("is-empty", !s.value));
+  form.addEventListener("change", (e) => { if (e.target.name === "mode" || e.target.name === "station") sync(); tint(); });
+  form.addEventListener("reset", () => setTimeout(() => { sync(); tint(); }));
+  tint();
 })();
